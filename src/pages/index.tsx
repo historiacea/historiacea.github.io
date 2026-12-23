@@ -160,9 +160,9 @@ function HomepageHeader() {
 
 /**
  * El libro «La historia de Cea» (edición no venal, diciembre de 2026).
- * Si algún día se publica el PDF, basta con poner su ruta en LIBRO_PDF.
+ * El PDF (comprimido para la web) sale de ../libro-maquetado/libro.pdf. Con LIBRO_PDF = null, el botón pide un ejemplar por correo.
  */
-const LIBRO_PDF: string | null = null;
+const LIBRO_PDF: string | null = '/pdf/la-historia-de-cea.pdf';
 
 function SeccionLibro() {
   const { siteConfig } = useDocusaurusContext();
@@ -206,8 +206,8 @@ function SeccionLibro() {
           </ul>
           <div className={styles.libroBotones}>
             {LIBRO_PDF ? (
-              <a className={styles.libroBotonPrimario} href={LIBRO_PDF} download>
-                Descargar el libro (PDF)
+              <a className={styles.libroBotonPrimario} href={LIBRO_PDF} target="_blank" rel="noopener noreferrer">
+                Quiero un ejemplar
               </a>
             ) : (
               <a className={styles.libroBotonPrimario} href={`mailto:${email}?subject=${asunto}`}>
