@@ -33,12 +33,14 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
+        '@id': 'https://historiacea.github.io/#website',
         name: 'Historia de Cea',
-        alternateName: 'La historia de Cea, León',
+        alternateName: ['La historia de Cea', 'Historia de Cea, León', 'historiacea'],
         url: 'https://historiacea.github.io/',
         description:
-          'La historia completa del pueblo de Cea (León): de los vacceos al siglo XXI, su castillo único en España, su puente, la Nodicia de Kesos y la memoria de sus gentes.',
+          'La historia completa del pueblo de Cea (León): de los vacceos al siglo XXI, su castillo del siglo XV con reconstrucción en 3D, su puente, la Nodicia de Kesos y la memoria de sus gentes.',
         inLanguage: 'es',
+        publisher: { '@id': 'https://historiacea.github.io/#organizacion' },
       }),
     },
     {
@@ -47,6 +49,7 @@ const config: Config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': 'https://historiacea.github.io/#organizacion',
         name: 'Historia de Cea',
         url: 'https://historiacea.github.io/',
         logo: 'https://historiacea.github.io/img/logo-icono.png',
@@ -97,6 +100,10 @@ const config: Config = {
       '@docusaurus/plugin-client-redirects',
       {
         createRedirects(existingPath: string) {
+          // La antigua entrada del castillo pasa a la nueva portada.
+          if (existingPath === '/castillo') {
+            return ['/docs/castillo'];
+          }
           if (existingPath === '/cronologia') {
             return ['/blog', '/blog/cronologia-interactiva'];
           }
@@ -114,7 +121,9 @@ const config: Config = {
     // Tarjeta social por defecto (1200x630) para Open Graph / Twitter.
     image: 'img/social-card.jpg',
     metadata: [
-      { name: 'keywords', content: 'Cea, León, historia de Cea, castillo de Cea, Tierra de Campos, vacceos, Nodicia de Kesos, puente de Cea, Sahagún, patrimonio, Lista Roja' },
+      { name: 'keywords', content: 'Cea, León, historia de Cea, castillo de Cea, castillo de Cea León, reconstrucción 3D castillo de Cea, torre de Cea, Tierra de Campos, vacceos, Nodicia de Kesos, puente de Cea, Sahagún, patrimonio, Lista Roja, libro historia de Cea' },
+      { name: 'application-name', content: 'Historia de Cea' },
+      { name: 'apple-mobile-web-app-title', content: 'Historia de Cea' },
       { name: 'author', content: 'Historia de Cea' },
       { name: 'theme-color', content: '#9a3b3f' },
       { property: 'og:type', content: 'website' },
@@ -125,7 +134,7 @@ const config: Config = {
     navbar: {
       logo: {
         alt: 'La historia de Cea',
-        src: 'img/logo-historia-cea.png',
+        src: 'img/logo-historia-cea-transparente.png',
       },
       items: [
         {
@@ -150,7 +159,11 @@ const config: Config = {
           position: 'right',
           label: 'Castillo',
           items: [
-            { to: '/docs/castillo', label: 'El castillo de un vistazo' },
+            { to: '/castillo', label: 'Portada del castillo' },
+            { to: '/castillo#modelo-3d', label: 'El castillo en 3D' },
+            { to: '/docs/castillo/historia', label: 'Historia' },
+            { to: '/docs/castillo/plantas-3d', label: 'La torre, planta a planta' },
+            { to: '/docs/castillo/estado-actual', label: 'Estado actual' },
             { to: '/docs/castillo/fotos', label: 'Fotos' },
           ],
         },
@@ -190,8 +203,8 @@ const config: Config = {
               to: '/docs/historia/intro',
             },
             {
-              label: 'Castillo',
-              to: '/docs/castillo',
+              label: 'Castillo de Cea',
+              to: '/castillo',
             },
             {
               label: 'Cronología',

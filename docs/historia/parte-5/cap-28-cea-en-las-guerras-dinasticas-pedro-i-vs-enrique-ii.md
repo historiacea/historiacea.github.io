@@ -2,7 +2,7 @@
 title: "Cea en la guerra civil castellana: Pedro I contra Enrique II de Trastámara"
 sidebar_label: "28. Cea en las guerras dinásticas: Pedro I vs Enrique II"
 sidebar_position: 1
-description: "La guerra civil castellana de 1351-1369 en Cea, León: Pedro I toma la villa en 1354 y Enrique de Trastámara la incendia en 1356. No quedó muro en pie."
+description: "Cea en el reinado de Pedro I: la villa de Juan Alfonso de Alburquerque en el Becerro de las Behetrías (1352) y la toma y derribo del castillo por orden de Pedro I en 1354, según la crónica de López de Ayala."
 image: "/img/libro/img-053.png"
 ---
 
@@ -10,34 +10,43 @@ image: "/img/libro/img-053.png"
 
 ![](/img/libro/img-053.png)
 
-![La guerra civil castellana de 1356: el incendio de Cea por las tropas de Enrique de Trastámara](/img/ia/guerras-dinasticas.jpg)
+![Recreación de la toma de Cea durante las guerras de Pedro I en el siglo XIV](/img/ia/guerras-dinasticas.jpg)
 
-_“Un rey dormía en el castillo. El otro lo asediaba. Cea fue frontera entre la sangre y la corona.”_
+## Pedro I y Enrique de Trastámara
 
-El **siglo XIV** abrió para Castilla una época convulsa. En **1350**, en pleno asedio de **Gibraltar**, moría de peste **Alfonso XI de Castilla**, “el Justiciero”, un monarca que dedicó gran parte de su reinado a frenar el avance nazarí y a reforzar la autoridad real frente a una nobleza cada vez más ambiciosa. Su muerte dejaba el trono a su hijo legítimo, [**Pedro I**](https://es.wikipedia.org/wiki/Pedro_I_de_Castilla) (1334–1369), llamado por unos _“el Justiciero”_ y por otros _“el Cruel”_. La dualidad de su apodo define bien al personaje: **inteligente y decidido**, supo consolidar el poder real, pero su temperamento imprevisible, sus ajustes de cuentas con la alta nobleza y su manera implacable de impartir justicia lo convirtieron en enemigo de muchos linajes poderosos.
+En 1350, durante el asedio de Gibraltar, murió de peste Alfonso XI de Castilla, «el Justiciero». Había dedicado buena parte de su reinado a contener a los nazaríes y a reforzar la autoridad real frente a una nobleza cada vez más ambiciosa. El trono pasó a su hijo legítimo, [Pedro I](https://es.wikipedia.org/wiki/Pedro_I_de_Castilla) (1334-1369), al que unos llamaron _«el Justiciero»_ y otros _«el Cruel»_. Los dos apodos dicen mucho del personaje. Era inteligente y decidido y supo afianzar el poder real, pero su carácter imprevisible, sus ajustes de cuentas con la alta nobleza y la dureza con que impartía justicia le ganaron la enemistad de muchos linajes poderosos.
 
-Frente a él se alzó su hermanastro, [**Enrique de Trastámara**](https://es.wikipedia.org/wiki/Enrique_II_de_Castilla), hijo bastardo de Alfonso XI y de **Leonor de Guzmán**. Apoyado por buena parte de la alta nobleza y respaldado por la **Corona de Aragón** y el **reino de Francia**, Enrique encabezó una rebelión que dividió a Castilla en **dos bandos irreconciliables**. Entre **1351 y 1369**, el reino se vio envuelto en una **guerra civil** que fue mucho más que un simple conflicto sucesorio: representó la colisión entre **dos modelos de poder**. Pedro defendía la centralización monárquica; Enrique, el predominio de las grandes casas nobiliarias.
+Contra él se levantó su hermanastro, [Enrique de Trastámara](https://es.wikipedia.org/wiki/Enrique_II_de_Castilla), hijo ilegítimo de Alfonso XI y de Leonor de Guzmán. Desde 1354 hubo rebeliones nobiliarias contra el rey, y entre 1366 y 1369 una guerra abierta en la que Enrique contó con buena parte de la alta nobleza, con la Corona de Aragón y con Francia. Fue, además de una disputa sucesoria, un choque entre dos maneras de entender el poder: Pedro defendía la centralización monárquica y Enrique representaba el predominio de las grandes casas nobiliarias.
 
-Durante el conflicto, **Cea** volvió a ser un enclave codiciado. Su **castillo**, sobre el cerro que domina la villa, controlaba los caminos que unían **Sahagún**, **Mayorga** y el **valle del Cea**, un corredor importante para el paso de tropas y provisiones. En **1354**, las fuerzas de **Pedro I** tomaron la fortaleza en su ofensiva hacia Sahagún, pero dos años después las tropas de **Enrique de Trastámara** incendiaron parte de la villa, destruyeron parcialmente el **Castillo Viejo** y se perdieron documentos parroquiales y concejiles. Las crónicas resumen el episodio: _“_**_fue a Cea que la tenía Juan Díaz de Caduérniga, e diérongela, que era un castillo muy fuerte, e mandólo derribar_**_”_. Para los vecinos, supuso el inicio de un periodo de dificultades.
+## Cea en 1352: la villa de Alburquerque
 
-La población quedó atrapada entre los dos bandos. El concejo, para evitar saqueos, llegó a pagar **tributos dobles**: unas veces al rey legítimo, otras al aspirante rebelde. Los caminos se llenaron de **mercenarios** y las cosechas eran requisadas por uno u otro ejército, en un contexto de escasez e inseguridad.
+Al comienzo del reinado, Cea pertenecía a don Juan Alfonso de Alburquerque, ayo y principal consejero del joven rey. Así lo recoge el Becerro de las Behetrías, el gran registro de lugares y derechos de Castilla redactado en 1352, que incluye Cea en la merindad de Saldaña: «Este logar es de don johan alfonso de alburquerque». Los vecinos daban al rey monedas y servicios, pero no pagaban fonsadera; al señor le pagaban cada año seis maravedís de martiniega por cada hombre con una cuantía de sesenta, y entre la villa y sus aldeas, mil maravedís de yantar.
 
-Tras la victoria de **Enrique II** en **1369**, **Cea no recuperó su fortaleza**. El castillo, dañado por los ataques y los incendios, **no fue reparado** y **perdió su función militar**. En las décadas siguientes apenas se menciona en las crónicas. La villa quedó bajo una nobleza reforzada, pero con menor peso defensivo que en siglos anteriores.
+Unas veinte aldeas figuran como «aldea de Cea», del mismo señor: entre ellas Castroañe, Bustillo, Barriales (hoy despoblado), Villaselán, Santa María del Río, Villacalabuey, Castrillo, Villavelasco y Juara. Cada una pagaba veintidós dineros de infurción por solar poblado, cuatro de fumazgo, la martiniega y su parte de la yantar. En la entrada de una de ellas se lee que esos maravedís se llevaban cada año «para la retenencia del castillo de cea». En 1352, por tanto, el castillo estaba en servicio, con un alcaide y unas rentas asignadas para mantenerlo.
 
-Entre **1351 y 1369**, Cea fue así frontera entre dos coronas y escenario de la guerra civil castellana. Al terminar el conflicto, la villa quedó debilitada y su castillo, en ruinas.
+## La toma y el derribo del castillo (1354)
 
-:::info La guerra civil castellana en Cea
-- **1350** — muere Alfonso XI; hereda **Pedro I** «el Cruel».
-- **1351-1369** — guerra civil entre **Pedro I** y su hermanastro **Enrique de Trastámara**.
-- **1354** — Pedro I toma el castillo de Cea.
-- **~1356** — las tropas de Enrique lo **derriban**: _«mandólo derribar»_.
-- **1369** — victoria de Enrique II; el castillo **no se reconstruye** y pierde su función militar.
+Alburquerque cayó en desgracia y se enfrentó al rey. Al año siguiente Pedro I recorrió Tierra de Campos tomando sus lugares, y la crónica de Pedro López de Ayala cuenta así el paso por Cea: tras fracasar ante Montealegre, el rey tomó Ampudia y Villalba del Alcor, «é el Rey fué para Sant Fagund é por esa comarca, é fué á Cea, que la tenia Juan Diaz de Caduerniga, é dierongela, que era un castillo muy fuerte, é mandólo derribar. É el Rey tomó á Grajal…». Juan Díaz de Caduérniga era el alcaide que tenía el castillo por Alburquerque, y lo entregó sin combate. Poco después, «el Rey, después que tomó el castillo de Cea é los otros castillos que pudo tomar, que eran de Don Juan Alfonso, fuese para Toledo».
+
+A veces se ha atribuido el derribo a las tropas de Enrique de Trastámara, hacia 1356, con un incendio de la villa y la pérdida de sus documentos. La crónica no menciona ningún episodio en Cea en 1356, y no hay fuente para ese relato: quien mandó derribar el castillo fue Pedro I, en 1354. Tampoco consta cómo vivieron los vecinos estos años, aunque cabe suponer que sufrieron, como otros lugares de la comarca, el paso y las requisas de las tropas.
+
+## Después de la guerra
+
+Enrique II ganó la guerra en 1369. No hay noticia de que el castillo derribado en 1354 se reconstruyera, y en las décadas siguientes las crónicas apenas lo mencionan. La villa pasó a manos de la nueva nobleza trastámara: Enrique II la cedió a su hermano, el conde don Sancho, y de él pasó a su hija Leonor, que la cambió con Juan I ([Capítulo 30](/docs/historia/parte-5/cap-30-el-ducado-de-cea-y-la-nobleza-cortesana)). La fortaleza que hoy se ve es una obra nueva de la segunda mitad del siglo XV ([Capítulo 32](/docs/historia/parte-5/cap-32-la-nueva-torre-de-cea-una-fortaleza-adelantada-a-su-t)).
+
+:::info Cea en tiempos de Pedro I
+- **1350**: muere Alfonso XI; hereda Pedro I.
+- **1352**: el Becerro de las Behetrías registra Cea y unas veinte aldeas como de Juan Alfonso de Alburquerque, con rentas «para la retenencia del castillo de cea».
+- **1354**: Pedro I toma Cea, que tenía Juan Díaz de Caduérniga por Alburquerque, y manda derribar el castillo (_«é mandólo derribar»_).
+- **1366-1369**: guerra entre Pedro I y Enrique de Trastámara; gana Enrique II.
+- No hay noticia de que el castillo derribado se reconstruyera.
 :::
 
 ---
 
 ## Fuentes y referencias
 
-- López de Ayala, P.: _Crónica del rey don Pedro_ (s. XIV) — fuente del episodio del derribo del castillo de Cea.
-- Valdeón Baruque, J. (2002): _Pedro I el Cruel y Enrique de Trastámara. ¿La primera guerra civil española?_. Madrid, Aguilar.
-- [Guerra civil castellana (1351-1369)](https://es.wikipedia.org/wiki/Guerra_civil_castellana) — el conflicto dinástico que asoló la villa.
+- López de Ayala, P.: *Crónica del rey don Pedro*, año quinto (1354), cap. XVI, «Cómo el Rey tomó algunos logares de Don Juan Alfonso de Alburquerque». En Rosell, C. (ed.) (1875): *Crónicas de los reyes de Castilla*, t. I (Biblioteca de Autores Españoles, 66). Madrid, Rivadeneyra.
+- *Libro famoso de las Behetrías de Castilla* (1865). Santander. Merindad de Saldaña, entradas de Cea y sus aldeas. Edición crítica: Martínez Díez, G. (1981): *Libro Becerro de las Behetrías*. León.
+- Valdeón Baruque, J. (2002): _Pedro I el Cruel y Enrique de Trastámara. ¿La primera guerra civil española?_. Aguilar.
+- [Primera guerra civil castellana](https://es.wikipedia.org/wiki/Guerra_civil_castellana), en Wikipedia.

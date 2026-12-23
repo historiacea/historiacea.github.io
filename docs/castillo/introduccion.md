@@ -1,62 +1,50 @@
 ---
-title: "Castillo de Cea, León — La fortaleza artillera única en España"
-sidebar_label: "El castillo de un vistazo"
+title: "Ficha técnica del castillo de Cea: medidas, protección y cronología"
+sidebar_label: "Ficha técnica"
 sidebar_position: 0
-slug: /castillo
-description: "El Castillo de Cea (León): única torre artillera del siglo XV con planta rectangular en España. BIC desde 1949, en Lista Roja de Hispania Nostra. Visita libre."
+slug: /castillo/ficha
+description: "Ficha del castillo de Cea (León): medidas del levantamiento de 2021, época, promotores, protección BIC, Lista Roja, propiedad y cronología básica de la torre artillera del siglo XV."
+image: "/img/castillo/portada/castillo-de-cea-og.jpg"
 ---
 
-<head>
-  <script type="application/ld+json">{`
-    {
-      "@context": "https://schema.org",
-      "@type": "LandmarksOrHistoricalBuildings",
-      "name": "Castillo de Cea",
-      "description": "Torre artillera del siglo XV con planta en forma de esvástica, única en España, levantada por los Sandoval y Rojas. En la Lista Roja del Patrimonio desde 2008.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Cea",
-        "addressRegion": "León, Castilla y León",
-        "addressCountry": "ES"
-      },
-      "geo": { "@type": "GeoCoordinates", "latitude": 42.4668, "longitude": -5.0064 },
-      "image": "https://historiacea.github.io/img/castillo/galeria/castillo-01.jpg",
-      "url": "https://historiacea.github.io/docs/castillo",
-      "isAccessibleForFree": true
-    }
-  `}</script>
-</head>
 
-# El castillo de Cea, de un vistazo
+# Ficha del castillo de Cea
 
-Sobre el cerro que domina la villa y el río se alzan los restos de una de las fortalezas más **singulares de España**: una torre artillera del siglo XV con **planta en forma de esvástica, única en el país**, levantada por los Sandoval y Rojas sobre un castro prerromano y un castillo medieval anterior. Hoy, **en ruina progresiva**, lucha por sobrevivir.
-
-:::danger El castillo está en la Lista Roja del Patrimonio
-Desde **2008**, el castillo de Cea figura en la **[Lista Roja del Patrimonio de Hispania Nostra](https://listaroja.hispanianostra.org/ficha/castillo-de-cea/)**, que recoge los monumentos españoles en riesgo de desaparición. En **2015**, pese a los avisos, **parte del lienzo se desplomó sobre el río Cea**.
+:::tip Empieza por la portada
+La [portada del castillo de Cea](/castillo) reúne lo esencial: la reconstrucción en 3D que puedes girar, las mejores fotos, los vídeos de dron y el mapa.
 :::
 
-## Ficha rápida
+En el cerro que domina la villa y el río quedan los restos de una torre artillera de la segunda mitad del siglo XV. La levantaron los Sandoval y Rojas sobre un cerro ocupado desde la prehistoria y sobre el castillo medieval que Pedro I mandó derribar en 1354. Su cuerpo rectangular, con cuatro torrecillas dispuestas en esvástica, es para el catálogo de fortificaciones de la Junta de Castilla y León una solución «excepcional en su época». Hoy está en ruina progresiva.
+
+:::danger El castillo está en la Lista Roja del Patrimonio
+Desde 2008 el castillo de Cea figura en la [Lista Roja del Patrimonio de Hispania Nostra](https://listaroja.hispanianostra.org/ficha/castillo-de-cea/), que recoge los monumentos españoles en riesgo de desaparecer. El 28 de febrero de 2015, pese a los avisos, se desgarró la esquina noroeste del cuerpo principal y cayó hacia el río Cea.
+:::
+
+## Ficha
 
 | | |
 |---|---|
-| **Tipología** | Patrimonio militar · torre artillera |
-| **Época** | Segunda mitad del **siglo XV** (sobre castro prerromano y castillo anterior) |
-| **Constructores** | Familia **Sandoval y Rojas**, señores de Cea |
-| **Lo único** | **Planta en esvástica** —única en España— y **19 bóvedas** de ladrillo |
-| **Protección** | BIC (protección genérica de castillos) · **Lista Roja desde 2008** |
-| **Estado** | **Ruina progresiva**; consolidación parcial en 2015 |
-| **Propiedad** | Pública |
+| Tipología | Patrimonio militar · torre artillera |
+| Época | 1451-1500, según el catálogo de la Junta (sobre un castro y un castillo anteriores) |
+| Promotores | Los Sandoval y Rojas, señores de Cea; F. Cobos propone a Diego de Rojas y Sandoval, I marqués de Denia |
+| Dimensiones | Cuerpo de 17,3 × 10,4 m, muros de unos 2,2 m y 16,4-17,5 m de altura (levantamiento de A. Reig, 2021) |
+| Estructura | Tres niveles abovedados y terraza; cuatro torrecillas de unos 4 × 4 m en esvástica; 19 bóvedas de ladrillo |
+| Protección | BIC (decreto genérico de castillos de 22-IV-1949) · Lista Roja desde el 20-II-2008 |
+| Estado | Ruina progresiva; obra de emergencia en 2015 |
+| Propiedad | Pública, con la titularidad en disputa (no es del Ayuntamiento; la reclama la Junta Vecinal) |
 
-## Mil años en cuatro líneas
+## Cronología básica
 
-- **Antes de Roma** — un **castro** indígena corona el cerro.
-- **Siglos IX-XIV** — el **Castillo Viejo**: fortaleza de frontera, **prisión real** (aquí estuvo encerrado el rey García Sánchez III de Navarra) y víctima de las guerras entre Pedro I y Enrique de Trastámara, que lo derribaron.
-- **~1470-1480** — los Sandoval levantan la **torre actual**, pensada ya para la **artillería**: bóvedas a prueba de bombardeo, aljibe, acceso elevado y cuatro torrecillas de flanqueo.
-- **Siglos XX-XXI** — expolio, erosión del cerro y derrumbes (2012, 2015). Y también: vecinos organizados, consolidación parcial y una comunidad que **no se rinde**.
+- Prehistoria: espada de bronce (siglo XIV a. C.) y cerámica de la Primera Edad del Hierro en el cerro.
+- Siglos IX-XIV: el Castillo Viejo, fortaleza de la repoblación y de frontera. En él estuvo preso García Sánchez III de Navarra, hacia 1050-1053, y en 1111-1116 lo ocuparon los aragoneses y lo habitó la reina Urraca.
+- 1354: Pedro I toma el castillo, que era de Juan Alfonso de Alburquerque, y manda derribarlo.
+- 1419: los Sandoval compran la villa.
+- 1451-1500: se levanta la torre actual, pensada ya para la artillería, con bóvedas de ladrillo, troneras de palo y orbe, acceso elevado y cuatro torrecillas de flanqueo.
+- Siglos XIX-XXI: abandono y expolio, caída de dos torrecillas (la noroeste antes de 1968 y la noreste a principios de los setenta), desgarro de la esquina noroeste en 2015 y obra de emergencia ese mismo año. También la movilización de los vecinos.
 
-## El castillo, en movimiento
+## El castillo desde el aire
 
-Mejor verlo que contarlo — **arrastra hacia la derecha** para ver los vuelos de dron sobre la torre:
+Vuelos de dron sobre la torre (los vídeos se pasan arrastrando hacia la derecha):
 
 <VideoSlider
   videos={[
@@ -70,9 +58,9 @@ Mejor verlo que contarlo — **arrastra hacia la derecha** para ver los vuelos d
   Vuelos de dron: <a href="https://www.instagram.com/followfolley/" target="_blank" rel="noopener noreferrer">Nicolás Herrero Folley (@followfolley)</a>.
 </p>
 
-## Explóralo en 3D
+## Modelo en 3D
 
-Modelo fotogramétrico real de la torre — gíralo, acércate, métete dentro:
+Modelo fotogramétrico de la torre en su estado actual, publicado por Aer3D en 2015. Puede girarse, ampliarse y recorrerse por dentro:
 
 <iframe
   src="https://sketchfab.com/models/c17bb37aab82463481962b102c6eb15b/embed"
@@ -85,4 +73,3 @@ Modelo fotogramétrico real de la torre — gíralo, acércate, métete dentro:
 <p style={{fontSize: '0.85rem', color: 'var(--cea-muted)'}}>
   Modelo: <a href="https://sketchfab.com/3d-models/castillo-de-cea-leon-c17bb37aab82463481962b102c6eb15b" target="_blank" rel="noopener noreferrer">Castillo de Cea (León) en Sketchfab</a>.
 </p>
-

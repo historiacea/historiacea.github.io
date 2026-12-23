@@ -19,15 +19,15 @@ const FeatureList: FeatureItem[] = [
     title: 'La Historia',
     Icon: IconBook,
     description:
-      'El relato completo de Cea desde sus orígenes geológicos hasta nuestros días, en ocho partes y treinta y cinco capítulos.',
+      'El relato completo de Cea desde sus orígenes geológicos hasta nuestros días, en ocho partes y cuarenta y dos capítulos.',
     to: '/docs/historia/intro',
   },
   {
-    title: 'La Torre y el Castillo',
+    title: 'El Castillo de Cea',
     Icon: IconTower,
     description:
-      'La emblemática Torre de Cea y sus elementos arquitectónicos, símbolo del poder señorial medieval en la comarca.',
-    to: '/docs/castillo',
+      'La torre artillera del siglo XV con cuatro torrecillas en esvástica. Recórrela en 3D tal como pudo ser.',
+    to: '/castillo',
   },
   {
     title: 'La Cronología',
@@ -99,32 +99,6 @@ export default function HomepageFeatures(): JSX.Element {
         </div>
       </section>
 
-      <section className={styles.welcome}>
-        <div className="container">
-          <div className={clsx(styles.welcomeInner, 'reveal')}>
-            <div className={styles.welcomeEscudo} aria-hidden="true" />
-            <Heading as="h2" className={styles.welcomeTitle}>
-              Un pueblo que guarda mil años entre sus piedras
-            </Heading>
-            <p className={styles.welcomeText}>
-              En el corazón de la provincia de León, donde el río Cea serpentea entre campos
-              dorados y colinas suaves, se alza un pueblo que conserva el testimonio vivo de
-              generaciones que forjaron su destino en esta tierra de Castilla y León.
-            </p>
-            <p className={styles.welcomeText}>
-              Este sitio nace del deseo de preservar la memoria colectiva, reuniendo relatos,
-              documentos y tradiciones que han pasado de generación en generación.
-            </p>
-            <Link to="/docs/historia/intro" className={styles.welcomeLink}>
-              Empezar por el principio
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

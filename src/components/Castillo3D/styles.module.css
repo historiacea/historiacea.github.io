@@ -1,0 +1,298 @@
+.visor {
+  position: relative;
+  width: 100%;
+  color: #f2f3f5;
+}
+
+.visor:fullscreen {
+  background: radial-gradient(120% 90% at 50% 20%, #2a2d33 0%, #101216 70%);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.escena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 25%, rgba(255, 233, 196, 0.16) 0%, rgba(255, 233, 196, 0) 60%),
+    linear-gradient(180deg, #2b2f36 0%, #181a1f 70%, #121418 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.visor:fullscreen .escena {
+  flex: 1;
+  aspect-ratio: auto;
+  max-height: none;
+}
+
+@media (max-width: 760px) {
+  .escena {
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+  }
+}
+
+.mv {
+  width: 100%;
+  height: 100%;
+  display: block;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  background: transparent;
+}
+
+/* ---------- cortina de carga ---------- */
+.cortina {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.7s ease, visibility 0.7s;
+  pointer-events: none;
+}
+
+.cortinaFuera {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) brightness(0.75);
+}
+
+.cortinaInfo {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.66);
+  backdrop-filter: blur(8px);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.barra {
+  width: 90px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  background: #e0b07a;
+  transition: width 0.25s ease;
+}
+
+/* ---------- anotaciones ---------- */
+.hotspot {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  --min-hotspot-opacity: 0.25;
+}
+
+.hotspot:not([data-visible]) {
+  opacity: 0.35;
+}
+
+.hotspotNum {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #9a3b3f;
+  color: #fff;
+  font: 700 0.82rem/1 Inter, system-ui, sans-serif;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.hotspot:hover .hotspotNum,
+.hotspotAbierto .hotspotNum {
+  transform: scale(1.12);
+}
+
+.hotspot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: latido 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes latido {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.hotspotTarjeta {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  width: min(260px, 60vw);
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #16181d;
+  text-align: left;
+  font: 400 0.84rem/1.45 Inter, system-ui, sans-serif;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 3;
+}
+
+.hotspotTarjeta strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
+  color: #7e2e32;
+}
+
+.hotspotAbierto .hotspotTarjeta {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (hover: hover) {
+  .hotspot:hover .hotspotTarjeta {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.botonAR {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #16181d;
+  font: 600 0.82rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- controles ---------- */
+.controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.segmentos {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.segmentos button,
+.acciones button {
+  border: 0;
+  background: none;
+  color: rgba(242, 243, 245, 0.78);
+  font: 600 0.86rem/1 Inter, system-ui, sans-serif;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.segmentos button:hover,
+.acciones button:hover {
+  color: #fff;
+}
+
+.segmentos .segActivo {
+  background: #fff;
+  color: #16181d;
+}
+
+.segmentos .segActivo:hover {
+  color: #16181d;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.acciones button {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.acciones button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ayuda {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(242, 243, 245, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot::after,
+  .spinner {
+    animation: none;
+  }
+}

@@ -3,7 +3,7 @@ title: "Parte III · Alta Edad Media y repoblación"
 sidebar_label: "Presentación"
 sidebar_position: 0
 slug: /historia/parte-3
-description: "Roma se apaga, pero su huella permanece en los caminos y en los nombres. Sobre ese mundo en ruinas llegan primero los visigodos y, en el 711, la invasión…"
+description: "Cea entre los siglos VI y X: suevos y visigodos, invasión musulmana de 711, frontera del Duero, primera mención escrita en la Crónica Albeldense (882-883), repoblación de Alfonso III y la Nodicia de Kesos."
 ---
 
 # Parte III · Alta Edad Media y repoblación
@@ -12,14 +12,14 @@ description: "Roma se apaga, pero su huella permanece en los caminos y en los no
 
 _Siglos VI – X_
 
-Roma desaparece como poder, pero deja su huella en los caminos y los nombres. Sobre ese territorio llegan primero los **visigodos** y, en el 711, la **invasión musulmana**, que convierte el valle del Cea en una **zona de frontera** entre dos mundos.
+Roma desaparece como poder, pero quedan sus caminos y muchos de sus nombres. Este territorio queda primero entre suevos y visigodos y, desde 711, recibe las expediciones musulmanas; desde entonces el valle del Cea queda en tierra de frontera.
 
-Es la época en que Cea entra de lleno en la historia escrita: la **repoblación de Alfonso III**, la "civitas mirifica", el primer castillo sobre el viejo castro y un pergamino —la **Nodicia de Kesos**— que conserva algunas de las primeras palabras en romance de toda España.
+En estos siglos Cea aparece por primera vez en los textos escritos: la Crónica Albeldense la nombra al contar las campañas cordobesas de 882 y 883. Es la época de la repoblación de Alfonso III, de la «civitas mirifica» de Sampiro, de las primeras menciones del castillo y de un pergamino, la Nodicia de Kesos, que conserva algunas de las primeras palabras escritas en romance en la Península.
 
-## Qué vas a encontrar en esta parte
+## Capítulos de esta parte
 
 <CapitulosGrid capitulos={[{"num":13,"titulo":"Caída de Roma y llegada visigoda","gancho":"Caída de Roma y llegada visigoda.","href":"/docs/historia/parte-3/cap-13-caida-de-roma-y-llegada-visigoda","img":"/img/ia/visigodoscea.jpg"},{"num":14,"titulo":"La invasión musulmana, la línea del Cea y Witiza","gancho":"La invasión musulmana, la línea del Cea y Witiza.","href":"/docs/historia/parte-3/cap-14-la-invasion-musulmana-la-linea-del-cea-y-witiza","img":"/img/libro/img-035.png"},{"num":15,"titulo":"Alfonso III y la “civitas mirifica”","gancho":"Alfonso III y la “civitas mirifica”.","href":"/docs/historia/parte-3/cap-15-alfonso-iii-y-la-civitas-mirifica","img":"/img/libro/img-038.png"},{"num":16,"titulo":"La Nodicia de Kesos: el queso más antiguo de la historia de España","gancho":"La Nodicia de Kesos: el queso más antiguo de la historia de España.","href":"/docs/historia/parte-3/cap-16-la-nodicia-de-kesos-el-queso-mas-antiguo-de-la-histor","img":"/img/libro/img-041.png"}]} />
 
 :::tip Cómo leer esta parte
-Puedes seguir los capítulos en orden o saltar al que te interese. Si prefieres la vista panorámica de fechas, tienes la **[cronología completa](/cronologia)** al final del recorrido.
+Los capítulos pueden leerse en orden o por separado. Las fechas de todo el libro están reunidas en la [cronología completa](/cronologia), al final del recorrido.
 :::

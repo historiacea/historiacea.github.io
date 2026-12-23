@@ -8,66 +8,66 @@ image: "/img/libro/img-007.png"
 
 # Capítulo 4. Vacceos y astures: frontera y fusión
 
-![](/img/libro/img-007.png)
+![Valle del Cea](/img/libro/img-007.png)
 
-_“Las fronteras no siempre son muros. A veces son ríos, mercados… o mujeres que cruzan con pan caliente.”_
+En la Segunda Edad del Hierro (desde el siglo V a. C. hasta la conquista romana), el territorio de Cea quedaba en un límite cultural y geográfico: la frontera entre los vacceos, asentados en las llanuras de la [Tierra de Campos](https://es.wikipedia.org/wiki/Tierra_de_Campos), y los [astures](https://es.wikipedia.org/wiki/Astures), procedentes de la cordillera Cantábrica y de las montañas del norte. Esa posición hizo del valle del Cea un espacio de contacto y mestizaje. A qué pueblo perteneció sigue discutiéndose, tanto por lo que dicen los restos arqueológicos como por las distintas lecturas que se han hecho de ellos.
 
-Durante los primeros siglos del primer milenio a.C., el territorio de Cea se situaba en un **límite cultural y geográfico** relevante: la frontera entre los **vacceos**, asentados en las llanuras de la [Tierra de Campos](https://es.wikipedia.org/wiki/Tierra_de_Campos), y los [astures](https://es.wikipedia.org/wiki/Astures), procedentes de la cordillera cantábrica y las montañas del norte. Esa posición convirtió el valle del Cea en un espacio de **contacto y mestizaje**, que sigue siendo objeto de debate, tanto por los restos arqueológicos como por las discusiones sobre su adscripción cultural.
+## La vida cotidiana en los asentamientos vacceos
 
-### La vida cotidiana en los asentamientos vacceos
+Los vacceos eran un pueblo agrícola, bien organizado y de asentamientos estables. Situaban sus poblados en terrazas fluviales y pequeñas colinas, que ofrecían protección natural y quedaban cerca del río. Las cabañas circulares de madera y barro de la Primera Edad del Hierro (Soto de Medinilla) dieron paso, en el mundo vacceo, a casas rectangulares de adobe y tapial sobre zócalo de piedra, con techumbre vegetal. En ellas había herramientas de piedra, cerámica de cocina, tejidos y cestos. Cabe suponer que los niños aprendían pronto a sembrar, a pastorear y a colaborar en los trabajos comunales.
 
-Los vacceos eran un pueblo agrícola, bien organizado y con asentamientos estables. Sus poblados se situaban sobre **terrazas fluviales y pequeñas colinas**, aprovechando la protección natural y la cercanía del río. Las viviendas eran **cabañas circulares de madera y barro**, techadas con paja. En cada hogar convivían herramientas de piedra, cerámica de cocina, tejidos y cestas, y los niños aprendían pronto a sembrar, pastorear y colaborar en los trabajos comunales.
+El cereal era la base de la economía. Trigo y cebada, sobre todo, se cultivaban en parcelas delimitadas con surcos o muretes de piedra. El arado tirado por bueyes facilitaba la labranza, y los graneros comunales protegían la cosecha de la humedad y de los roedores. El grano se molía en molinos barquiformes y el pan se cocía en hornos comunales, que eran a la vez lugar de trabajo y de encuentro.
 
-El **cereal** era la base de la economía: trigo, cebada y centeno se cultivaban en parcelas delimitadas con surcos o muretes de piedra. El **arado tirado por bueyes** facilitaba la labranza y los graneros comunales protegían la cosecha de la humedad y los roedores. La molienda se hacía en **molinos barquiformes** y el pan se cocía en **hornos comunales**, espacios donde se cruzaban la actividad económica y la vida social.
+![Molino barquiforme y vida doméstica vaccea](/img/libro/img-008.png)
 
-![](/img/libro/img-008.png)
+La ganadería completaba la agricultura. Ovejas, cabras y cerdos pastaban en cercados colectivos, y es posible que los vacceos tomaran de los astures algunas formas de pastoreo más móviles. Los tejidos hechos en telares verticales, los utensilios de madera y piedra y la cerámica decorada formaban parte de una producción estrechamente ligada a la vida de la comunidad.
 
-La ganadería complementaba la agricultura: ovejas, cabras y cerdos pastaban en cercados colectivos, y los vacceos adoptaron de los astures algunas técnicas de pastoreo más móviles. La fabricación de tejidos en **telares verticales**, los utensilios de madera y piedra y la cerámica decorada formaban parte de un sistema productivo que ligaba la economía con la vida comunitaria.
+## Relaciones con los astures: comercio, ritos y conflicto
 
-### Interacciones con los astures: comercio, rituales y conflicto
+El río Cea era una vía de contacto y de comercio. Los astures, más móviles y montañeses, intercambiaban con los vacceos de forma constante: de las montañas bajaban pieles, cueros, ganado y productos del bosque, y hacia el norte subían el grano, la cerámica y las herramientas vacceas. Con las mercancías circulaban también técnicas metalúrgicas, estilos cerámicos y prácticas rituales.
 
-El río Cea funcionaba como **vía de contacto y comercio**. Aunque los astures eran más móviles y montañeses, los intercambios con los vacceos eran constantes: pieles, cueros, ganado y productos forestales bajaban de las montañas, mientras que el grano, la cerámica y las herramientas vacceas ascendían hacia los territorios astures. Ese flujo no era solo material, sino también cultural: técnicas metalúrgicas, estilos cerámicos y prácticas rituales pasaban de un pueblo a otro.
+Los ritos eran otro punto de contacto. Los vacceos celebraban fiestas ligadas a la fertilidad de la tierra y al ciclo agrícola; los astures, ceremonias relacionadas con la caza y con la protección de montes y ríos. En la frontera del Cea estas prácticas pudieron convivir o mezclarse.
 
-Los rituales eran otro punto de contacto. Los vacceos celebraban festividades ligadas a la fertilidad de la tierra y al ciclo agrícola, y los astures, ceremonias relacionadas con la caza y la protección de montes y ríos. En la frontera del Cea, estas prácticas podían **coexistir o mezclarse**.
+La convivencia tuvo también episodios de conflicto y de defensa del territorio. La disposición de las defensas naturales y los hallazgos de armas apuntan a una relación en la que el comercio y los enfrentamientos formaban parte de la vida diaria.
 
-No obstante, la coexistencia incluía episodios de **conflicto y defensa del territorio**. La disposición de las defensas naturales y los hallazgos de armas muestran una interacción donde comercio, rituales y enfrentamientos se entrelazaban en la vida diaria.
+## Vacceos o astures: el debate moderno
 
-### Vacceos o astures: el debate moderno
+![Mapa de pueblos prerromanos en torno al Cea](/img/libro/img-009.png)
 
-![](/img/libro/img-009.png)
+Hace años, al término de unas Jornadas Vacceas, algunos ponentes defendieron que Cea fue astur. La propuesta reavivó el debate entre quienes sostienen la asturización del norte de León y quienes subrayan el sustrato vacceo del Cea. La cuestión sigue abierta, y lo que sigue resume los datos de cada parte.
 
-Tras unas Jornadas Vacceas de hace años, algunos ponentes defendieron que Cea fue astur. Aquella propuesta reavivó el debate: entre quienes abogan por la asturización del norte de León y quienes subrayan el sustrato vacceo del Cea. El tema sigue abierto; intentemos aportar algo de luz con datos y contexto.
+Cea fue, ante todo, un territorio de frontera. En el cerro del castillo se han recogido cerámicas que remiten a la [cultura del Soto de Medinilla](https://es.wikipedia.org/wiki/El_Soto_de_Medinilla): las publicaron Delibes, Avello y Rojo tras prospectar el cerro en 1981, y son la única prueba arqueológica publicada de una ocupación prerromana del lugar (en el capítulo 3 se cuenta también el hallazgo de una espada del Bronce Medio). En los repasos del debate se mencionan además, en continuidad con ellas, materiales de la Segunda Edad del Hierro propios del ámbito vacceo. Estos restos encajan con una ocupación temprana del cerro y con una evolución muy parecida a la que se conoce en el valle medio del Duero.
 
-Cea fue, sobre todo, un **territorio de frontera**. Las intervenciones en el castillo medieval han documentado cerámica de cocina, recipientes de almacenamiento y fragmentos decorados que remiten a la [cultura del Soto de Medinilla](https://es.wikipedia.org/wiki/El_Soto_de_Medinilla) y, en continuidad, a materiales de la **Segunda Edad del Hierro** propios del ámbito vacceo. Esta base material encaja con una ocupación temprana del cerro y con dinámicas muy similares a las que conocemos en el valle medio del Duero.
+### La hipótesis de un Cea vacceo
 
-_La teoría del Cea Vacceo_
+El entorno inmediato pesa mucho en la balanza, en particular Villamol y Santa María del Río. En Villamol, el repertorio cerámico asegura con bastante solidez la presencia vaccea: formas a torno, cocciones oxidantes, acanalados, pintados e incluso las características «cajitas» excisas, con cronologías que arrancan al menos en el siglo IV a. C. Santa María del Río ha dado más restos que el propio cerro de Cea y refuerza la idea de ocupaciones indígenas tempranas. Con ambos enclaves, el paisaje que rodea a Cea es claramente vacceo, aunque no se descartan contactos con grupos astures.
 
-Un factor clave para inclinar la balanza es el entorno inmediato: **Villamol** y **Santa María del Río**. En el primero, el repertorio cerámico asegura con bastante solidez la presencia vaccea (formas a torno, cocciones oxidantes, acanalados, pintados e incluso las típicas **“cajitas” excisas**), con cronologías que arrancan al menos desde el **siglo IV a. C.** Santa María del Río, por su parte, aporta más restos que el propio cerro de Cea y refuerza la idea de ocupaciones indígenas tempranas. Si sumamos ambos enclaves, el paisaje que se dibuja alrededor de Cea es **inequívocamente vacceo**, aunque sin descartar contactos con grupos astures.
+El modelo de poblamiento coincide, además, con el que se conoce para la Segunda Edad del Hierro en el ámbito vacceo y celtibérico: [_oppida_](https://es.wikipedia.org/wiki/Oppidum) o protociudades que controlan amplios espacios agrícolas en las vegas de los ríos, rodeados de zonas poco pobladas, los llamados «vacíos». El patrón no es exclusivo de los vacceos. Aparece también entre los astures cismontanos, en lugares como Las Labradas o Lancia, de modo que las semejanzas a uno y otro lado del Cea no deben extrañar.
 
-Además, el modelo de poblamiento encaja con lo que conocemos para la Segunda Edad del Hierro en el ámbito vacceo y celtibérico: [**oppida**](https://es.wikipedia.org/wiki/Oppidum) o “protociudades” que controlan amplios espacios agrícolas vinculados a las vegas de los ríos, rodeadas por zonas de menor densidad —los célebres **“vacíos”**—. Este patrón no es exclusivo: también aparece entre los astures cismontanos (emplazamientos como Las Labradas o Lancia), de modo que las semejanzas formales a un lado y otro del Cea no deberían sorprendernos.
+### La hipótesis de un Cea astur
 
-_La teoría del Cea astur_
+La hipótesis astur se apoya en dos argumentos (el topónimo se trata con más detalle en el [capítulo 2](/docs/historia/parte-1/cap-2-cea-el-origen-secreto-de-las-palabras)): la posible evolución de _Gigia_ a _Cea_ y la mención de [Ptolomeo](https://es.wikipedia.org/wiki/Claudio_Ptolomeo), que sitúa _Gigia_ entre _Bergidum_ y _Maliaca_, en el sector sur del territorio astur. Desde el punto de vista filológico es plausible. F. Diego Santos llegó a proponer la lectura _Cigia_ y la relacionó con el río Cea, y Juan L. García Alonso recuerda que Γίγια (variante Γίπα) solo aparece en Ptolomeo, lo que complica situarla. El problema es que, al proyectar las coordenadas, las cifras no encajan del todo. Se habla de un desfase de bastantes kilómetros (el cálculo de «unos 70 km» no está claro) y faltan restos materiales que confirmen una _civitas_ astur importante en el cerro. El asentamiento protohistórico de Cea parece de dimensiones modestas, no más de dos hectáreas, algo poco compatible con una gran ciudad ptolemaica.
 
-La teoría **astur** se sostiene en dos apoyos: la posible evolución del topónimo **Gigia → Cea** y la mención de [Ptolomeo](https://es.wikipedia.org/wiki/Claudio_Ptolomeo), que coloca Gigia entre **Bergidum** y **Maliaca**, en el sector sur del territorio astur. Es una hipótesis filológicamente plausible —F. Diego Santos propuso incluso leer _Cigia_ y relacionarla con el río Cea— y Juan L. García Alonso recuerda que Γίγια (var. Γίπα) solo aparece en Ptolomeo, lo que complica su anclaje geográfico. El problema es que, al proyectar las coordenadas, las cifras **no encajan del todo**: se habla de un desfase kilométrico notable (el cálculo de “unos 70 km” no es claro), y además faltan restos materiales de gran entidad que confirmen una civitas astur potente en el cerro. De hecho, el asentamiento protohistórico de Cea parece de **dimensiones modestas** (no más de dos hectáreas), poco compatible con la idea de una gran ciudad ptolemaica.
+El papel del río como frontera ayuda a entender esta mezcla, porque los ríos articulan los territorios y también los separan. Es verosímil que el Cea marcara un límite flexible entre vacceos y astures cismontanos, con zonas de solapamiento cultural. Claudio Sánchez-Albornoz propuso en 1929 que el río fue después el límite romano entre los conventos jurídicos Astur y Cluniense, es decir, entre la Gallaecia y la Tarraconense (véase el capítulo 8), lo que encajaría con una frontera antigua entre pueblos. En estos bordes lo normal es encontrar materiales mixtos y prácticas compartidas, y por eso es difícil afirmar de forma tajante que Cea fuera vaccea o astur.
 
-La **función de frontera del río Cea** ayuda a explicar esta mezcla: los cursos fluviales articulan territorios y también los separan. Es verosímil que el Cea marcara un límite flexible entre vacceos y astures cismontanos, con áreas de solapamiento cultural. En estos bordes, lo normal es encontrar materiales “mixtos” y prácticas compartidas: por eso afirmar de manera tajante que Cea es “vacceo” o “astur” resulta difícil.
+Con los datos actuales, el argumento más firme a favor de una Cea astur es filológico, no arqueológico; el más firme a favor de una Cea vaccea procede de los restos materiales y del mapa de enclaves vecinos (Villamol y Santa María del Río). Mientras no aparezca una necrópolis o estratigrafías más concluyentes, lo prudente es admitir que Cea fue frontera entre vacceos y astures: probablemente vaccea en lo esencial, con influencias astures, y quizá identificable con _Gigia_, quizá no.
 
-Con todo, el balance actual es nítido: lo más firme para defender una Cea “astur” es **un argumento filológico**, no arqueológico; lo más firme para verla “vaccea” procede de la **evidencia material** y del **mapa** de enclaves vecinos (Villamol y Santa María del Río). En ausencia de una necrópolis o de estratigrafías más concluyentes, lo prudente es admitir que **Cea fue frontera**, encrucijada de vacceos y astures: quizá vaccea en lo esencial, pero con influencias astures; quizá Gigia, quizá no. Por ahora, afirmarlo con seguridad sería precipitado.
-
-:::tip El veredicto, en corto
-- **A favor de la Cea vaccea**: la **evidencia material** (cerámicas del Soto de Medinilla y de la Segunda Edad del Hierro en el cerro) y el **mapa** de enclaves vecinos (Villamol, Santa María del Río).
-- **A favor de la Cea astur**: solo un **argumento filológico** (Gigia → Cea, vía Ptolomeo), con coordenadas que no encajan y sin restos de una gran ciudad.
-- **Conclusión prudente**: Cea fue **frontera** — vaccea en lo esencial, con influencias astures.
+:::tip El balance, en corto
+- A favor de la Cea vaccea: los restos materiales (cerámicas del Soto de Medinilla en el cerro, publicadas en 1982, y materiales de la Segunda Edad del Hierro) y el mapa de enclaves vecinos (Villamol, Santa María del Río).
+- A favor de la Cea astur: solo un argumento filológico (_Gigia_ > _Cea_, a partir de Ptolomeo), con coordenadas que no encajan y sin restos de una gran ciudad.
+- Conclusión prudente: Cea fue frontera, vaccea en lo esencial y con influencias astures.
 :::
 
-![](/img/libro/img-010.png)
+![Cerro de Cea](/img/libro/img-010.png)
 
 ---
 
 ## Fuentes y referencias
 
-- [«Gigia: ¿Cea vaccea o astur?» — astures.es](https://astures.es/gigia-cea-vaccea-o-astur/) — el artículo que repasa ambas teorías.
-- [Estudio del anuario Vaccea — Centro de Estudios Vacceos (PDF)](https://www.pintiavaccea.es/atpdf/214.pdf)
-- [Estudio del anuario Vaccea — Centro de Estudios Vacceos (PDF)](https://www.pintiavaccea.es/atpdf/148.pdf)
-- Ptolomeo: _Geographia_, libro II (s. II d.C.) — la mención de _Gigia_ entre Bergidum y Maliaca.
-- García Alonso, J. L. (2003): _La Península Ibérica en la Geografía de Claudio Ptolomeo_. Vitoria, Universidad del País Vasco (Anejos de Veleia).
+- [«Gigia: ¿Cea vaccea o astur?»](https://astures.es/gigia-cea-vaccea-o-astur/), astures.es. Repaso de ambas hipótesis.
+- [Estudio del anuario _Vaccea_, Centro de Estudios Vacceos (PDF)](https://www.pintiavaccea.es/atpdf/214.pdf).
+- [Estudio del anuario _Vaccea_, Centro de Estudios Vacceos (PDF)](https://www.pintiavaccea.es/atpdf/148.pdf).
+- Ptolomeo: _Geographia_, libro II (siglo II d. C.). Mención de _Gigia_ entre _Bergidum_ y _Maliaca_.
+- Delibes de Castro, G.; Avello, J. L. y Rojo, M. A. (1982): «Espadas del Bronce Antiguo y Medio halladas en la provincia de León», _Zephyrus_, XXXIV-XXXV, p. 161. Prospección del cerro de El Castillo (1981).
+- Sánchez-Albornoz, C. (1929): «Divisiones tribales y administrativas del solar del reino de Asturias en la época romana», _Boletín de la Real Academia de la Historia_, 95, pp. 324-325.
+- García Alonso, J. L. (2003): _La Península Ibérica en la Geografía de Claudio Ptolomeo_. Universidad del País Vasco, Vitoria (Anejos de _Veleia_).

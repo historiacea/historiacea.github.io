@@ -1,59 +1,53 @@
 ---
-title: "Historia del Castillo de Cea: del castro prerromano a la torre del siglo XV"
+title: "Historia del castillo de Cea: del castro prerromano a la torre del siglo XV"
 sidebar_position: 1
-description: "La historia del Castillo de Cea desde el castro prerromano hasta la torre artillera de 1480: prisión real, destrucción en 1356 y construcción por los Sandoval."
+description: "Las fases del castillo de Cea: castro de la Edad del Hierro, castillo de la repoblación, derribo por Pedro I en 1354, torre artillera de 1451-1500, ruina y obra de emergencia de 2015."
 ---
 
 # Historia
 
-![Historia del Castillo de Cea: reconstrucción del primer castillo de Alfonso III sobre el cerro del río Cea en el siglo IX](/img/ia/historia-castillo.jpg)
+![Recreación del primer castillo de Cea, de la época de la repoblación, sobre el cerro del río Cea en el siglo IX](/img/ia/historia-castillo.jpg)
 
-### El primer castillo
+Esta página resume las fases del castillo. La historia detallada está en dos capítulos del libro: el [capítulo 26](/docs/historia/parte-4/cap-26-la-fortaleza-primigenia-del-castro-al-castillo-viejo), sobre el castro y el Castillo Viejo, y el [capítulo 32](/docs/historia/parte-5/cap-32-la-nueva-torre-de-cea-una-fortaleza-adelantada-a-su-t), sobre la torre del siglo XV.
 
-Cea, asentada en un promontorio que domina el río que le da nombre, fue sin duda un enclave estratégico desde tiempos prerromanos. Aquí hubo primero **un castro**, un primitivo recinto amurallado que posiblemente sirvió como núcleo defensivo a los pueblos indígenas de la zona, bien antes de la romanización, puesto que se han encontrado vestigios arqueológicos que apuntan a asentamientos anteriores.
+### El castro
 
-Tras la caída del reino visigodo y la ocupación musulmana en el siglo VIII, estas tierras quedaron en una **zona de frontera inestable**. Los reinos cristianos del norte buscaban consolidar su control sobre el valle del Duero, y en este contexto, durante la segunda mitad del siglo IX, comenzó un **proceso planificado de repoblación**. No se trataba solo de poblar espacios vacíos, sino de **asegurar territorios estratégicos** y reforzar líneas defensivas frente a posibles incursiones.
+El cerro que domina la villa, ceñido al norte y al oeste por un meandro del río Cea, estuvo ocupado en la prehistoria. De allí procede, según los vecinos, una espada de bronce de fines del siglo XIV a. C., y en una prospección de 1981 aparecieron cerámicas de la Primera Edad del Hierro, del grupo Soto de Medinilla (Delibes, Avello y Rojo, *Zephyrus*, 1982). El catálogo de fortificaciones de la Junta registra el castro como un bien propio, con la ficha LE-004b, los nombres de «El Castro» o «Castello de Iudeos» y una cronología que llega hasta el año 1100.
 
-Es plausible que, en aquel plan de repoblación estratégica auspiciado por Alfonso III, **Cea recibiera su primera presencia fortificada**. Según investigaciones especializadas, el avance astur hacia el valle del Duero (872–893) se apoyó en un sistema defensivo organizado: **castella** o núcleos fortificados reocupaban antiguos asentamientos castreños—muros de tierra, fosos y terraplenes que se reforzaban con piedra—situados en oteros con buena visibilidad del entorno. Entre esos emplazamientos defensivos aparece el nombre de **Cea** como uno de los castra reaprovechados. Por tanto, es totalmente razonable imaginar que, más allá de la reconstrucción civil y religiosa, se planteara para Cea una **primera muralla o castillo rudimentario**, levantado sobre los vestigios de un antiguo castro y destinado a erigir una frontera segura y reconocible.
+### El Castillo Viejo
 
-Aquella construcción primitiva, el **Castillo Viejo**, fue también **prisión inesperada**: se dice que en ella, en torno al año **1040**, el rey leonés **Fernando I** encarceló a su propio hermano, **García Sánchez III de Navarra**, en un gesto de poder tan sombrío como memorable.
+Según la crónica de Sampiro, Alfonso III pobló Cea en 866, y es probable que la primera fortaleza medieval reaprovechara entonces el castro, como en otros puntos de la frontera del Duero. Desde el siglo X los documentos de Sahagún hablan del *oppidum* y del *castello* de Cea; el catálogo de la Junta recoge los nombres de «Castello Ceia» y «Oppidum Ceia». En él estuvo encadenado unos días García Sánchez III de Navarra, por orden de su hermano Fernando I (*Historia Silense*; hacia 1050-1053), y en 1111-1116 fue escenario de la guerra entre Urraca y Alfonso I de Aragón: lo ocupó una guarnición aragonesa, lo cercó el abad de Sahagún y la reina vivió en él con el abad. Del aspecto de aquel castillo no sabemos casi nada.
 
-En el **agitado tablero político del siglo XIV**, Cea volvió a ser un enclave codiciado. Su castillo, alzado sobre el cerro que domina la villa, controlaba los caminos que unían **Sahagún**, **Mayorga** y el **valle del Cea**, un corredor vital para el paso de tropas y provisiones. En **1354**, las fuerzas de **Pedro I** tomaron la fortaleza en su ofensiva hacia Sahagún, pero **dos años después** las mesnadas de **Enrique de Trastámara** respondieron con violencia: incendiaron parte de la villa, **destruyeron parcialmente el Castillo Viejo** y se perdieron valiosos **documentos parroquiales y concejiles**. Las crónicas resumen con frialdad aquel episodio: _“fue a Cea que la tenía Juan Díaz de Caduérniga, e diérongela, que era un castillo muy fuerte, e mandólo derribar”_. Para los vecinos, aquella frase escondía el inicio de **años de hambre, miedo e inestabilidad**.
+### El derribo de 1354
 
-Sobre las **murallas del pueblo**, no hay referencias tan sólidas y documentadas como para describir una cerca bien definida antes del **siglo XIII**. Sin embargo, tratándose de una **villa de frontera en proceso de repoblación**, cabe imaginar que el núcleo habitado contaría con **alguna línea defensiva rústica**: tal vez un foso poco profundo, un parapeto de tierra o una empalizada de madera, que sirviera como **primer obstáculo** ante un ataque leve. Los documentos disponibles no mencionan una **cerca urbana consolidada** hasta periodos posteriores, lo que sugiere que **la defensa principal se volcaba en el cerro y su torre**, más que en un recinto amurallado complementario.
+En 1352 Cea era de Juan Alfonso de Alburquerque, y sus aldeas pagaban una renta «para la retenencia del castillo». En 1354, en plena rebelión de Alburquerque, Pedro I llegó a Cea, que tenía por él Juan Díaz de Caduérniga, y según la crónica de López de Ayala «dierongela, que era un castillo muy fuerte, é mandólo derribar». Esta web atribuía antes el derribo a las tropas de Enrique de Trastámara en 1356; la crónica no lo respalda. El contexto de esa guerra está en el [capítulo 28](/docs/historia/parte-5/cap-28-cea-en-las-guerras-dinasticas-pedro-i-vs-enrique-ii).
 
-Ese cerro, de forma **intrínsecamente defensiva**, bastaba para **disuadir posibles incursiones**: desde lo alto, los centinelas veían llegar **nubes de polvo** en el horizonte, escuchaban **el sonido amortiguado del paso de tropas** y se preparaban para alertar a la población, **encendiendo hogueras** o bajando con rapidez, aprovechando las curvas del sendero.
+### La torre del siglo XV
 
-Así, hasta el **siglo XIII**, la defensa de **Cea** se anclaba en su relieve y en su **castro convertido en torre**, un **testigo pétreo** de la lucha por mantener este enclave. El **Castillo Viejo** fue **guardián humilde y decidido**: primero como castro indígena, luego como fortaleza de **piedra,** **centinela natural y refugio de multitudes**. Y aunque hoy apenas queden **restos borrados por la maleza**, bajo tus pies **palpita su historia**, como un **pulso antiguo que aún late en el silencio del cerro**.
+En 1419 Juan II confirmó la compra de la villa por Diego Gómez de Sandoval, y Cea quedó desde entonces en manos de los Sandoval y Rojas. La torre que se conserva es obra suya. El catálogo de la Junta (Cobos y Retuerce, 2011) la fecha en 1451-1500 y la define como una «torre artillera en esvástica excepcional en su época». Se ha atribuido a Fernando de Sandoval y Rojas, pero murió en 1475; Fernando Cobos propone a su hijo Diego de Rojas y Sandoval, I marqués de Denia, y sitúa la obra en 1474-1479 o en 1504-1507.
 
-### El castillo actual
+Según el levantamiento de Alba Reig (UPC, 2021), el cuerpo mide unos 17,3 × 10,4 m, con muros de unos 2,2 m, y alcanza 16,4-17,5 m de altura. Tiene tres niveles con bóveda de cañón de ladrillo y una terraza almenada. En las esquinas salen cuatro torrecillas de unos 4 × 4 m, dispuestas en molinete, con cuatro niveles abovedados cada una: de ahí las diecinueve bóvedas (tres más dieciséis). Para el tiro tenía troneras de palo y orbe; la entrada estaba en alto, en la cara este, y el pozo, fuera de la torre. Los esquemas de cinco plantas, con sótano y pasillo perimetral, que se publicaron antes en esta web eran una interpretación sin planos medidos. El funcionamiento militar se explica en [Utilidad artillera del castillo](/docs/castillo/utilidad-artillera-del-castillo).
 
-El **actual castillo de Cea**, tal y como lo contemplamos hoy, hunde sus raíces en un tiempo convulso. Fue levantado en la **segunda mitad del siglo XV** sobre los restos de una antigua fortificación medieval, ya destruida o desmantelada desde el **siglo XIV**, cuando la villa había sufrido asedios, saqueos e incendios en plena guerra civil castellana. Tras la **sublevación del infante Alfonso contra Enrique IV** en **1466**, la villa cayó brevemente en manos de los partidarios del rey, pero al año siguiente fue recuperada por la poderosa **familia Sandoval y Rojas**, quienes consolidaron su dominio sobre Cea y, muy probablemente, impulsaron la construcción de la nueva torre.
+### La ruina
 
-El proyecto no fue fruto de la casualidad, sino de una **visión militar avanzada**. Todo indica que **Fernando de Sandoval y Rojas**, señor de la villa, volcó en esta obra los conocimientos adquiridos en un linaje acostumbrado a la guerra. Sus descendientes participarían, por ejemplo, en la **Campaña del Rosellón (1503)**, donde lucharon junto a **Fernando el Católico** contra las tropas de **Luis XII de Francia**. Estos contactos bélicos, donde la artillería de pólvora comenzaba a transformar la guerra europea, dejaron huella: la torre de Cea fue concebida con un diseño **plenamente adaptado a las nuevas técnicas defensivas**, muy distinto al de las fortalezas medievales tradicionales.
+La torre perdió su función y pasó al abandono. Hacia 1909 se aprovechó piedra caída para la nueva iglesia de la Asunción. El terreno hizo el resto: según el diagnóstico de 2015, un asiento diferencial antiguo, causado por la transición entre estratos de arcilla de distinta resistencia, hundió el edificio casi por la mitad. La torrecilla noroeste ya no existía cuando Cristóbal Guitart dibujó la planta en 1968; la del noreste cayó a principios de los años setenta. El castillo es Bien de Interés Cultural por el decreto genérico de castillos de 22 de abril de 1949 y figura en la Lista Roja de Hispania Nostra desde el 20 de febrero de 2008.
 
-Mientras la mayoría de castillos de Castilla seguían anclados en un concepto defensivo propio del combate cuerpo a cuerpo y del asedio clásico, la **torre de Cea** se pensó **desde el principio para la artillería**. Su planta es **rectangular** y se organiza en **tres niveles cubiertos por robustas bóvedas de cañón de ladrillo**, capaces de sostener el peso de las piezas defensivas. De las esquinas del cuerpo principal emergen **cuatro torrecillas salientes**, concebidas para **cubrir con su tiro de flanqueo las cuatro caras del edificio**. Este recurso, poco común en la arquitectura militar de la época, compensaba la vulnerabilidad táctica habitual de las torres rectangulares y otorgaba un control mucho mayor sobre el perímetro.
+### La obra de 2015
 
-El interior de la torre refleja también esta concepción avanzada: albergaba **diecinueve bóvedas** distribuidas estratégicamente, un número notable para su tamaño, pensadas no solo para **emplazar cañones** en varias direcciones, sino también para **resistir bombardeos**. Contaba además con **dos accesos principales**: uno a **nivel del suelo**, junto a un **aljibe** que garantizaba el suministro de agua durante los asedios, y otro **elevado**, en la cara opuesta, que reforzaba su defensa pasiva.
+El 28 de febrero de 2015 se desgarró la esquina noroeste del cuerpo y cayó hacia el río. La Junta encargó una obra de emergencia, proyectada y dirigida por el arquitecto Fernando Cobos, que se hizo entre el 3 de agosto y el 23 de octubre de 2015 con un presupuesto de 146.273 €: se gunitó el talud y se embridaron los muros norte, este y oeste con vigas, perfiles de acero y tensores. Fue una consolidación provisional. La propiedad del castillo sigue sin aclararse, lo que complica pedir ayudas; la situación actual se cuenta en [Estado actual](/docs/castillo/estado-actual).
 
-Pero el rasgo más singular del castillo de Cea, y el que lo convierte en una auténtica **joya arquitectónica**, es su **planta en forma de esvástica**, única en España. Lejos de tener un significado simbólico, esta disposición respondía a un **criterio funcional**: permitía que las torrecillas proyectaran su fuego en todas direcciones, anticipándose a conceptos defensivos que no serían habituales en Europa hasta los **siglos XVI y XVII**, con el auge de los grandes **fuertes abaluartados**. Por ello, el castillo de Cea puede considerarse un **prototipo adelantado a su tiempo**, nacido de un contexto donde la artillería empezaba a redefinir las estrategias bélicas.
+### La torre por dentro
 
-Sin embargo, la audacia técnica tuvo su coste. Los muros de las torrecillas eran **inusualmente delgados**, apenas **85 centímetros** —una vara castellana—, lo que comprometió su resistencia estructural. Además, la torre se levantó sobre un **terreno inestable** junto al cauce del **río Cea**, que con los siglos provocó **hundimientos progresivos**. Hoy, gran parte del edificio ha desaparecido, arrastrada por la erosión y el colapso del suelo, pero lo que permanece basta para intuir la **magnitud y modernidad de la obra**.
+Los esquemas de la web permiten recorrer la torre nivel a nivel, con el acceso elevado, las bóvedas y las torrecillas. Tienen su propia página interactiva:
 
-Contemplar las ruinas del castillo es asomarse a un tiempo de transición: entre la **Edad Media**, marcada por murallas, almenas y ballestas, y la **Edad Moderna**, dominada por cañones, pólvora y nuevas geometrías defensivas. Sus restos, silenciosos sobre el paisaje, evocan la ambición de una familia noble y la audacia de unos constructores que, quizás sin saberlo, **diseñaron el futuro de la arquitectura militar en Castilla**.
+![Plano esquemático del castillo de Cea: planta y sección de la torre artillera del siglo XV](/img/castillo/plano-castillo.png)
 
-### La torre por dentro: las cinco plantas
+[Ver la torre en 3D, planta a planta →](/docs/castillo/plantas-3d)
 
-Los planos conservados permiten reconstruir la torre **nivel a nivel**: el aljibe, las bóvedas, el acceso elevado, las torrecillas. Tienen su propia página interactiva:
+### El castillo en imágenes
 
-![Plano del Castillo de Cea: planta y sección de la torre artillera del siglo XV](/img/castillo/plano-castillo.png)
-
-**[→ Explora la torre en 3D, planta a planta](/docs/castillo/plantas-3d)**
-
-### El castillo, en imágenes
-
-Más de un siglo de fotografías de la torre — pasa el ratón para detener la cinta y pulsa cualquiera para ampliarla con su ficha:
+Fotografías de la torre a lo largo de más de un siglo. La cinta se detiene al pasar el ratón por encima, y cada imagen se amplía con su ficha al pulsarla:
 
 <GaleriaCinta colecciones={["castillo"]} duracion={70} />
 
-**[Ver la galería completa →](/docs/castillo/fotos)**
+[Ver la galería completa →](/docs/castillo/fotos)

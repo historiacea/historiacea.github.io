@@ -1,8 +1,8 @@
 ---
-title: "De señorío a ayuntamiento: Cea, León, en la desamortización del siglo XIX"
+title: "De señorío a ayuntamiento: Cea (León) en el siglo XIX"
 sidebar_label: "36. De señorío a ayuntamiento constitucional"
 sidebar_position: 4
-description: "Las desamortizaciones de Mendizábal (1836) y Madoz (1855) transforman Cea: la venta del Monasterio de Eslonza y el nacimiento del ayuntamiento constitucional."
+description: "El fin del señorío del Infantado en Cea, las desamortizaciones de 1836 y 1855, el ayuntamiento de Cea y la segregación de Saelices en 1857, el censo de 1887 y la historia del marquesado de Cea hasta hoy."
 image: "/img/libro/img-060.png"
 ---
 
@@ -10,46 +10,46 @@ image: "/img/libro/img-060.png"
 
 ![](/img/libro/img-060.png)
 
-![Las ruinas del Monasterio de Eslonza tras la desamortización de Mendizábal en 1836: piedras vendidas y retablos dispersos](/img/ia/desamortizacion-eslonza.jpg)
+![Recreación de las ruinas del monasterio de Eslonza tras la desamortización de 1836, con piedras vendidas y retablos dispersos](/img/ia/desamortizacion-eslonza.jpg)
 
-_“Ya no mandaban los condes. Mandaban los vecinos. Pero el pueblo seguía buscando pan.”_
+A finales del siglo XVIII Cea era una villa de señorío: el duque del Infantado nombraba a su alcalde mayor y cobraba rentas como el foro del monte de Riocamba. El paso a un ayuntamiento moderno no fue obra de un día, sino de una sucesión de leyes que ocupa buena parte del siglo XIX.
 
-La gran transformación llegó en el **último tercio del siglo XIX**, con el fin del **Antiguo Régimen**: desaparecían privilegios seculares y cambiaban las estructuras de propiedad. En Cea, como en otras villas rurales, el cambio fue gradual más que abrupto.
+## El fin del señorío
 
-Las [**desamortizaciones**](https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_en_Espa%C3%B1a) de **Mendizábal** (1836) y **Madoz** (1855) marcaron el punto de inflexión. Durante siglos, buena parte de los **campos, prados y eras** de la comarca había pertenecido al **clero** y a las **órdenes monásticas**. Con las nuevas leyes, esas tierras pasaron a **manos privadas** o al **Estado**.
+Las Cortes de Cádiz abolieron los señoríos jurisdiccionales en 1811. La medida quedó en suspenso con el regreso de Fernando VII y se confirmó con las leyes de 1823 y, de forma definitiva, de 1837. Desde entonces el duque del Infantado dejó de nombrar justicias en Cea, aunque conservó como propietario lo que no era jurisdicción: en 1847 Madoz anota todavía que el molino harinero junto al puente era «propiedad de la casa del Infantado» y que la villa le pagaba un pequeño foro por Riocamba ([capítulo 34](/docs/historia/parte-6/cap-34-madoz-en-cea-el-retrato-de-1847)).
 
-El efecto más visible fue la caída del **Monasterio de San Pedro de Eslonza**, durante siglos un importante centro espiritual y económico de la zona. Fue **desmantelado y vendido por partes**. Sus **retablos barrocos** acabaron repartidos por iglesias de **Sahagún** y **Gradefes**, algunas de sus **columnas** se reutilizaron en corrales y varios **sillares** se emplearon en la fachada del **pósito de Cea**.
+Las [desamortizaciones](https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_en_Espa%C3%B1a) de Mendizábal (1836) y de Madoz (1855) cambiaron la propiedad de la tierra. La primera puso en venta los bienes del clero regular; la segunda, también los de los municipios y otras corporaciones. En la ribera del Cea el gran propietario eclesiástico era el monasterio de San Benito de Sahagún, cuyas tierras salieron a subasta tras la exclaustración. No se ha publicado un estudio de los bienes desamortizados en el término de Cea.
 
-En torno a 1869, en el contexto de las reformas municipales del siglo XIX en España, Cea debió consolidar su organización como ayuntamiento constitucional. Fue un momento clave en el que la antigua estructura de villa de realengo o vinculada a señorío dio paso a un modelo administrativo moderno, con representantes elegidos entre los propios vecinos y un marco normativo acorde con la legislación liberal de la época.
+El caso más conocido de la provincia es el de San Pedro de Eslonza, que no está en la comarca de Cea sino en Gradefes. Se subastó por 40.000 reales y se desmontó: su retablo mayor, el reloj, las campanas, el púlpito y la sillería están hoy en Villamañán, y sus portadas en la iglesia de Renueva, en León. No hay prueba de que ninguna pieza de Eslonza llegara a Cea.
+
+## El ayuntamiento
+
+Cea era ya cabeza de ayuntamiento constitucional en la década de 1840. Madoz lo describe en 1847 con once pueblos: Bustillo, Cea, Celada, Juara, Riosequillo, Saelices del Río, San Martín de la Cueza, Sotillo, Villalebrín, Villalmán y Villazán.
+
+El cambio importante llegó poco después. Con el censo de 1857, «Saelices se crea por segregación de parte del territorio de Cea», según el repertorio oficial de variaciones municipales. El nuevo municipio, llamado Saelices del Río desde el censo de 1877, se quedó con Bustillo de Cea. Por eso la población del municipio de Cea bajó de 1201 habitantes en 1842 a 523 en 1857. En sentido contrario, San Pedro de Valderaduey, que en 1847 era del ayuntamiento de Villavelasco, pasó en algún momento a Cea: en 1860 el municipio volvía a tener 907 habitantes, y en 1911 San Pedro figura ya como agregado de Cea. No se ha encontrado la fecha exacta del cambio. Saelices y Cea volverían a unirse en 1977 ([capítulo 40](/docs/historia/parte-7/cap-40-anos-60-80-el-exodo-rural-y-el-pan-del-olvido)).
+
+## El censo de 1887
+
+El Estado liberal trajo también los censos de población periódicos. El de 1887, elaborado por el Instituto Geográfico y Estadístico (el Instituto Nacional de Estadística no se creó hasta 1945), dio al municipio de Cea 1034 habitantes de hecho. La serie del siglo XIX muestra una población estable en torno al millar: 881 en 1877, 1034 en 1887, 1024 en 1897 y 1087 en 1900.
+
+Aunque el gobierno local estaba ya en manos de vecinos elegidos, las condiciones materiales apenas mejoraron. Las malas cosechas, los inviernos largos y la dependencia del ciclo agrícola seguían haciendo frágil la economía de la villa.
 
 :::info El fin del Antiguo Régimen en Cea
-- **1836 / 1855** — las **desamortizaciones** de Mendizábal y Madoz desmantelan la propiedad eclesiástica.
-- El **Monasterio de Eslonza** se vende «piedra a piedra»; algunos sillares acaban en el **pósito de Cea**.
-- **~1869** — Cea se consolida como **ayuntamiento constitucional**, con representantes elegidos entre los vecinos.
+- 1789: Cea, villa de señorío del duque del Infantado.
+- 1811, 1823 y 1837: abolición de los señoríos jurisdiccionales.
+- 1836 y 1855: desamortizaciones de Mendizábal y Madoz.
+- 1847: Cea es cabeza de un ayuntamiento de once pueblos (Madoz).
+- 1857: se segrega el municipio de Saelices, llamado Saelices del Río desde 1877.
+- 1887: el censo da 1034 habitantes al municipio.
 :::
 
-En paralelo, el siglo trajo las primeras herramientas estadísticas del **Estado moderno**: los **censos**. En **1887**, el **Instituto Nacional de Estadística** registraba en Cea:
+## El marquesado de Cea
 
--   **1.102 habitantes**,  
-    
--   **237 casas**,  
-    
--   **2 escuelas** (una de niños y otra de niñas),  
-    
--   **1 médico** y **1 comadrona**.  
-    
+El marquesado de Cea lo creó Felipe III el 11 de noviembre de 1599 para Cristóbal Gómez de Sandoval, hijo del duque de Lerma. El 20 de enero de 1604 el rey le concedió además el ducado de Cea, pero a título personal: no está acreditado que fuera hereditario, su rehabilitación se pidió en 1920 y en 1979 y fue denegada las dos veces, y hoy figura como caducado. El marquesado, en cambio, siguió transmitiéndose. Por sentencia de 17 de noviembre de 1659 pasó a Catalina Gómez de Sandoval y Mendoza y, con ella, a la casa del Infantado.
 
-Aunque la administración local pasó a manos elegidas entre los vecinos, las condiciones materiales apenas cambiaron: las malas cosechas, los inviernos largos y la dependencia de los ciclos agrícolas mantenían a la villa en una situación frágil. Las instituciones se modernizaban, pero las preocupaciones cotidianas seguían siendo las mismas.
+En el siglo XX lo tuvieron Joaquín de Arteaga, XV marqués (1910-1947); Íñigo de Arteaga y Falguera (1947-1997); Íñigo de Arteaga y Martín (1997-2002) y Almudena de Arteaga, XVIII marquesa (2002-2019), que es también duquesa del Infantado. En 2019 su hija, María Teresa Anchústegui y de Arteaga, recibió el título por distribución de su madre; la carta de sucesión se publicó en el BOE el 1 de octubre de 2019.
 
-Con todo, a finales del siglo XIX Cea quedó integrada en las estructuras administrativas del Estado liberal, con un ayuntamiento constitucional, escuelas públicas y registros estadísticos regulares.
-
-### **El marquesado de Cea hoy**
-
-El **marquesado de Cea**, instituido en 1599 por Felipe III a favor de Cristóbal Gómez de Sandoval y Rojas, tiene origen en su espléndida conexión con los condes —luego duques— de Lerma, señores de la villa de Cea. Desde entonces, el título se ha transmitido a lo largo de los siglos dentro de la nobleza española.
-
-En nuestra era contemporánea, el marquesado sigue vivo gracias a María Teresa Anchústegui y de Arteaga, quien recibió oficialmente el título en 2019. La sucesión fue resultado de una distribución familiar promovida bajo la nueva legislación de herencia, donde **Almudena de Arteaga**, su hermana mayor, ostentaba hasta entonces el marquesado, aunque conservó otros títulos como el ducado del Infantado.
-
-**María Teresa Anchústegui**, aunque ya no ejerce poder formal en Cea —puesto que la nobleza española carece hoy de funciones gubernamentales— sigue vinculando simbólicamente la historia de la villa con oficinas cortesanas y linajes históricos. Su título mantiene viva la memoria de siete siglos de condes y marqueses, desde el primer marqués del linaje Sandoval hasta la actualidad.
+La titular no tiene hoy ninguna función en Cea, porque los títulos nobiliarios carecen de atribuciones de gobierno, y el título tampoco implica la propiedad del castillo. El marquesado conserva un vínculo simbólico con la villa que dio nombre al título hace más de cuatro siglos.
 
 ![](/img/libro/img-061.png)
 
@@ -57,6 +57,13 @@ En nuestra era contemporánea, el marquesado sigue vivo gracias a María Teresa 
 
 ## Fuentes y referencias
 
-- [Desamortización en España](https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_en_Espa%C3%B1a) — las leyes de Mendizábal (1836) y Madoz (1855).
-- [Instituto Nacional de Estadística](https://www.ine.es/) — censo de población de 1887.
-- Cadenas y Vicent, V. de: _Elenco de Grandezas y Títulos Nobiliarios Españoles_ — sucesión del marquesado de Cea.
+- [Desamortización en España](https://es.wikipedia.org/wiki/Desamortizaci%C3%B3n_en_Espa%C3%B1a): las leyes de Mendizábal (1836) y Madoz (1855).
+- [Monasterio de San Pedro de Eslonza](https://es.wikipedia.org/wiki/Monasterio_de_San_Pedro_de_Eslonza): venta y dispersión de sus bienes.
+- Madoz, P. (1847): *Diccionario geográfico-estadístico-histórico de España*, t. VI, voz «Cea». Madrid.
+- *España dividida en provincias e intendencias* (1789). Madrid. Provincia de León, «Jurisdicción de Cea».
+- Ministerio de Administraciones Públicas (2008): [*Variaciones de los municipios de España desde 1842*](https://www.hacienda.gob.es/SGT/catalogo_sefp/100_variaciones-internet.pdf), pp. 176-182.
+- INE: *Alteraciones de los municipios en los Censos de Población desde 1842* (población de hecho, 1842-1900).
+- «Anuario de 1911», reproducido por E. Vilar en «Once de octubre», [*Sahagún Digital*](https://sahagundigital.com/art/1637/once-de-octubre) (11 de octubre de 2017).
+- [Marquesado de Cea](https://es.wikipedia.org/wiki/Marquesado_de_Cea) y [Ducado de Cea](https://es.wikipedia.org/wiki/Ducado_de_Cea) (Wikipedia, con apoyo en Soler Salcedo, *Nobleza española. Grandezas inmemoriales*, 2020).
+- Orden JUS/977/2019, carta de sucesión en el marquesado de Cea. *Boletín Oficial del Estado*, 1 de octubre de 2019.
+- Cadenas y Vicent, V. de: *Elenco de Grandezas y Títulos Nobiliarios Españoles*.

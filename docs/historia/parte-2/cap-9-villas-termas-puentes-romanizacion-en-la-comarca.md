@@ -2,7 +2,7 @@
 title: "Romanización en la comarca de Cea: villas, termas y puentes romanos"
 sidebar_label: "9. Villas, termas, puentes: romanización en la comarca"
 sidebar_position: 2
-description: "Huellas romanas en la comarca de Cea (León): villas en Villaverde y Almanza, estructuras en Grajal y Valderas, y el debate sobre el origen romano del puente de Cea."
+description: "Huellas romanas en el término de Cea (León): los grandes yacimientos detectados por la prospección de la Universidad de León, las villae tardorromanas de Viñoza y Las Quintanas, la villa de Galleguillos de Campos y el debate sobre el origen romano del puente."
 image: "/img/libro/img-026.png"
 ---
 
@@ -10,29 +10,35 @@ image: "/img/libro/img-026.png"
 
 ![](/img/libro/img-026.png)
 
-_“Roma no impuso. Roma sedujo. Regaló mosaicos, vino caliente, braseros y palabras que se nos pegaron para siempre.”_
+La romanización cambió el paisaje, la lengua, el trabajo y la vida diaria. En el casco de Cea no se conoce ninguna villa romana, pero el término municipal sí tiene yacimientos de esa época, y en la comarca se repite un modelo bien conocido en la Meseta: la villa rústica.
 
-La romanización no fue solo una conquista, sino una transformación del entorno, la lengua, el trabajo y la vida cotidiana. Aunque **no se han excavado villas romanas** en el núcleo de Cea, los hallazgos en municipios cercanos como **Villaverde, Almanza, Grajal de Campos o Valderas** permiten reconstruir un modelo que probablemente se repitió aquí: la **villa rústica leonesa**.
+Estas villas eran explotaciones agrícolas y ganaderas. En ellas vivían los propietarios junto a jornaleros, esclavos y criados, que cultivaban trigo, lino y cebada. La oveja tenía mucho peso: la lana se enviaba a talleres lejanos, quizá hasta Astorga, donde las calzadas enlazaban con las grandes rutas del Imperio. Las villas tenían silos subterráneos, hornos de cerámica y conducciones de agua, y las más ricas contaban incluso con termas privadas calentadas por [hipocausto](https://es.wikipedia.org/wiki/Hipocausto), como la de La Olmeda, en Palencia.
 
-Estas villas eran **centros agroganaderos** organizados en torno a la producción agrícola. En ellas convivían los propietarios con jornaleros, esclavos y servidores, ocupados en el cultivo de **trigo, lino y cebada**. El **ganado ovino** era una pieza fundamental: su lana se enviaba a talleres lejanos, quizá hasta Astorga, donde las calzadas enlazaban con rutas mayores del Imperio. Las villas contaban con **silos subterráneos, hornos cerámicos y sistemas de conducción de agua**, señal de una gestión avanzada del territorio. Las más ricas disponían incluso de **termas privadas con [hipocausto](https://es.wikipedia.org/wiki/Hipocausto)**.
+## Lo que ha encontrado la prospección del término
 
-Los vestigios son claros: **tegulae, molinos de mano, ladrillos estampados y fragmentos de mosaicos** han aparecido en varios puntos del valle medio del Cea. Cerca de **Villamartín y Sahagún**, las inscripciones funerarias en **latín vulgar** y los altares dedicados a divinidades menores muestran cómo las creencias romanas se mezclaban con las tradiciones locales. En Valderas y Grajal, los restos de villas con **patios porticados** y muros de [**opus caementicium**](https://es.wikipedia.org/wiki/Opus_caementicium) reflejan un paisaje en el que la arquitectura importada convivía con la vida campesina hispana.
+Lo que se sabe del término de Cea en época romana procede de los trabajos dirigidos por la profesora Margarita Fernández Mier, de la [Universidad de León (ULE)](https://www.unileon.es/), con un equipo de las universidades de León, País Vasco y Salamanca y del [Consejo Superior de Investigaciones Científicas (CSIC)](https://www.csic.es/). Se desarrollaron dentro de los proyectos «La formación de los paisajes del Noroeste peninsular durante la Edad Media (siglos V-XII)» (ref. HAR2010-21950-C03-03) y «León en la Alta Edad Media: el territorio de Cea entre los siglos V al XII» (ref. LE302A11-1).
 
-En el caso concreto de **Cea**, no hay **pruebas arqueológicas sólidas** de una presencia romana estable en el núcleo actual del pueblo. No han aparecido villas, termas ni restos visibles en sus inmediaciones, solo **fragmentos dispersos** —algún trozo de cerámica, una moneda suelta, referencias a piedras labradas— insuficientes por sí solos para hablar de un **asentamiento permanente**.
+El equipo hizo una prospección de cobertura total del término municipal, es decir, recorrió todo el terreno, y según su publicación de 2013 documentó «grandes yacimientos de época romana y medieval». Los romanos están en lugares abiertos, relacionados de forma laxa con las corrientes de agua; los altomedievales, en cambio, se concentran en los alrededores del actual núcleo de Cea y buscan lugares prominentes. En 2012 se excavó en dos de esos puntos, los parajes de La Cabaña y las Eras de San Pedro.
 
-El **puente de Cea**, al que la tradición popular atribuyó durante generaciones un origen romano, no escapa al destino común de tantas otras construcciones en la península: casi todos los puentes antiguos fueron llamados “romanos” por la memoria colectiva, y **casi ninguno lo es en sentido estricto**. Es posible, eso sí, que su base conserve **algún rastro de cimentación antigua**, lo que sugeriría la existencia de un poblado vinculado al **vado del río**, pero hasta ahora no hay certezas.
+P. Aparicio, del mismo equipo, identificó como _villae_ tardorromanas dos yacimientos «bien catalogados» al oeste del río Cea, Viñoza (o Viñozas) y Las Quintanas, junto a asentamientos agrarios menores en el valle del Valderaduey. Su estudio abarca siete municipios del valle, y no precisa en qué término exacto están estas dos villas. Entre los demás yacimientos que cita figuran El Castillo, El Castro, Las Eras de San Pedro, Picón de Pata, La Cabaña, La Carrera, Los Cercados, San Salvador, San Miguel, San Juan y las ermitas de Villarretel y del Cristo del Humilladero.
 
-El panorama cambia si ampliamos la mirada hacia el **territorio circundante**. Diversos hallazgos en la comarca —fuera del núcleo actual de Cea— confirman la **existencia de villas romanas** en enclaves próximos, lo que demuestra que la zona sí formaba parte de los circuitos económicos y agrarios del Imperio. Aunque no podamos hablar de una ocupación directa en Cea, es razonable pensar que su entorno estuvo condicionado por estas estructuras y por las rutas de tránsito que las conectaban.
-
-:::note Cea, un punto en blanco en el mapa arqueológico
-A diferencia de villas vecinas bien documentadas, **en el núcleo de Cea no han aparecido villas, termas ni restos romanos visibles**. Solo fragmentos sueltos. La hipótesis más sólida hoy: Cea fue un **espacio de paso y frontera**, no un asentamiento romano consolidado.
+:::note Cea en el mapa arqueológico
+En el casco de Cea no han aparecido villas ni termas, pero la prospección del término municipal ha documentado grandes yacimientos romanos en terrenos abiertos junto a los cursos de agua, y en el valle se conocen dos _villae_ tardorromanas, Viñoza y Las Quintanas. El poblamiento romano estaba en el llano; el medieval subió después a los altos que rodean la villa.
 :::
 
-Esta interpretación se refuerza gracias a los trabajos liderados por la profesora **Margarita Fernández Mier**, de la [**Universidad de León (ULE)**](https://www.unileon.es/), al frente de un equipo interdisciplinar de las universidades de León, País Vasco, Salamanca y del [**Consejo Superior de Investigaciones Científicas (CSIC)**](https://www.csic.es/). Sus investigaciones, desarrolladas en el marco de los proyectos _“La formación de los paisajes del Noroeste peninsular durante la Edad Media (Siglos V-XII)”_ (Ref. HAR2010-21950-C03-03) y _“León en la Alta Edad Media: el territorio de Cea entre los siglos V al XII”_ (Ref. LE302A11-1), han permitido **reinterpretar el papel histórico** de este territorio en la transición del mundo romano al medieval.
+## La villa de Galleguillos de Campos
 
-Según estos estudios, más que un enclave romano consolidado, **Cea habría funcionado como un espacio de paso y frontera**, marcado por el tránsito y por ocupaciones puntuales vinculadas a un antiguo **castro prerromano** cercano. La huella romana en el lugar, de existir, fue tenue.
+Aguas abajo, en Galleguillos de Campos, la empresa Antequem excavó en las obras del canal de Payuelos un yacimiento de unas 30 hectáreas ocupado entre los siglos II y VIII. Apareció el pavimento cerámico de una villa romana, quizá de un hipocausto, unos 45 m de vía romana paralela al río Cea y una necrópolis de 53 tumbas con ajuares de los siglos IV a VI. La noticia, publicada por el _Diario de León_ en 2021 a partir del informe técnico, muestra en el bajo Cea el mismo paso de la villa romana a la aldea altomedieval que se intuye en el término de Cea. Galleguillos aparece en el siglo X dentro del alfoz de Cea (capítulo 17) y en el tratado de Fresno-Lavandera de 1183.
 
-Hoy, Cea sigue siendo **un punto en blanco en el mapa arqueológico romano**. Esa misma ausencia de datos mantiene abierta la investigación: cada fragmento cerámico y cada nuevo hallazgo pueden ayudar a reconstruir una etapa todavía poco conocida.
+## Otros hallazgos citados
+
+Se han mencionado también, en distintos puntos de la comarca, tegulae, molinos de mano, ladrillos estampados y fragmentos de mosaico, inscripciones funerarias en latín vulgar y altares cerca de Villamartín y de Sahagún, y restos de villas con patios porticados y muros de [opus caementicium](https://es.wikipedia.org/wiki/Opus_caementicium) en Grajal y en Valderas (esta última ya lejos, en el sur de la provincia). No hemos localizado la publicación de estos hallazgos, así que hay que tomarlos con reserva.
+
+## El puente
+
+La tradición popular atribuyó durante generaciones un origen romano al puente de Cea, como ha ocurrido con tantos otros en la Península: casi todos los puentes antiguos se han llamado «romanos», y casi ninguno lo es en sentido estricto. Puede que su base conserve restos de una cimentación antigua, que encajaría con un camino ligado al vado del río, pero no hay nada seguro (véase el capítulo 10).
+
+Las primeras conclusiones del proyecto de la Universidad de León presentaban Cea como un lugar de tránsito y de frontera, con una huella romana escasa. La prospección del término matiza esa imagen: hubo poblamiento romano, y no pequeño, aunque disperso por el llano y no en el cerro. Mientras no se publiquen las excavaciones de La Cabaña y las Eras de San Pedro, el periodo seguirá siendo de los peor conocidos de la historia local.
 
 ![](/img/libro/img-027.png)
 
@@ -40,6 +46,9 @@ Hoy, Cea sigue siendo **un punto en blanco en el mapa arqueológico romano**. Es
 
 ## Fuentes y referencias
 
-- Fernández Mier, M. et al.: proyectos _«La formación de los paisajes del Noroeste peninsular durante la Edad Media (siglos V-XII)»_ (HAR2010-21950-C03-03) y _«León en la Alta Edad Media: el territorio de Cea entre los siglos V al XII»_ (LE302A11-1) — Universidad de León / CSIC.
-- [Villa romana La Olmeda](https://www.villaromanalaolmeda.com/) (Pedrosa de la Vega, Palencia) — referente para entender el modelo de villa rústica de la Meseta.
-- Regueras Grande, F. (2013): _Villas romanas del Duero. Historia de un paisaje_. Zamora — síntesis sobre las villas tardorromanas del valle.
+- Fernández Mier, M.; Aparicio, P.; González, D.; Fernández, J. y Alonso, P. (2013): «La formación de los paisajes agrarios del Noroeste peninsular durante la Edad Media (siglos V al XII)», _Debates de Arqueología Medieval_, 3, pp. 359-374 (Cea, pp. 370-372).
+- Aparicio Martínez, P. (2012): «Prospección e identificación de registros arqueológicos de la Antigüedad Tardía y la Alta Edad Media. Gestión S.I.G. [...] en el valle del Cea (León)», en _Actas de las II Jornadas de Jóvenes Investigadores del Valle del Duero_, pp. 409-424 (pp. 420-421).
+- Fernández Mier, M. et al.: proyectos «La formación de los paisajes del Noroeste peninsular durante la Edad Media (siglos V-XII)» (HAR2010-21950-C03-03) y «León en la Alta Edad Media: el territorio de Cea entre los siglos V al XII» (LE302A11-1). Universidad de León y CSIC.
+- «El inframundo de Payuelos», _Diario de León_, 7 de marzo de 2021. Excavación de Antequem en Galleguillos de Campos.
+- [Villa romana La Olmeda](https://www.villaromanalaolmeda.com/) (Pedrosa de la Vega, Palencia). Ejemplo de villa rústica de la Meseta.
+- Regueras Grande, F. (2013): _Villas romanas del Duero. Historia de un paisaje_. Zamora.

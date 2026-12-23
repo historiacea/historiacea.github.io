@@ -1,8 +1,8 @@
 ---
-title: "La Nodicia de Kesos: el queso más antiguo de España menciona Cea"
+title: "La Nodicia de Kesos y la primera mención de Cea en romance"
 sidebar_label: "16. La Nodicia de Kesos: el queso más antiguo de España"
 sidebar_position: 4
-description: "La Nodicia de Kesos (974-975 d.C.) es el primer documento en castellano que menciona Cea, León. Un inventario de quesos monacal en el origen del idioma español."
+description: "La Nodicia de Kesos (hacia 974-980), uno de los primeros textos en romance leonés, es una cuenta de los quesos gastados en el monasterio de Rozuela que menciona Cea (Cegia)."
 image: "/img/libro/img-041.png"
 ---
 
@@ -12,19 +12,17 @@ image: "/img/libro/img-041.png"
 
 ![](/img/libro/img-042.png)
 
-![El monje que escribió la Nodicia de Kesos hacia el año 974 en un scriptorium del valle del Cea](/img/ia/nodicia-kesos-monje.jpg)
+![Recreación del monje que escribió la Nodicia de Kesos hacia 974-980 en el monasterio de los santos Justo y Pastor de Rozuela](/img/ia/nodicia-kesos-monje.jpg)
 
-_“Fue solo un inventario de quesos. Pero al escribirlo, encendieron el idioma.”_
+Hacia 974-980 (las ediciones proponen 974-975 o «hacia el 980»), en el monasterio de los santos Justo y Pastor de Rozuela, cerca de León y vinculado a la catedral, el despensero aprovechó el dorso de un pergamino para un asunto menor: anotar los quesos que había gastado. Aquella anotación ha acabado teniendo un valor que su autor no podía imaginar.
 
-Entre los años **974 y 975**, en el antiguo **monasterio de los santos Justo y Pastor de Rozuela** —o en algún otro cercano—, un monje tomó un trozo de pergamino para anotar una tarea menor: **llevar la cuenta de los quesos** que entregaban los pastores de varios pueblos. Ese registro acabaría teniendo un valor que su autor no podía prever.
+Es la [Nodicia de Kesos](https://es.wikipedia.org/wiki/Nodicia_de_kesos), una lista breve escrita no en latín sino en el romance que se hablaba en el reino de León, con una ortografía todavía vacilante. Los filólogos la consideran uno de los testimonios más antiguos del romance leonés, y en ella aparece escrita la palabra «kesos», que procede del latín _caseus_ y es la antecesora de «queso».
 
-Se trata de la [**Nodicia de Kesos**](https://es.wikipedia.org/wiki/Nodicia_de_kesos), un breve inventario redactado en un **latín muy deteriorado**, con numerosos giros y palabras del habla popular. Los filólogos la consideran un texto de transición, en el que **el latín empieza a quebrarse** y asoman las raíces del castellano. En él aparece por primera vez la palabra “**kesos**”, derivada de _caseus_, antecedente de “queso”. Es uno de los primeros testimonios escritos del romance peninsular.
-
-:::tip ¿Por qué es tan importante?
-La **Nodicia de Kesos** (c. 974-975) es uno de los textos más antiguos en **romance peninsular**: un inventario de quesos donde el latín ya se ha roto y asoma el castellano. Y en él, **«que baron a Cegia, II»** —«que llevaron a Cea, dos»— inscribe el nombre de la villa en el **acta de nacimiento del idioma**.
+:::tip Por qué es importante
+La Nodicia de Kesos (hacia 974-980) es uno de los textos más antiguos en romance peninsular: una cuenta de quesos en la que ya no se escribe latín sino la lengua hablada en León. En ella figura la línea «que baron a Cegia, II» («que llevaron a Cea, dos»), que deja escrito el nombre de Cea, o de su comarca, en uno de los primeros documentos de la lengua.
 :::
 
-Según la reciente edición de Fernández Catón _et al_., 2003:
+Según la edición de Fernández Catón _et al._ (2003):
 
 _(1.ª columna)_
 
@@ -34,23 +32,30 @@ _(2.ª columna)_
 
 _/ que lebaron en fosado, / II, ad ila tore; / 18_ **_que baron a Cegia, / II, quando la talia-_** _/ ron Ila mesa; II que / 21 lebaron LeIone; II / ...s...en / u...re... / 24...que.... / ...c... / ...e...u... / 27 ...alio (?) ... / ... / ... / g...Uane Ece; alio ke le- / 30 ba de sopbrino de Gomi / de do...a...; IIII que espi- / seron quando llo rege / 33 uenit ad Rocola; / I qua Salbatore Ibi / uenit._
 
-Una versión al castellano actual de la _Nodicia_ podría ser:
+Una versión en castellano actual podría ser esta:
 
 _Relación de los quesos que gastó el hermano Jimeno: En el trabajo de los frailes, en el viñedo de cerca de San Justo, cinco quesos. En el otro del abad, dos quesos. En el que pusieron este año, cuatro quesos. En el de Castrillo, uno. En la viña mayor, dos \[...\] que llevaron en fonsado a la torre, dos._ **_Que llevaron a Cea cuando cortaron la mesa, dos._** _Dos que llevaron a León \[...\] otro que lleva el sobrino de Gomi \[...\] cuatro que gastaron cuando el rey vino a Rozuela. Uno cuando Salvador vino aquí_.
 
-Dos quesos. Con esa simple anotación, **Cea** quedó registrada en uno de los textos clave de la historia del idioma.
+## La siega y la comarca
 
-Más allá de su valor lingüístico, la Nodicia ofrece **información social**. Refleja una comunidad campesina activa, dedicada al ordeño de ovejas y a la elaboración de queso, que entregaba sus piezas como **diezmo, renta o pago** al monasterio. Junto a Cea aparecen pueblos como **Fresno, Carrizo, Mayorga o Villaverde**, todos en la órbita del **[Monasterio de Sahagún](https://es.wikipedia.org/wiki/Monasterio_de_San_Benito_de_Sahag%C3%BAn)**, en plena expansión por entonces.
+La línea de Cea tiene una lectura nueva. José Manuel Ruiz Asencio y José Ramón Morala, en su estudio de la Nodicia para el Instituto Castellano y Leonés de la Lengua, proponen que _«quando la taliaron ila mesa»_ es un error del escriba por _mese_, «la mies». El sentido sería entonces «dos [quesos] que llevaron a Cea cuando segaron la mies»: la comida o la paga de los segadores, y no el momento en que «cortaron la mesa», que no tiene sentido claro.
 
-El documento describe una escena cotidiana: pastores que recorrían caminos, monjes que anotaban cifras y quesos entregados al monasterio. Aquel registro de aspecto modesto se ha convertido en una fuente de primer orden.
+Los mismos autores advierten que _Cegia_ puede referirse a la comarca o cuenca del Cea más que a la villa, porque en el fondo documental de Rozuela no hay ninguna otra referencia a Cea. Si el monasterio tenía tierras de cereal en el valle, los quesos irían a alimentar a quienes las segaban.
 
-Al escribir “**kesos**” en lugar de _caseus_, aquel monje dejó uno de los **primeros testimonios escritos del futuro castellano**. Y Cea, gracias a dos quesos entregados hace más de mil años, quedó ligada a los orígenes del idioma.
+Los lugares que nombra la Nodicia son pocos: San Justo, Castrillo, «la torre» a la que se fue en fonsado (una expedición militar), _Cegia_, León, _Uane Ece_ (La Bañeza, según Ruiz Asencio) y Rozuela, donde un rey estuvo de visita. No aparecen Fresno, Carrizo, Mayorga ni Villaverde, que alguna vez se han citado, y el texto no tiene relación con el monasterio de Sahagún.
+
+## Lo que cuenta el documento
+
+La Nodicia informa también sobre la vida de su tiempo, aunque no del modo que a veces se ha dicho. No es una lista de quesos entregados por pastores como renta o diezmo, sino de quesos que salieron de la despensa: para los frailes que trabajaban en las viñas, para los hombres que fueron en fonsado, para los segadores de Cea, para un viaje a León o para la visita del rey. No dice de qué animal eran. Lo que se ve en ella es la economía corriente de un monasterio pequeño, con viñas propias, gente que va y viene por los caminos y un hermano que apunta lo que gasta.
+
+Al escribir «kesos» en lugar de _caseus_, el hermano Semeno dejó uno de los primeros testimonios escritos del romance leonés, y Cea, por dos quesos llevados allí hace más de mil años, figura en los orígenes de la lengua escrita.
 
 ---
 
 ## Fuentes y referencias
 
-- Fernández Catón, J. M. et al. (2003): _Documentos selectos para el estudio de los orígenes del romance en el Reino de León. Siglos X-XII_. León, Centro de Estudios e Investigación «San Isidoro» — la edición de referencia de la _Nodicia_.
-- [Nodicia de Kesos](https://es.wikipedia.org/wiki/Nodicia_de_kesos) — el documento, su contexto y su valor lingüístico.
+- Fernández Catón, J. M. et al. (2003): _Documentos selectos para el estudio de los orígenes del romance en el Reino de León. Siglos X-XII_. Centro de Estudios e Investigación «San Isidoro». Edición de la _Nodicia_.
+- Ruiz Asencio, J. M. y Morala, J. R.: _Nodicia de kesos. Un testimonio del romance leonés más antiguo_. Instituto Castellano y Leonés de la Lengua (col. Beltenebros, 40), prólogo y pp. 99 y 123 ss. Lectura _mese_ («mies») y _Cegia_ como comarca.
+- [Nodicia de Kesos](https://es.wikipedia.org/wiki/Nodicia_de_kesos). Wikipedia.
 - El original se conserva en el [Archivo de la Catedral de León](https://catedraldeleon.org/) (Mss. 852v).
-- Menéndez Pidal, R. (1926): _Orígenes del español_. Madrid — obra fundacional sobre los primeros textos romances.
+- Menéndez Pidal, R. (1926): _Orígenes del español_. Madrid.

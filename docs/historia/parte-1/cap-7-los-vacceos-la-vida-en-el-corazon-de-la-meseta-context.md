@@ -8,75 +8,75 @@ image: "/img/libro/img-016.png"
 
 # Capítulo 7. Los vacceos: la vida en el corazón de la meseta (Contexto)
 
-![](/img/libro/img-016.png)
+![Oppidum vacceo en la meseta del Duero](/img/libro/img-016.png)
 
-_"Entre los fértiles valles del Duero y los ríos que surcan la meseta, surgió un pueblo que cultivaba la tierra, forjaba el hierro y veneraba a los cielos: los vacceos, guardianes de una cultura que dejó su huella en cada cerro, cada río y cada camino."_
-
-En el territorio al norte del Duero, de valles fértiles y amplias parameras, se desarrolló la cultura que los autores antiguos llamaron **vacceos**. Ya en **220 a. C.** [Polibio](https://es.wikipedia.org/wiki/Polibio) los menciona como un pueblo organizado y asentado. Según la investigación arqueológica actual, su origen se remonta a **mediados del siglo V a. C.**, por evolución de la [Cultura del Soto de Medinilla](https://es.wikipedia.org/wiki/El_Soto_de_Medinilla): comunidades de adobe, tapial y madera que, desde los siglos VII–VI a. C., consolidaron una agricultura cerealista intensiva, ampliaron la ganadería —sobre todo bovina— y desarrollaron contactos comerciales con regiones del sur.
+En el territorio al norte del Duero, de valles fértiles y amplias parameras, se desarrolló la cultura cuyos portadores los autores antiguos llamaron vacceos. En 220 a. C. [Polibio](https://es.wikipedia.org/wiki/Polibio) ya los menciona como un pueblo organizado y asentado. Según la investigación arqueológica actual, su origen se remonta a mediados del siglo V a. C., por evolución de la [cultura del Soto de Medinilla](https://es.wikipedia.org/wiki/El_Soto_de_Medinilla). Eran comunidades que construían con adobe, tapial y madera y que, desde los siglos VII y VI a. C., habían consolidado una agricultura cerealista intensiva, ampliado la ganadería, sobre todo la bovina, y abierto contactos comerciales con las regiones del sur.
 
 :::info Los vacceos en cifras
-- **~45.000 km²** de territorio: toda la actual Valladolid y partes de León, Palencia, Burgos, Segovia, Ávila, Salamanca y Zamora.
-- **Oppida de 10–26 ha** con murallas de **6–7 m de grosor** (Pintia, Cauca).
-- Ciudades de **5.000–6.000 habitantes** en su apogeo.
-- En Pintia, **el mayor horno alfarero de la Edad del Hierro de Europa occidental**.
+- Unos 45.000 km² de territorio: toda la actual provincia de Valladolid y partes de León, Palencia, Burgos, Segovia, Ávila, Salamanca y Zamora.
+- _Oppida_ de 10 a 26 ha, con murallas de 6 a 7 m de grosor (Pintia, Cauca).
+- Ciudades de 5000 a 6000 habitantes en su apogeo.
+- En Pintia, el mayor horno alfarero de la Edad del Hierro de Europa occidental.
 :::
 
 ## Orígenes y evolución
 
-Los vacceos no fueron fruto de una irrupción externa, sino el resultado de procesos locales de continuidad cultural que, desde el siglo V a. C., aceleraron la complejidad social: de las aldeas soteñas surgieron **grandes oppida** planificados —auténticas ciudades-estado— con murallas de **hasta 6–7 m** de grosor ([Pintia](https://es.wikipedia.org/wiki/Pintia), Cauca), basamentos pétreos y alzados de adobe. La arqueología documenta complejos defensivos con fosos, empalizadas y, en Pintia, incluso un **campo minado**, prueba de una temprana preocupación por la seguridad. Lejos de ser homogéneos, estos núcleos crecieron sobre cerros, meandros o espigones interfluviales, con tramas **pseudortogonales** de calles y manzanas, y en ocasiones con barrios extramuros. Las primeras referencias históricas ya los muestran como una red de centros urbanos de varias hectáreas, organizados para **controlar amplios territorios agrícolas** y ejercer autoridad sobre la población dispersa. **Cauca, Intercatia o Pallantia** destacan como polos militares y económicos —lo subrayan [Tácito](https://es.wikipedia.org/wiki/T%C3%A1cito) y [Apiano](https://es.wikipedia.org/wiki/Apiano)— donde se congregaban miles de habitantes, guerreros y comerciantes: una sociedad de agricultores y, a la vez, **formidables combatientes**, capaces de reunir grandes ejércitos (aunque las cifras de las fuentes clásicas probablemente estén exageradas).
+Los vacceos no llegaron de fuera. Fueron el resultado de una evolución local que, desde el siglo V a. C., hizo cada vez más compleja la sociedad. De las aldeas soteñas surgieron grandes _oppida_ planificados, verdaderas ciudades-estado, con murallas de hasta 6 o 7 m de grosor ([Pintia](https://es.wikipedia.org/wiki/Pintia), Cauca), zócalos de piedra y alzados de adobe. La arqueología ha documentado sistemas defensivos con fosos y empalizadas; en Pintia, la muralla de adobe y piedra tenía delante un bastión circular, una berma y tres fosos consecutivos que sumaban unos 30 m de anchura. Estos núcleos no eran iguales entre sí: crecieron sobre cerros, meandros o espigones entre ríos, con tramas de calles y manzanas pseudortogonales y, en ocasiones, barrios extramuros.
+
+Las primeras referencias históricas los presentan ya como una red de centros urbanos de varias hectáreas, organizados para controlar amplios territorios agrícolas y ejercer su autoridad sobre la población dispersa. Cauca, Intercatia y Pallantia aparecen en [Apiano](https://es.wikipedia.org/wiki/Apiano) como centros militares y económicos que reunían a miles de habitantes, guerreros y comerciantes. Era una sociedad de agricultores que, al mismo tiempo, combatía con eficacia y podía reunir grandes ejércitos, aunque las cifras de las fuentes clásicas probablemente estén exageradas.
 
 ## Territorio
 
-Más que fronteras rígidas, el mundo vacceo fue la suma de **territorios dependientes de cada ciudad autónoma**. Sus límites variaron con el tiempo y se entrecruzaron con etnias vecinas (textos que oscilan entre adscribir, por ejemplo, a Salmantica a vacceos o vettones). En términos amplios, abarcaron unos **45.000 km²**: toda la actual provincia de Valladolid y áreas de León, Palencia, Burgos, Segovia, Ávila, Salamanca y Zamora, con unidades como **Tierra de Campos, Montes Torozos, el Cerrato** y las campiñas al sur del Duero.
+El mundo vacceo no tenía fronteras rígidas. Era la suma de los territorios que dependían de cada ciudad autónoma, con límites que variaron con el tiempo y se entrecruzaron con los de los pueblos vecinos; los textos dudan, por ejemplo, entre atribuir Salmantica a los vacceos o a los vettones. En conjunto abarcaron unos 45.000 km²: toda la actual provincia de Valladolid y zonas de León, Palencia, Burgos, Segovia, Ávila, Salamanca y Zamora, con comarcas como Tierra de Campos, los Montes Torozos, el Cerrato y las campiñas al sur del Duero.
 
 ## Ciudades y poder urbano
 
-Oppidas como **Cauca, Intercatia, Pallantia o Pintia** superaron con frecuencia las **10 ha**, alcanzando **25–26 ha** en su cénit. Extramuros se situaban alfares y talleres metalúrgicos por el riesgo de incendio, mientras que las necrópolis —como **Las Ruedas** en Pintia— ocupaban espacios sacralizados frente a las defensas. En **Cauca** se ha descubierto una **muralla de finales del siglo IV o inicios del III a. C.**, previa a Roma y Cartago, con carga simbólica además de militar.
+_Oppida_ como Cauca, Intercatia, Pallantia o Pintia superaron a menudo las 10 ha y llegaron a 25 o 26 en su máximo desarrollo. Los alfares y talleres metalúrgicos se situaban fuera de las murallas por el riesgo de incendio, y las necrópolis, como la de Las Ruedas en Pintia, ocupaban espacios sagrados frente a las defensas. En Cauca se ha descubierto una muralla de finales del siglo IV o comienzos del III a. C., anterior a la llegada de Roma y de Cartago, con un valor simbólico además de militar.
 
-La sociedad estuvo **fuertemente jerarquizada**. En la cúspide, aristocracias ecuestres (iuvenes) y, al menos en algunos casos, **senados de ancianos (seniores)** —citado en Cauca, 151 a. C.—. Por debajo, guerreros, artesanos y comerciantes gozaban de mayor consideración que campesinos y pastores; la demografía urbana sugiere ciudades de **5.000–6.000 habitantes** en su apogeo, con población dependiente y servil al servicio de las élites.
+La sociedad estaba muy jerarquizada. En la cúspide se situaban aristocracias ecuestres (_iuvenes_) y, al menos en algunos casos, consejos de ancianos (_seniores_), como el que se cita en Cauca en 151 a. C. Por debajo, guerreros, artesanos y comerciantes tenían más consideración que campesinos y pastores. La demografía urbana sugiere ciudades de 5000 a 6000 habitantes en su apogeo, con una población dependiente y servil al servicio de las élites.
 
 ## Vida cotidiana
 
-La vivienda de **barro y madera**, con suelos apisonados y **fogón central**, articulaba la vida doméstica. En yacimientos como **Pintia** se distinguen almacenes, hornos y talleres cerámicos, además de calles a veces empedradas y dotadas de aceras pétreas. Parte de las materias primas faltaban en el entorno sedimentario (hierro, cobre, estaño, granito para molinos) y llegaban por redes de intercambio; en cambio, la **abundancia de arcillas** explica el desarrollo alfarero: en **Pintia** se localiza **el mayor horno alfarero de la Edad del Hierro de Europa occidental**.
+La casa, de barro y madera, con suelo de tierra apisonada y fogón central, organizaba la vida doméstica. En yacimientos como Pintia se distinguen almacenes, hornos y talleres cerámicos, y calles a veces empedradas y con aceras de piedra. Algunas materias primas no existían en aquel entorno sedimentario (hierro, cobre, estaño, granito para los molinos) y llegaban por redes de intercambio. La abundancia de arcilla, en cambio, explica el desarrollo de la alfarería: en Pintia se ha localizado el mayor horno alfarero de la Edad del Hierro de Europa occidental.
 
-![](/img/libro/img-017.png)
+![Cerámica vaccea](/img/libro/img-017.png)
 
-![](/img/libro/img-018.png)
+![Reconstrucción de una vivienda vaccea](/img/libro/img-018.png)
 
 ## Economía: cereal, vid, ganadería y oficios
 
-El pilar fue el **cereal** (trigos diversos, cebada, avena; algo de mijo y leguminosas), cultivado en vegas próximas con utillaje de hierro y madera (arados, azadas, trillos). Desde el **siglo IV a. C.** hay evidencias de **viticultura** en el ámbito vacceo: el vino se integró en banquetes de élite y rituales funerarios. La ganadería fue variada —**ovicaprinos** mayoritarios, junto a bóvidos, équidos, suidos y aves— y la **lana** se convirtió en recurso de proyección supraregional.
+La base de la economía era el cereal (varios tipos de trigo, cebada, avena y algo de mijo), junto con las leguminosas. Se cultivaba en las vegas cercanas con aperos de hierro y madera: arados, azadas, trillos. Desde el siglo IV a. C. hay pruebas de viticultura en el ámbito vacceo, y el vino pasó a formar parte de los banquetes de las élites y de los ritos funerarios. La ganadería era variada, con predominio de ovejas y cabras, además de bóvidos, équidos, cerdos y aves, y la lana llegó a comerciarse fuera de la región.
 
-![](/img/libro/img-019.png)
+![Aperos y producción agrícola](/img/libro/img-019.png)
 
-En artesanado, destacó la **cerámica** (pastas claras pintadas en negro, rojo y blanco; grises torneadas; negras bruñidas; producción a mano con incisiones; vajilla de cocina y almacenaje; objetos singulares como sonajeros o figurillas). Se fabricaron herramientas de hierro y **armas** (espadas, puñales, escudos) y se practicó una **orfebrería** de marcada personalidad. Aunque **no acuñaron moneda**, circularon y **atesoraron denarios** (tesoros de Pallantia, Rauda, Pintia), junto a joyas y plata.
+Entre los oficios destacó la cerámica: pastas claras pintadas en negro, rojo y blanco, piezas grises a torno, negras bruñidas, producción a mano con decoración incisa, vajilla de cocina y de almacenaje y objetos poco comunes como sonajeros o figurillas. Se fabricaron herramientas de hierro y armas (espadas, puñales, escudos), y la orfebrería tuvo rasgos propios. Los vacceos no acuñaron moneda, pero usaron y atesoraron denarios, como muestran los tesoros de Pallantia, Rauda y Pintia, junto a joyas y plata.
 
-Sobre el **colectivismo agrario** citado por [Diodoro](https://es.wikipedia.org/wiki/Diodoro_S%C3%ADculo), la investigación reciente matiza que pudo ser **una medida excepcional de coordinación económica y militar** en contexto bélico, más que una norma igualitarista estructural.
+[Diodoro](https://es.wikipedia.org/wiki/Diodoro_S%C3%ADculo) atribuye a los vacceos un colectivismo agrario. La investigación reciente matiza que pudo ser una medida excepcional de coordinación económica y militar en tiempo de guerra, más que una norma igualitaria permanente.
 
-## Creencias, rituales y simbolismo
+## Creencias, ritos y simbolismo
 
-La religiosidad vaccea, **no sistematizada**, se vincula a un horizonte **céltico** con influencias mediterráneas. Los espacios de culto probablemente se situaban en el **medio natural** (nemeta, peñascos, lagunas, manantiales, confluencias fluviales). Los textos mencionan **“dioses garantes de los pactos”** (Cauca, 151 a. C.), la importancia de la **luna** —un **eclipse lunar** detuvo a los pallantinos en 137/136 a. C.— y, ya en época romana, las **Duillae** (posible variante de las Matres). Amuletos y **talismanes** (lobos cenitales, cuchillitos miniaturizados, tintinnabula) sugieren prácticas mágicas de protección.
+La religión vaccea, poco sistematizada, pertenece al ámbito céltico, con influencias mediterráneas. Los lugares de culto debían de estar en el medio natural: bosques sagrados (_nemeta_), peñascos, lagunas, manantiales o confluencias de ríos. Los textos mencionan «dioses garantes de los pactos» (Cauca, 151 a. C.) y la importancia de la luna: un eclipse lunar detuvo a los pallantinos en 137-136 a. C. Ya en época romana aparecen las _Duillae_, quizá una variante de las _Matres_. Amuletos y talismanes como los lobos cenitales, los cuchillitos en miniatura o los _tintinnabula_ apuntan a prácticas mágicas de protección.
 
-Los **rituales funerarios** combinan la **cremación normativa** con enterramientos de perinatales bajo suelos domésticos y la **exposición de caídos en combate a los buitres** (psicopompos) según las fuentes clásicas. Los ajuares reflejan **estratificación social** y valores de honor y valentía.
+El rito funerario habitual era la cremación, pero también hay enterramientos de recién nacidos bajo el suelo de las casas y, según las fuentes clásicas, los caídos en combate se exponían a los buitres, a los que se atribuía el papel de conducir las almas. Los ajuares reflejan diferencias sociales y valores ligados al honor y al valor en combate.
 
-![](/img/libro/img-020.png)
+![Necrópolis vaccea](/img/libro/img-020.png)
 
 ## Guerra, Roma y transformación
 
-La historia vaccea se entrelaza con las **guerras celtibéricas**. En **134 a. C.**, Escipión devastó los campos vacceos para aislar [Numancia](https://es.wikipedia.org/wiki/Numancia). Siguieron episodios de resistencia —una **revuelta en 56 a. C.**— y la última gran oposición en **25 a. C.** durante las guerras astur-cántabras. Luego, la **romanización** transformó oppida en **municipia**, reconfigurando instituciones y paisajes sin borrar por completo tradiciones locales.
+La historia vaccea está ligada a las guerras celtibéricas. En 134 a. C. Escipión arrasó los campos vacceos para aislar [Numancia](https://es.wikipedia.org/wiki/Numancia). Hubo después nuevos episodios de resistencia, como la revuelta de 56 a. C. Según Dion Casio, Estatilio Tauro sometió a vacceos, cántabros y astures en 29 a. C., en vísperas de las guerras astur-cántabras. La romanización convirtió después los _oppida_ en _municipia_ y cambió instituciones y paisajes, aunque sin borrar del todo las tradiciones locales.
 
-**Los guerreros vacceos** combatían mayoritariamente como infantería ligera, organizada en bandas de parentesco, con formación flexible para hostigar y entrar luego al choque. Portaban **escudos circulares (caetra) u ovales**, lanza de asta y venablos, y protecciones sencillas de cuero; las élites podían sumar casco y malla. Su arma corta característica **no era la falcata**, sino la **espada tipo Miraveche** descrita para la Meseta: **hoja estrecha de doble filo con caras facetadas (≈47 cm), guarda en cruz con _gavilanes curvos_ que forman óvalos, espiga larga y pequeño pomo cónico/naviforme**, a veces en **vaina broncínea en abanico** decorada con verracos. Además de su eficacia práctica, esta panoplia tenía una **carga simbólica** ligada al honor del guerrero y a los emblemas del grupo.
+Los guerreros vacceos combatían sobre todo como infantería ligera, organizada en bandas de parentesco, con una formación flexible que hostigaba primero y pasaba luego al choque. Llevaban escudos circulares (_caetra_) u ovalados, lanza y venablos, y protecciones sencillas de cuero; las élites podían añadir casco y cota de malla. No usaban la falcata. Entre sus armas cortas abundan los puñales de tipo Monte Bernorio y las espadas de antenas; la espada de tipo Miraveche, propia del alto Ebro y del norte de Burgos (Miraveche, Monte Bernorio), aparece también en la Meseta. Esta última tiene hoja estrecha de doble filo con caras facetadas (unos 47 cm), guarda en cruz con gavilanes curvos que forman óvalos, espiga larga y pequeño pomo cónico o naviforme. A veces se guardaba en una vaina de bronce en abanico decorada con verracos. Además de su uso práctico, este armamento tenía un valor simbólico ligado al honor del guerrero y a los emblemas del grupo.
 
-![](/img/libro/img-021.png)
+![Panoplia del guerrero vacceo](/img/libro/img-021.png)
 
-![](/img/libro/img-022.png)
+![Espada de tipo Miraveche](/img/libro/img-022.png)
 
 ## Legado
 
-El legado vacceo perdura en **murallas, necrópolis, cerámicas y metalisterías**, y en un **modelo urbano y comunitario** que organizó buena parte de la Meseta. En los valles del **Duero y el Cea** todavía se reconocen terrazas, colinas fortificadas y fragmentos de cerámica que remiten a aquellas ciudades planificadas y a una economía basada en la tierra, los ríos y la guerra.
+De los vacceos quedan murallas, necrópolis, cerámicas y piezas de metal, y un modelo urbano y comunitario que organizó buena parte de la Meseta. En los valles del Duero y del Cea todavía se reconocen terrazas, colinas fortificadas y fragmentos de cerámica que remiten a aquellas ciudades planificadas y a una economía basada en la tierra, los ríos y la guerra.
 
-:::tip Para tocar el mundo vacceo
-El yacimiento de **Pintia** (Padilla de Duero, Valladolid) **se puede visitar**: ciudad, necrópolis de Las Ruedas y aula arqueológica. Toda la información en el [Centro de Estudios Vacceos «Federico Wattenberg»](https://pintiavaccea.es/).
+:::tip Visitar Pintia
+El yacimiento de Pintia (Padilla de Duero, Valladolid) puede visitarse: la ciudad, la necrópolis de Las Ruedas y el aula arqueológica. La información está en la web del [Centro de Estudios Vacceos «Federico Wattenberg»](https://pintiavaccea.es/).
 :::
 
 ---
@@ -84,8 +84,10 @@ El yacimiento de **Pintia** (Padilla de Duero, Valladolid) **se puede visitar**:
 ## Fuentes y referencias
 
 - Sanz Mínguez, C. y Velasco Vázquez, J. (eds.) (2003): _Pintia. Un oppidum en los confines orientales de la región vaccea_. Universidad de Valladolid.
-- [Centro de Estudios Vacceos «Federico Wattenberg»](https://pintiavaccea.es/) — Universidad de Valladolid; investigación y anuario _Vaccea_.
-- Wattenberg, F. (1959): _La región vaccea. Celtiberismo y romanización en la cuenca media del Duero_. Madrid, CSIC.
-- Polibio: _Historias_, libro III — primera mención de los vacceos (220 a. C.).
-- Apiano: _Iberia_ — los episodios de Cauca, Intercatia y Pallantia (151 a. C.).
-- Diodoro Sículo: _Biblioteca histórica_, V — la noticia del colectivismo agrario vacceo.
+- [Centro de Estudios Vacceos «Federico Wattenberg»](https://pintiavaccea.es/), Universidad de Valladolid. Investigación y anuario _Vaccea_.
+- Wattenberg, F. (1959): _La región vaccea. Celtiberismo y romanización en la cuenca media del Duero_. CSIC, Madrid.
+- Polibio: _Historias_, libro III. Primera mención de los vacceos (220 a. C.).
+- Apiano: _Iberia_. Episodios de Cauca, Intercatia y Pallantia (151 a. C.).
+- Dion Casio: _Historia romana_, libro LI. Campaña de Estatilio Tauro (29 a. C.).
+- Coria y Sanz Mínguez, C.: [«Un pozo artesiano fallido de época romana en el _oppidum_ de Pintia»](https://www.oppidum.es/oppidum-17/opp17.06_coria-sanz_un.pozo.artesiano.fallido.pdf), _Oppidum_, 17. Resumen del sistema defensivo de Las Quintanas (Pintia).
+- Diodoro Sículo: _Biblioteca histórica_, libro V. Noticia del colectivismo agrario vacceo.

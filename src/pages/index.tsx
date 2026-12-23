@@ -5,13 +5,32 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import MapaCea from '@site/src/components/MapaCea';
 import Colaborar from '@site/src/components/Colaborar';
 import GaleriaCinta from '@site/src/components/GaleriaCinta';
-import VideoSlider from '@site/src/components/VideoSlider';
-import VideoFondo from '@site/src/components/VideoFondo';
 import Heading from '@theme/Heading';
+import Head from '@docusaurus/Head';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
 import styles from './index.module.css';
+
+const LIBRO_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  '@id': 'https://historiacea.github.io/#libro',
+  name: 'La historia de Cea',
+  alternativeHeadline: 'Mil años de un pueblo de León y de su castillo',
+  numberOfPages: 201,
+  inLanguage: 'es',
+  datePublished: '2026-12',
+  image: 'https://historiacea.github.io/img/libro/portada-libro-historia-de-cea.jpg',
+  url: 'https://historiacea.github.io/#libro',
+  author: { '@id': 'https://historiacea.github.io/#organizacion' },
+  publisher: { '@id': 'https://historiacea.github.io/#organizacion' },
+  about: [
+    { '@type': 'Place', name: 'Cea (León)' },
+    { '@type': 'LandmarksOrHistoricalBuildings', name: 'Castillo de Cea', url: 'https://historiacea.github.io/castillo' },
+  ],
+};
 
 // Collage de fotos históricas del libro. `depth` controla la intensidad del
 // parallax con el ratón (mayor = se mueve más).
@@ -23,21 +42,6 @@ const COLLAGE = [
   { src: '/img/ia/auge-medieval-xii-xiii.jpg',  alt: 'Auge medieval en los siglos XII y XIII',      cls: styles.p5, depth: 18, float: 3.2 },
   { src: '/img/ia/monasterio-sahagun-medieval.jpg', alt: 'Monasterio de Sahagún en la Edad Media', cls: styles.p6, depth: 25, float: 3.9 },
   { src: '/img/libro/img-053.png',              alt: 'El éxodo rural y la memoria de Cea',          cls: styles.p7, depth: 20, float: 4.1 },
-];
-
-// El recorrido en vídeo del castillo: el modelo 3D de Aer3D y, arrastrando a
-// la derecha, el vuelo de dron cedido por Nicolás Herrero Folley.
-const VIDEOS_CASTILLO = [
-  {
-    src: 'https://www.youtube-nocookie.com/embed/H_DPeG9dQqk',
-    titulo: 'El castillo de Cea desde el aire',
-    embed: true,
-    credito: false,
-  },
-  {
-    src: '/video/castillo-cea-dron-1.mp4',
-    titulo: 'Vuelo de dron sobre el castillo de Cea',
-  },
 ];
 
 function HomepageHeader() {
@@ -155,63 +159,125 @@ function HomepageHeader() {
 }
 
 /**
- * Franja a ancho completo con el pueblo de fondo. Reservada para presentar
- * el libro cuando esté listo: basta cambiar el texto y añadir el botón.
+ * El libro «La historia de Cea» (edición no venal, diciembre de 2026).
+ * Si algún día se publica el PDF, basta con poner su ruta en LIBRO_PDF.
  */
-function BandaPueblo() {
+const LIBRO_PDF: string | null = null;
+
+function SeccionLibro() {
+  const { siteConfig } = useDocusaurusContext();
+  useBrokenLinks().collectAnchor('libro');
+  const email = (siteConfig.customFields?.contactEmail as string) ?? '';
+  const asunto = encodeURIComponent('Libro «La historia de Cea»');
   return (
-    <section className={styles.banda}>
-      <div className={styles.bandaOverlay} />
-      <div className={styles.bandaEscudo} aria-hidden="true" />
-      <div className={`container ${styles.bandaInner}`}>
-        <span className={styles.bandaKicker}>Cejam civitatem mirificam</span>
-        <Heading as="h2" className={styles.bandaTitulo}>
-          Un pueblo que guarda mil años entre sus piedras
-        </Heading>
-        <p className={styles.bandaTexto}>
-          Del castro vacceo al éxodo rural, de la reina Urraca a Las Candelas: toda la memoria
-          de Cea, reunida y contada. <strong>Muy pronto, también en un libro.</strong>
-        </p>
-        <Link className={`button button--secondary button--lg ${styles.bandaBoton}`} to="/docs/historia/intro">
-          Descubre la historia completa
-        </Link>
+    <section id="libro" className={styles.libro}>
+      <div className={styles.libroEscudo} aria-hidden="true" />
+      <div className={`container ${styles.libroInner}`}>
+        <div className={styles.libroPortada}>
+          <div className={styles.libroTomo}>
+            <img
+              src="/img/libro/portada-libro-historia-de-cea.jpg"
+              alt="Portada del libro «La historia de Cea. Mil años de un pueblo de León y de su castillo», con un dibujo del castillo"
+              width={909}
+              height={1287}
+              loading="lazy"
+            />
+            <span className={styles.libroLomo} aria-hidden="true" />
+          </div>
+          <span className={styles.libroSombra} aria-hidden="true" />
+        </div>
+
+        <div className={styles.libroTexto}>
+          <span className={styles.libroKicker}>Nuevo · Edición de 2026</span>
+          <Heading as="h2" className={styles.libroTitulo}>
+            La historia de Cea, ahora en un libro
+          </Heading>
+          <p className={styles.libroSubtitulo}>Mil años de un pueblo de León y de su castillo</p>
+          <p className={styles.libroParrafo}>
+            Todo lo que cuenta esta web, reunido y maquetado para leerlo despacio: del castro
+            vacceo al éxodo rural, de la reina Urraca a Las Candelas, y una parte entera dedicada al
+            castillo, con las vistas en sección de su reconstrucción en 3D.
+          </p>
+          <ul className={styles.libroDatos}>
+            <li><strong>+200</strong><span>páginas</span></li>
+            <li><strong>9</strong><span>partes</span></li>
+            <li><strong>42</strong><span>capítulos</span></li>
+            <li><strong>2026</strong><span>edición no venal</span></li>
+          </ul>
+          <div className={styles.libroBotones}>
+            {LIBRO_PDF ? (
+              <a className={styles.libroBotonPrimario} href={LIBRO_PDF} download>
+                Descargar el libro (PDF)
+              </a>
+            ) : (
+              <a className={styles.libroBotonPrimario} href={`mailto:${email}?subject=${asunto}`}>
+                Quiero un ejemplar
+              </a>
+            )}
+            <Link className={styles.libroBotonSecundario} to="/docs/historia/intro">
+              Leerlo en la web
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/** El castillo desde el aire: vídeo embebido. */
-function SeccionVideo() {
+/** El castillo: anticipo de su portada, con la reconstrucción en 3D. */
+function SeccionCastillo() {
   return (
-    <section className={styles.videoSeccion}>
-      <div className="container">
-        <div className={styles.mapaCabecera}>
-          <span className={styles.mapaKicker}>El símbolo</span>
-          <Heading as="h2" className={styles.mapaTitulo}>
-            El castillo, desde el aire
+    <section className={styles.castillo}>
+      <div className={`container ${styles.castilloInner}`}>
+        <div className={styles.castilloTexto}>
+          <span className={styles.castilloKicker}>El símbolo de Cea</span>
+          <Heading as="h2" className={styles.castilloTitulo}>
+            El castillo de Cea, reconstruido en 3D
           </Heading>
-          <p className={styles.mapaTexto}>
-            La torre artillera del siglo XV con planta en esvástica, única en España — y en la{' '}
-            <a
-              href="https://listarojapatrimonio.org/ficha/castillo-de-cea/"
-              target="_blank"
-              rel="noopener noreferrer">
-              Lista Roja del Patrimonio
-            </a>{' '}
-            desde 2008.
+          <p>
+            Una torre artillera del siglo XV con cuatro torrecillas en esvástica, «excepcional en
+            su época», que hoy se desmorona sobre el cerro del río Cea. Hemos reconstruido cómo
+            pudo ser: gírala, acércate y descubre cómo se defendía.
           </p>
+          <ul className={styles.castilloDatos}>
+            <li><strong>1451–1500</strong> se levanta la torre</li>
+            <li><strong>16,4 m</strong> hasta las almenas</li>
+            <li><strong>2008</strong> entra en la Lista Roja</li>
+          </ul>
+          <div className={styles.castilloBotones}>
+            <Link className={styles.castilloBotonPrimario} to="/castillo#modelo-3d">
+              Explorar el castillo en 3D
+            </Link>
+            <Link className={styles.castilloBotonSecundario} to="/castillo">
+              Todo sobre el castillo de Cea
+            </Link>
+          </div>
         </div>
-      </div>
 
-      {/* Fuera del contenedor: el carrusel se sale a lo ancho de la ventana. */}
-      <VideoSlider videos={VIDEOS_CASTILLO} asomo />
-
-      <div className="container">
-        <p className={styles.videoCta}>
-          <Link className="button button--secondary" to="/docs/castillo">
-            Conoce el castillo a fondo →
-          </Link>
-        </p>
+        <Link to="/castillo#modelo-3d" className={styles.castilloVisual} aria-label="Abrir la reconstrucción en 3D del castillo de Cea">
+          <img
+            className={styles.castilloRender}
+            src="/img/castillo/reconstruccion/esquina-sureste.jpg"
+            alt="Reconstrucción en 3D del castillo de Cea completo, con sus torrecillas, la garrucha de la puerta lateral y el recinto"
+            loading="lazy"
+          />
+          <img
+            className={styles.castilloFoto}
+            src="/img/castillo/portada/min/foto-24.jpg"
+            alt="La torre del castillo de Cea hoy, sobre el cortado del cerro"
+            loading="lazy"
+          />
+          <span className={styles.castilloSello}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" /><path d="m3 7 9 5 9-5M12 12v10" />
+            </svg>
+            Modelo 3D interactivo
+          </span>
+          <span className={styles.castilloEtiquetas} aria-hidden="true">
+            <span>Así pudo ser</span>
+            <span>Así está hoy</span>
+          </span>
+        </Link>
       </div>
     </section>
   );
@@ -271,7 +337,10 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title="Mil años de historia de Cea (León)"
-      description="La historia completa del pueblo de Cea (León): de los vacceos al siglo XXI, su castillo único en España, el puente sobre el río Cea, la Nodicia de Kesos y la memoria de sus gentes.">
+      description="La historia del pueblo de Cea (León), de los vacceos al siglo XXI: su castillo del siglo XV reconstruido en 3D, el puente, la Nodicia de Kesos, la memoria de sus gentes y el nuevo libro.">
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(LIBRO_JSONLD)}</script>
+      </Head>
       {/* La malla de escudos cubre solo el hero: la sección "Explora la memoria
           de Cea" lleva su propio vídeo de fondo y debe quedar limpia. */}
       <div className={styles.heroBlock}>
@@ -280,8 +349,8 @@ export default function Home(): JSX.Element {
       </div>
       <HomepageFeatures />
       <main>
-        <BandaPueblo />
-        <SeccionVideo />
+        <SeccionLibro />
+        <SeccionCastillo />
         <SeccionCinta />
         <SeccionMapa />
         <section className={styles.colaboraSeccion}>

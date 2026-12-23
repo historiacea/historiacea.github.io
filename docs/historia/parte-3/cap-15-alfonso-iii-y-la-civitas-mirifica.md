@@ -1,8 +1,8 @@
 ---
-title: "Alfonso III y Cea: la civitas mirifica de la Reconquista"
+title: "Alfonso III y la repoblación de Cea: la «civitas mirifica»"
 sidebar_label: "15. Alfonso III y la civitas mirifica"
 sidebar_position: 3
-description: "Alfonso III el Magno repobló Cea en el siglo IX llamándola civitatem mirificam. Así nació la villa medieval con mozárabes, asturianos y gallegos en el León medieval."
+description: "Alfonso III el Magno repobló Cea al comienzo de su reinado (866), según la crónica de Sampiro, que la llama civitatem mirificam. La repoblación, los primeros documentos de Sahagún y la hipótesis de una primera fortificación."
 image: "/img/libro/img-038.png"
 ---
 
@@ -10,37 +10,51 @@ image: "/img/libro/img-038.png"
 
 ![](/img/libro/img-038.png)
 
-_"Et populavit Cejam civitatem mirificam."_
+_«Exinde venit Legionem, et populavit Sublancium quod nunc a populis Sublancia dicitur, et Ceiam civitatem mirificam.»_
 
-_Así lo escribió la_ **_Crónica Albeldense_**_. Así renació_ **_Cea_**_._
+_Crónica de Sampiro._
 
-En la segunda mitad del **siglo IX**, el **reino asturiano** se encontraba en plena expansión. [**Alfonso III el Magno**](https://es.wikipedia.org/wiki/Alfonso_III_de_Asturias) (**r. 866–910**), último gran monarca de la monarquía astur, heredó no solo un trono, sino también una **frontera viva y vulnerable**. Entre las tierras aún disputadas, la **vega del Cea** ocupaba un lugar privilegiado: fértil y generosa en aguas, pero también de enorme valor estratégico. Dominaba los pasos naturales entre el **norte cristiano** y las llanuras del **Duero**, convertidas entonces en una línea incierta, siempre amenazada por las incursiones musulmanas.
+En la segunda mitad del siglo IX el reino asturiano estaba en plena expansión. [Alfonso III el Magno](https://es.wikipedia.org/wiki/Alfonso_III_de_Asturias) (r. 866-910), el último gran rey de la monarquía astur, heredó con el trono una frontera abierta y difícil de defender. Entre las tierras todavía en disputa estaba la vega del Cea, fértil y bien regada, que además dominaba los pasos naturales entre el norte cristiano y las llanuras del Duero. Esas llanuras eran entonces una línea insegura, expuesta siempre a las incursiones musulmanas.
 
-En este contexto, la [Crónica Albeldense](https://es.wikipedia.org/wiki/Cr%C3%B3nica_Albeldense) recoge la frase que marcaría la historia de la villa:
-_"Et populavit Cejam civitatem mirificam"_ —“**Y repobló Cea, ciudad maravillosa**”.
-El adjetivo **mirificam** es significativo: para los cronistas, la recuperación de Cea no era solo un acto político o militar, sino un logro notable. Sobre campos abandonados durante décadas y caminos borrados, **Alfonso III** impulsó un ambicioso plan de repoblación que devolvió actividad al territorio.
+La frase que ha quedado unida a la historia de la villa procede de la crónica de [Sampiro](https://es.wikipedia.org/wiki/Sampiro), no de la Albeldense, como a veces se ha dicho. Al contar el comienzo del reinado de Alfonso III, en la era 904 (año 866), Sampiro escribe: _«exinde venit Legionem, et populavit Sublancium quod nunc a populis Sublancia dicitur, et Ceiam civitatem mirificam»_, «de allí vino a León y pobló Sublancio, que ahora la gente llama Sublancia, y Cea, ciudad admirable». La _Historia Silense_ repite la noticia. Sampiro escribió a comienzos del siglo XI, más de un siglo después de los hechos, a partir de fuentes anteriores; el adjetivo _mirificam_ dice, por tanto, lo que Cea era para un cronista leonés de hacia el año 1000, cuando ya era una villa con mercado y castillo, más que lo que vio Alfonso III.
 
 :::info La frase que puso a Cea en el mapa
-La [Crónica Albeldense](https://es.wikipedia.org/wiki/Cr%C3%B3nica_Albeldense) (888) describe la repoblación de Cea con tres palabras que harían historia: _**«civitatem mirificam»**_, «ciudad maravillosa». No era un elogio rutinario: para los cronistas, devolver la vida a Cea entre tierras desiertas fue **casi un prodigio**.
+La crónica de Sampiro (comienzos del siglo XI) cuenta que Alfonso III, al empezar su reinado (866), pobló _«Ceiam civitatem mirificam»_, «Cea, ciudad admirable». La [Crónica Albeldense](https://es.wikipedia.org/wiki/Cr%C3%B3nica_Albeldense), escrita en tiempos del propio Alfonso III, no trae esta frase, pero sí es la primera que nombra Cea, al contar las campañas cordobesas de 882 y 883 (capítulo 14).
 :::
 
 ![](/img/libro/img-039.png)
 
-La repoblación no fue obra de un solo grupo. Llegaron **mozárabes** desde el sur, cristianos que habían vivido bajo dominio musulmán y que aportaban conocimientos agrícolas y artesanales. Vinieron también asturianos, gallegos y descendientes de antiguos pobladores que habían sobrevivido en bosques y valles durante los años de inestabilidad. De esa mezcla de orígenes, lenguas y costumbres surgió una comunidad diversa. De aquella época destaca la iglesia de **San Martín**, cuya **torre morisca** refleja la influencia artística de los pueblos de al-Ándalus en estas tierras.
+## Los repobladores
+
+La repoblación la hicieron gentes de procedencias distintas. Llegaron mozárabes del sur, cristianos que habían vivido bajo dominio musulmán y traían conocimientos de agricultura y de oficios; los nombres de algunos vecinos de la zona en el siglo X, como los hermanos Hakam y Ayub que venden tierras junto al Castro Abayub en 947 (capítulo 2), muestran esa huella. Llegaron también asturianos, gallegos y descendientes de antiguos pobladores que habían aguantado en bosques y valles durante los años de inseguridad.
+
+La documentación de Sahagún deja ver cómo se hacía. El 28 de abril de 909 tres repobladores, Sarraceno, Falcón y Dolquito, cedieron a Alfonso III una villa en la vega del Cea, en término de Sahagún, que habían tomado _«de squalido»_, es decir, por presura, de tierra yerma. La villa tenía _«sua eclesia que ibidem est fundata ab antiquis relictam, quam vocitant Sanctorum Iusti et Pastoris»_, una iglesia de los santos Justo y Pastor fundada por los antiguos y abandonada. A cambio recibieron la villa de Alkamin, junto al Duero. El documento prueba que había restos de un poblamiento anterior y que el rey reorganizaba la propiedad de la vega.
+
+El nombre de Cea abarcaba entonces más que la villa. La _Historia Silense_ dice que Alfonso III construyó la basílica de los santos Facundo y Primitivo _«Ceie»_, «en Cea», es decir, en Sahagún, junto al río. Según la misma crónica, esa basílica fue destruida por los musulmanes «en el tiempo en que destruyeron la de Santiago», es decir, en las campañas de Almanzor (997).
+
+La iglesia de San Martín de Cea, con su torre mudéjar, se ha relacionado a veces con esta época, pero es bastante posterior al siglo IX.
 
 ![](/img/libro/img-040.png)
 
-**Cea** dejó de ser una frontera incierta para convertirse en plaza fortificada. Sobre el **cerro del castro** se levantó una primera estructura defensiva, se reforzó la vieja **calzada** y se rehabilitó el **puente romano**. A su alrededor surgieron un **mercado**, un [**alfoz**](https://es.wikipedia.org/wiki/Alfoz_(divisi%C3%B3n_territorial)) y un **centro administrativo** donde se dictaban normas y se recaudaban tributos. Los documentos conservados en **Sahagún** y **Gradefes** empezaron a mencionar **pagos, heredades y molinos**, y los nombres de familias y tierras reaparecieron en los pergaminos.
+## La primera fortificación
 
-Es plausible que, en aquel plan de repoblación estratégica auspiciado por Alfonso III, **Cea recibiera su primera presencia fortificada de manos de Alfonso III entre el 866 y el 879**. Según investigaciones especializadas, el avance astur hacia el valle del Duero (872–893) se apoyó en un sistema defensivo organizado: **castella** o núcleos fortificados reocupaban antiguos asentamientos castreños —muros de tierra, fosos y terraplenes que se reforzaban con piedra— situados en oteros con buena visibilidad del entorno. Entre esos emplazamientos defensivos aparece el nombre de **Cea** como uno de los castra reaprovechados. Por tanto, es totalmente razonable imaginar que, más allá de la reconstrucción civil y religiosa, se planteara para Cea una **primera muralla o castillo rudimentario**, levantado sobre los vestigios de un antiguo castro y destinado a erigir una frontera segura y reconocible.
+Es probable que Cea recibiera una primera fortificación en tiempos de Alfonso III, dentro de ese plan de repoblación. Según los estudios especializados, el avance astur hacia el valle del Duero (872-893) se apoyó en una red defensiva organizada. Los _castella_, o núcleos fortificados, volvían a ocupar antiguos castros situados en oteros con buena visibilidad, con muros de tierra, fosos y terraplenes que luego se reforzaban con piedra. Entre esos emplazamientos sitúa José Avelino Gutiérrez a Cea como uno de los castros reaprovechados, y el cerro del castillo tenía, en efecto, ocupación de la Primera Edad del Hierro (capítulo 3).
 
-Con la repoblación de Alfonso III, Cea recuperó su lugar en la documentación y en el mapa político del reino, como cabeza de un territorio que volvía a organizarse en torno al río y a sus tierras de cultivo.
+Conviene, sin embargo, separar la hipótesis de los documentos. Cuando la Albeldense cuenta las campañas de 882 y 883, Cea es un lugar de paso junto al río y no se menciona ninguna fortaleza. La identificación del Castro Abayub de 916 y 947 con el cerro del castillo es dudosa (capítulo 2). La primera mención del castillo como tal es la data de un documento de Sahagún, _«Comite Garsea Gomiz in Ceia castello»_, el conde García Gómez «en el castillo de Cea», fechado en 971 aunque la fecha está discutida; en 984 otro documento habla ya, sin duda, de casas en la ribera del Cea «cerca del castillo del mismo nombre».
+
+## Cabeza de un territorio
+
+Con la repoblación, Cea volvió a aparecer en los documentos y en el mapa político del reino como cabeza de un territorio que se reorganizaba en torno al río y a sus tierras de cultivo. En el siglo X los documentos del monasterio de Sahagún la llaman _civitas_ y _oppidum_ (937), hablan de un lugar «donde se ejerce el comercio» junto al cementerio de San Verísimo (951) y de una corte situada «a la entrada del mercado» (983), y en 1003 aparece por primera vez el concejo de Cea. Esa evolución se cuenta en los capítulos siguientes.
 
 ---
 
 ## Fuentes y referencias
 
-- [Crónica Albeldense](https://es.wikipedia.org/wiki/Cr%C3%B3nica_Albeldense) (888) — la frase _«populavit Cejam civitatem mirificam»_.
-- Gil Fernández, J.; Moralejo, J. L. y Ruiz de la Peña, J. I. (1985): _Crónicas asturianas_. Universidad de Oviedo — edición y estudio de las crónicas de Alfonso III.
-- Gutiérrez González, J. A. (1995): _Fortificaciones y feudalismo en el origen y formación del reino leonés (siglos IX-XIII)_. Universidad de Valladolid — el sistema de _castella_ de la repoblación.
-- [Alfonso III de Asturias](https://es.wikipedia.org/wiki/Alfonso_III_de_Asturias) — el rey de la repoblación astur del Duero.
+- _Chronicon Sampiri_, en Flórez, E.: _España Sagrada_, t. XIV, p. 452. «Ceiam civitatem mirificam» (era 904, año 866).
+- Santos Coco, F. (ed.) (1921): _Historia Silense_. Madrid, pp. 41 (repoblación de Cea) y siguientes (basílica de los santos Facundo y Primitivo _Ceie_).
+- _Chronicon Albeldense_, en Flórez, E.: _España Sagrada_, t. XIII, pp. 458-460. Campañas de 882 y 883.
+- Gil Fernández, J.; Moralejo, J. L. y Ruiz de la Peña, J. I. (1985): _Crónicas asturianas_. Universidad de Oviedo.
+- _Índice de los documentos del monasterio de Sahagún_ (1874). Archivo Histórico Nacional, Madrid. Documentos de 909, 937 (n.º 486), 951 (n.º 553), 971 (n.º 684), 983 (n.º 729), 984 (n.º 741) y 1003 (n.º 788).
+- Mañanes Pérez: «Los Oteros (León). Onomástica y arqueología» (Dialnet, art. 8025921), p. 270, nota 2.
+- Gutiérrez González, J. A. (1995): _Fortificaciones y feudalismo en el origen y formación del reino leonés (siglos IX-XIII)_. Universidad de Valladolid.
+- [Alfonso III de Asturias](https://es.wikipedia.org/wiki/Alfonso_III_de_Asturias). Wikipedia.

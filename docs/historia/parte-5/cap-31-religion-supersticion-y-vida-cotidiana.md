@@ -1,8 +1,8 @@
 ---
-title: "Religión y vida cotidiana en Cea, León en los siglos XVI y XVII"
+title: "Religión y vida cotidiana en Cea (León) en los siglos XVI y XVII"
 sidebar_label: "31. Religión, superstición y vida cotidiana"
 sidebar_position: 4
-description: "La vida en Cea en los siglos XVI y XVII: el calendario litúrgico como eje del año, procesiones, supersticiones populares, hermandades y el papel de la iglesia."
+description: "La vida en Cea en los siglos XVI y XVII: el calendario litúrgico como eje del año, procesiones, supersticiones populares, hermandades y el papel de la parroquia."
 image: "/img/libro/img-056.png"
 ---
 
@@ -10,39 +10,46 @@ image: "/img/libro/img-056.png"
 
 ![](/img/libro/img-056.png)
 
-![Religión y vida cotidiana en Cea en el siglo XVII: procesión religiosa por las calles de piedra de la villa castellana](/img/ia/religion-vida-cotidiana.jpg)
+![Recreación de una procesión por las calles de Cea en el siglo XVII](/img/ia/religion-vida-cotidiana.jpg)
 
-_“Creían en Dios, pero también en los sapos, en la luna, y en las campanas que lloraban solas.”_
+## El calendario de las fiestas
 
-En los siglos **XVI** y **XVII**, la vida en **Cea** estaba marcada por el **calendario litúrgico**. El año se organizaba en torno a las fiestas religiosas: **San Blas**, **Santa Cecilia**, la **Virgen del Carmen** o la **Candelaria** marcaban el ritmo de la comunidad. Cada santo tenía su **procesión**, su **vela** y su **pan bendito**. En esas fechas, las calles se llenaban de **altares**, los balcones se cubrían con **mantones bordados** y las **campanas** llamaban a misa.
+En los siglos XVI y XVII el calendario litúrgico ordenaba la vida en Cea. El año giraba en torno a las fiestas religiosas, como San Blas, Santa Cecilia, la Virgen del Carmen o la Candelaria. Cada santo tenía su procesión, su vela y su pan bendito. En esas fechas se ponían altares en las calles, se colgaban mantones bordados en los balcones y las campanas llamaban a misa.
 
-Junto a la fe oficial convivía una intensa **religiosidad popular**, mezclada con **creencias y supersticiones** de raíz antigua. Muchas mujeres no tendían la ropa en **Viernes Santo** y se evitaba barrer después de la puesta de sol, por considerarlo de mal agüero.
+## Creencias y agüeros
 
-Entre las creencias más extendidas figuraban varias señales y agüeros:
+Junto a la fe oficial había una religiosidad popular muy viva, mezclada con creencias y supersticiones de origen antiguo. Muchas mujeres no tendían la ropa en Viernes Santo, y no se barría después de ponerse el sol porque se tenía por mal agüero.
 
--   Se decía que **las campanas** tocaban solas cuando alguien moría sin confesión.  
-    
--   Que una **mula** se negara a beber en la fuente se interpretaba como **mal agüero**.  
-    
--   En las noches de luna llena, los **sapos** eran objeto de temor y se les atribuía relación con las tormentas.  
-    
+Entre las creencias más extendidas había varias señales y presagios:
 
-La **iglesia** no solo marcaba el calendario, sino que ordenaba buena parte de la vida social. Las **hermandades religiosas**, como la de la **Vera Cruz**, organizaban **viacrucis**, **procesiones de penitencia**, enterramientos y obras de caridad. A los pobres se les repartía **pan** tras la misa mayor y a los forasteros se les daba alojamiento. En tiempos de hambre, la **parroquia** funcionaba como templo, archivo y refugio.
+-   Se decía que las campanas tocaban solas cuando alguien moría sin confesión.
+-   Si una mula se negaba a beber en la fuente, se tomaba como mal agüero.
+-   En las noches de luna llena se temía a los sapos, a los que se relacionaba con las tormentas.
 
-El **cura párroco** tenía una autoridad comparable a la del **alcalde**. Anotaba nacimientos, bautismos, matrimonios y defunciones, y sus libros constituían la **memoria escrita** de la villa. También vigilaba las costumbres: desde el púlpito reprendía a quienes consideraba que se excedían en bailes o en bebida, y los domingos se censuraban públicamente ciertas conductas.
+## La parroquia y las hermandades
 
-:::tip Fe y superstición, de la mano
-La vida en el Cea de los siglos XVI-XVII se medía por el **calendario litúrgico**, pero la fe oficial convivía con **agüeros ancestrales**: campanas que tocaban solas por un muerto sin confesión, mulas que no bebían como mal presagio, sapos temidos en las noches de luna llena. Los vecinos caminaban _«con un pie en la fe de Roma y otro en un mundo antiguo de señales»_.
+La Iglesia, además de fijar el calendario, ordenaba buena parte de la vida social. Las hermandades, como la de la Vera Cruz, organizaban viacrucis, procesiones de penitencia, entierros y obras de caridad. Después de la misa mayor se repartía pan a los pobres, y a los forasteros se les daba alojamiento. En los años de hambre la parroquia era a la vez templo, archivo y refugio.
+
+Cea tenía entonces varias parroquias. El censo eclesiástico de 1587 le da seis pilas bautismales, es decir, seis iglesias con parroquia propia, para 300 vecinos; en 1847 Madoz solo registra dos, Santa María y San Martín, servidas cada una por un cura y un beneficiado. La villa contaba además desde la Edad Media con un hospital, el de Sancte Spiritus, documentado en 1290 ([Capítulo 19](/docs/historia/parte-4/cap-19-documentos-caminos-y-monasterios-cea-en-las-cronicas)).
+
+Cada cura tenía en su parroquia una autoridad comparable a la del alcalde. Anotaba nacimientos, bautismos, matrimonios y defunciones, y sus libros son la memoria escrita de la villa. También vigilaba las costumbres: desde el púlpito reprendía a quienes, a su juicio, se excedían en el baile o en la bebida, y los domingos se censuraban en público ciertas conductas.
+
+:::tip Fe y superstición
+En el Cea de los siglos XVI y XVII el tiempo se medía por el calendario litúrgico, pero la fe oficial convivía con agüeros muy antiguos: campanas que tocaban solas por un muerto sin confesión, mulas que no querían beber como mal presagio y sapos temidos en las noches de luna llena.
 :::
 
-En este contexto, un vecino de estas tierras, **Juan de Cea**, alcanzó cierto renombre más allá de la villa. Pintor del siglo XVI, trabajó junto a **Juan de Aneda** en los cuadros del **crucero de la Catedral de Burgos** en **1565** y, en **1587**, recibió **38.008 maravedíes** del cabildo por la **restauración** de una **Virgen** del coro y el aderezo de las figuras de **San Pedro** y **San Pablo** de la **capilla mayor**. Su obra, hoy dispersa y poco conocida, vincula a Cea con el arte religioso castellano del Renacimiento.
+## Juan de Cea, pintor
 
-En conjunto, la vida en el Cea de los siglos XVI y XVII combinaba la **fe oficial** con un amplio repertorio de **creencias populares**. Ambas dimensiones convivían en la vida cotidiana de la villa, donde la religión organizaba el calendario, la economía de la caridad y buena parte de las relaciones sociales.
+Un pintor del siglo XVI, Juan de Cea, alcanzó cierto renombre. Su apellido hace pensar que él o su familia procedían de la villa, pero no hay documento que lo confirme. En 1565 trabajó con Juan de Aneda en los cuadros del crucero de la catedral de Burgos, y en 1587 el cabildo le pagó 38 008 maravedíes por restaurar una Virgen del coro y aderezar las figuras de San Pedro y San Pablo de la capilla mayor. Su obra está hoy dispersa y es poco conocida.
+
+La religión, en suma, organizaba el calendario de la villa, la caridad y buena parte de las relaciones entre vecinos, y convivía sin mucho conflicto con un amplio repertorio de creencias populares.
 
 ---
 
 ## Fuentes y referencias
 
-- Christian, W. A. (1991): _Religiosidad local en la España de Felipe II_. Madrid, Nerea — el sincretismo entre fe oficial y creencias populares.
-- Caro Baroja, J. (1985): _Las formas complejas de la vida religiosa. Religión, sociedad y carácter en la España de los siglos XVI y XVII_. Madrid, Sarpe.
-- Archivo de la Catedral de Burgos — pagos a **Juan de Cea** por la restauración de imágenes (1565, 1587).
+- Caro Baroja, J. (1985): _Las formas complejas de la vida religiosa. Religión, sociedad y carácter en la España de los siglos XVI y XVII_. Sarpe.
+- Christian, W. A. (1991): _Religiosidad local en la España de Felipe II_. Nerea.
+- Archivo de la Catedral de Burgos: pagos a Juan de Cea por la restauración de imágenes (1565, 1587).
+- González, T. (1829): *Censo de población de las provincias y partidos de la Corona de Castilla en el siglo XVI*. Madrid. Censo eclesiástico de 1587, Obispado de León, p. 262.
+- Madoz, P. (1847): *Diccionario geográfico-estadístico-histórico de España*, t. VI, voz «Cea», pp. 272-273. Madrid.

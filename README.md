@@ -21,7 +21,7 @@ Es un proyecto **sin ánimo de lucro**, hecho por amor al pueblo y a su historia
 ## 📖 Qué encontrarás
 
 - **[La Historia](https://historiacea.github.io/docs/historia/intro)** — 41 capítulos en 8 partes, de la prehistoria al siglo XXI.
-- **[El Castillo](https://historiacea.github.io/docs/castillo)** — su historia, planos planta a planta en 3D, modelo fotogramétrico, vídeos y 58 fotos.
+- **[El Castillo](https://historiacea.github.io/castillo)** — portada con la reconstrucción 3D interactiva, su historia, planos planta a planta, modelo fotogramétrico, vídeos y 58 fotos.
 - **[La Cronología](https://historiacea.github.io/cronologia)** — todos los hitos en una línea temporal interactiva.
 - **[Recuerdos del pueblo](https://historiacea.github.io/recuerdos)** — el álbum colectivo de fotos antiguas.
 

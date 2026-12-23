@@ -8,10 +8,10 @@ hide_table_of_contents: true
 
 # Fotos del castillo
 
-**70 imágenes** del castillo de Cea a través del tiempo: la torre desde todos los ángulos, el derrumbe de 2012, los trabajos de consolidación y su silueta en cada estación. **Pulsa cualquiera para ampliarla con su ficha.**
+Setenta imágenes del castillo de Cea a lo largo del tiempo: la torre desde distintos ángulos, el derrumbe de 2012, los trabajos de consolidación y su silueta en las distintas estaciones. Cada imagen se amplía con su ficha al pulsarla.
 
 :::info
-Imágenes **recopiladas de fuentes públicas, sin ánimo de lucro**, para preservar la memoria del castillo. ¿Una foto es tuya? Te **acreditamos o la retiramos** de inmediato — escríbenos (botón al pie). [Más detalles en el aviso legal](/docs/aviso-legal#retirada-y-acreditación-de-imágenes).
+Las imágenes proceden de fuentes públicas y se reúnen sin ánimo de lucro para conservar la memoria del castillo. Si alguna es tuya, la acreditaremos o la retiraremos de inmediato: escríbenos desde el botón del pie de página. [Más detalles en el aviso legal](/docs/aviso-legal#retirada-y-acreditación-de-imágenes).
 :::
 
 <GaleriaGrid
@@ -48,12 +48,12 @@ Imágenes **recopiladas de fuentes públicas, sin ánimo de lucro**, para preser
 
 ## Agradecimientos
 
-Estas imágenes existen y se conservan gracias a quienes llevan años fotografiando, difundiendo y defendiendo el castillo:
+Estas imágenes se conservan gracias a quienes llevan años fotografiando, difundiendo y defendiendo el castillo:
 
-- 🏰 **[Por la Defensa del Castillo de Cea](https://www.facebook.com/PorLaDefensaDelCastilloDeCea/)** — la página de Facebook que lleva años reuniendo, fotografiando y difundiendo el castillo. Buena parte de las imágenes de esta galería proceden de su comunidad. Una pena que tanto patrimonio fotográfico quede atrapado en una red social de uso cada vez más residual; por eso intentamos preservarlo aquí.
-- 🚨 **[Hispania Nostra y su Lista Roja del Patrimonio](https://listaroja.hispanianostra.org/ficha/castillo-de-cea/)**, que mantienen al castillo en el foco público desde 2008.
-- 📰 **[Sahagún Digital](https://sahagundigital.com/)**, por su seguimiento continuado del castillo y su difusión de muchas de estas imágenes.
-- 📰 **iLeón** y otros medios leoneses, por su cobertura del estado del monumento.
-- 📷 Los **fotógrafos y vecinos de Cea** —conocidos y anónimos— que retrataron la torre a lo largo de las décadas y siguen cediendo imágenes, entre ellos **Guillermo Herrero Fernández** (que documentó y compartió hallazgos como la *Blanca del rombo de Enrique IV* encontrada en el castillo) e **Isaías Prado Novoa**.
+- [Por la Defensa del Castillo de Cea](https://www.facebook.com/PorLaDefensaDelCastilloDeCea/), la página de Facebook que lleva años reuniendo y difundiendo fotografías del castillo. Buena parte de las imágenes de esta galería proceden de su comunidad. Como las redes sociales no garantizan la conservación de ese archivo, intentamos preservarlo también aquí.
+- [Hispania Nostra y su Lista Roja del Patrimonio](https://listaroja.hispanianostra.org/ficha/castillo-de-cea/), que mantienen el castillo en el foco público desde 2008.
+- [Sahagún Digital](https://sahagundigital.com/), por su seguimiento continuado del castillo y la difusión de muchas de estas imágenes.
+- *iLeón* y otros medios leoneses, por su atención al estado del monumento.
+- Los fotógrafos y vecinos de Cea, conocidos y anónimos, que han retratado la torre a lo largo de las décadas y siguen cediendo imágenes. Entre ellos, Guillermo Herrero Fernández, que documentó y dio a conocer hallazgos como la *blanca del rombo de Enrique IV* encontrada en el castillo, e Isaías Prado Novoa.
 
 <Colaborar texto="¿Tienes fotos del castillo, de cualquier época? Envíanoslas y las incorporaremos con tu crédito. Y si alguna imagen publicada es tuya y prefieres que la retiremos o acreditemos, dínoslo." />

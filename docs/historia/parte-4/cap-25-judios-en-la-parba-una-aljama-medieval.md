@@ -2,7 +2,7 @@
 title: "La aljama judía de Cea, León: comunidad medieval en el cerro de la Parba"
 sidebar_label: "25. Judíos en la Parba: una aljama medieval"
 sidebar_position: 9
-description: "La comunidad judía de Cea documentada desde 1110: su aljama en el cerro de la Parba, su papel en el comercio medieval y su trágico final con el pogrom de 1391."
+description: "La comunidad judía de Cea, documentada desde 1093: la matanza de 1109 y el perdón de 1127, el «castillo de judíos», la aljama en los repartimientos de 1474 a 1491 y la expulsión de 1492."
 image: "/img/libro/img-050.png"
 ---
 
@@ -10,37 +10,52 @@ image: "/img/libro/img-050.png"
 
 ![](/img/libro/img-050.png)
 
-![La aljama judía de Cea en el cerro de la Parba: calles estrechas y la sinagoga del barrio judío medieval](/img/ia/aljama-judia-cea.jpg)
+![Recreación de la aljama judía de Cea en el cerro de la Parba, con sus calles estrechas y la sinagoga](/img/ia/aljama-judia-cea.jpg)
 
-_“Los ceenses decían que sabían más que los frailes. Pero vendían más barato. Y nunca discutían los pesos.”_
+La primera noticia de judíos en Cea es de 1093, cuando aparece «Salomón el judío», un hombre rico con propiedades en la villa. En 1110 se menciona la judería, situada al sur de la villa, y en 1166 un documento distinguía, según la noticia que recoge la _Encyclopaedia Judaica_, el «castillo de iudeos» del «castello de christianos de Ceia». La tradición local sitúa la judería en el cerro de la Parba, y un inventario arqueológico de los años setenta registró en Cea «una torre medieval en el teso de los Judíos». Es posible que se trate del mismo lugar, aunque no se ha comprobado. El catálogo de fortificaciones de la Junta de Castilla y León recoge también, junto al castillo, un «Castro de [El Castro / Castello de Iudeos]», protegido como bien aparte.
 
-En **1110**, un documento episcopal menciona la existencia de una [**aljama judía**](https://es.wikipedia.org/wiki/Aljama) en Cea. Su emplazamiento más probable fue el **cerro de la Parba**, entonces protegido por la fortaleza primitiva. Allí se asentaron varias familias hebreas que ejercían oficios vinculados al **comercio, el préstamo y la artesanía**. En una villa marcada por la presencia del castillo y por la influencia de Sahagún, la comunidad judía encontró un espacio donde prosperar, aunque siempre bajo normas y limitaciones impuestas por la sociedad cristiana.
+## Los judíos en Sefarad
 
-La historia de los judíos en Cea es un reflejo a pequeña escala de lo que ocurría en toda [**Sefarad**](https://es.wikipedia.org/wiki/Sefarad), el nombre con el que los hebreos designaban a la península ibérica. Desde época visigoda, y sobre todo con el avance de la **Reconquista**, las comunidades judías se multiplicaron en villas y ciudades del norte cristiano. Se convirtieron en **piezas indispensables de la vida urbana**: mercaderes que conectaban mercados lejanos, prestamistas que financiaban cosechas y guerras, médicos reputados, traductores de árabe y latín, e incluso funcionarios al servicio de la monarquía.
+Lo que ocurrió en Cea repite a pequeña escala lo que pasaba en toda [Sefarad](https://es.wikipedia.org/wiki/Sefarad), el nombre que los hebreos daban a la península ibérica. Había judíos desde época visigoda, y con el avance de la Reconquista sus comunidades se multiplicaron en las villas y ciudades del norte cristiano. Fueron muy importantes en la vida urbana como mercaderes que enlazaban mercados lejanos, prestamistas que financiaban cosechas y guerras, médicos, traductores del árabe y del latín, y a veces funcionarios al servicio de la monarquía.
 
-Durante los siglos **XII y XIII**, la aljama de Cea se relacionaba con otras comunidades cercanas, como las de **Sahagún o Astorga**. Los judíos ceenses participaban en ferias, donde ofrecían productos más baratos que sus competidores cristianos y, sobre todo, crédito en tiempos de carestía. También ejercían como **notarios en contratos entre cristianos**, pues su fama de exactitud y neutralidad los convertía en garantes de la palabra escrita. Según la memoria popular, allí existió un [**micvé**](https://es.wikipedia.org/wiki/Micv%C3%A9) —baño ritual— y una **pequeña sinagoga**, sencilla pero suficiente para reunir a la comunidad en torno a la **Torá**.
+## La matanza de 1109
 
-El mundo judío medieval tenía una **vida cultural intensa**. Cada aljama, por pequeña que fuera, se organizaba en torno al **kahal**, un consejo comunitario que regulaba desde los impuestos internos hasta las normas de convivencia. Los rabinos impartían la enseñanza religiosa y las mujeres gestionaban buena parte de la vida doméstica y comercial. El calendario hebreo marcaba ayunos, fiestas y oraciones que convivían con el calendario cristiano. En las calles de Cea, los vecinos veían a sus convecinos judíos cerrar las tiendas en sábado o encender las luces del **Sabbat** al atardecer del viernes.
+La única violencia antijudía documentada en Cea ocurrió en 1109, en los disturbios que siguieron a la muerte de Alfonso VI. Se conoce por el perdón que Alfonso VII concedió el 1 de mayo de 1127 a los vecinos de Saldaña, Cea, Carrión y Valle de Anebra por los daños causados desde entonces, el primero de los cuales era «de malis que fecistis in iudeos quos occidistis et accepistis suum avere», el mal que hicisteis a los judíos, a los que matasteis y quitasteis sus bienes ([Capítulo 23](/docs/historia/parte-4/cap-23-de-la-posguerra-al-auge-medieval-siglos-xii-y-xiii)). Al perdonar, el rey actuaba también como señor de los judíos, cuyos bienes y vidas consideraba suyos.
 
-La convivencia entre cristianos y judíos en la España medieval fue, como en otras partes de Europa, **compleja y desigual**. Por un lado, los judíos eran tolerados como “**gente del Libro**”, bajo la protección legal del rey, que los consideraba **propiedad regia** y por tanto fuente de ingresos a través de impuestos especiales. Por otro lado, estaban sujetos a restricciones: no podían ocupar cargos de poder sobre cristianos, sus casas debían a veces distinguirse en el trazado urbano, y pagaban tributos específicos como la **pecha judiega**.
+## La aljama en los siglos XII y XIII
 
-Esta tolerancia práctica permitió que en Castilla y León se desarrollaran comunidades activas en ciudades como **Toledo, León, Burgos, Valladolid o Salamanca**, con sinagogas monumentales, escuelas rabínicas y redes comerciales internacionales. Incluso en villas más pequeñas como Cea, los judíos tuvieron un **papel relevante en la economía local**, integrados en un entramado comercial que unía la meseta norte con el sur peninsular y los puertos del Cantábrico.
+En los siglos XII y XIII la aljama de Cea mantenía relación con otras comunidades cercanas, como las de Sahagún o Astorga. Los judíos de Cea acudían a las ferias y ofrecían crédito, sobre todo en tiempos de carestía. Según la memoria popular, hubo en la villa un [micvé](https://es.wikipedia.org/wiki/Micv%C3%A9) (baño ritual) y una pequeña sinagoga, modesta pero suficiente para que la comunidad se reuniera en torno a la Torá; no se han localizado documentos ni restos que lo confirmen.
 
-El equilibrio comenzó a resquebrajarse en el siglo XIV. La **peste negra** (1348) generó rumores contra los judíos, acusados de envenenar pozos o atraer el castigo divino. Aunque en Cea no se documentan ataques, en el imaginario colectivo castellano crecía la hostilidad. El gran punto de inflexión llegó en **1391**, cuando oleadas de [**pogromos**](https://es.wikipedia.org/wiki/Progromos_de_1391) arrasaron comunidades judías desde Sevilla hasta Castilla la Vieja. En Cea no se registraron matanzas, pero sí **conversiones forzadas y emigraciones silenciosas**. Muchos judíos optaron por convertirse al cristianismo —los llamados **conversos o cristianos nuevos**—, aunque a menudo siguieron practicando en secreto ritos judíos, lo que más tarde alimentaría la persecución inquisitorial.
+Cada aljama, por pequeña que fuera, se organizaba en torno al _kahal_, un consejo comunitario que regulaba desde los impuestos internos hasta las normas de convivencia. Los rabinos se encargaban de la enseñanza religiosa, y las mujeres llevaban buena parte de la vida doméstica y del comercio. El calendario hebreo, con sus ayunos, fiestas y oraciones, convivía con el cristiano: los judíos cerraban sus tiendas en sábado y encendían las luces del _sabbat_ al atardecer del viernes.
 
-El golpe final llegó en **1492**, con el [**Edicto de Expulsión**](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) de los Reyes Católicos. Los últimos judíos de Cea, como los de todo el reino, tuvieron que elegir entre el bautismo o el exilio. La tradición local cuenta que una familia enterró su **Torá** en una tinaja de aceite, oculta bajo un corral, para evitar que se profanara. Nunca apareció. Pero la memoria persiste en el **trazado de las calles** y en los **nombres olvidados** que un día resonaron en hebreo en las orillas del Cea.
+La convivencia entre cristianos y judíos en la España medieval fue, como en el resto de Europa, complicada y desigual. En Castilla los judíos dependían directamente del rey, que los consideraba suyos, los protegía y obtenía de ellos ingresos mediante impuestos especiales. Al mismo tiempo sufrían restricciones: no podían ejercer cargos con autoridad sobre cristianos, sus casas debían a veces distinguirse en el trazado urbano y pagaban tributos propios, como la pecha judiega.
+
+Esa protección permitió que en Castilla y León florecieran comunidades en ciudades como Toledo, León, Burgos, Valladolid o Salamanca, con sinagogas monumentales, escuelas rabínicas y redes comerciales internacionales. En villas más pequeñas como Cea, los judíos también pesaron en la economía local.
+
+## De 1391 a la expulsión
+
+La situación empezó a deteriorarse en el siglo XIV. Con la peste negra de 1348 corrieron rumores que acusaban a los judíos de envenenar los pozos o de atraer el castigo divino. El punto de inflexión llegó en 1391, cuando una oleada de [pogromos](https://es.wikipedia.org/wiki/Pogromos_de_1391_en_Espa%C3%B1a) arrasó comunidades judías desde Sevilla hasta Castilla la Vieja. No consta qué ocurrió entonces en Cea. Muchos judíos del reino se convirtieron al cristianismo (fueron los llamados conversos o cristianos nuevos), aunque a menudo siguieron practicando en secreto ritos judíos, lo que más tarde alimentaría la persecución inquisitorial.
+
+La aljama de Cea, en todo caso, sobrevivió. En el repartimiento del «servicio y medio servicio» que se hizo a las aljamas de Castilla en 1474, bajo el obispado de Palencia, figura «el aljama de Cea: mil é ochocientos maravedís». Para comparar, en el mismo repartimiento Grajal pagaba 4000 maravedís, Villalón 3000, Sahagún 2500, Saldaña 2000 y Melgar de Suso 500. La comunidad de Cea tenía, por tanto, un peso fiscal parecido al de Sahagún o Saldaña. Los repartimientos de la década siguiente, conservados en el Archivo General de Simancas, dan para Cea unos 2000 maravedís en 1484 y 375 en 1490 y 1491. La caída puede indicar que la comunidad había menguado, aunque las cifras exactas de esas tablas no son del todo seguras.
+
+En 1492 el [Edicto de Expulsión](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) de los Reyes Católicos acabó con la aljama. Los últimos judíos de Cea, como los de todo el reino, tuvieron que elegir entre el bautismo y el exilio. Una tradición local cuenta que una familia enterró su Torá en una tinaja de aceite, bajo un corral, para que no fuera profanada. Nunca ha aparecido. De la comunidad quedan, según esa misma memoria local, el trazado de algunas calles y nombres que se han olvidado.
 
 :::tip Una huella que sigue en el mapa
-La aljama desapareció en 1492, pero su rastro perdura en el **trazado de las calles** del cerro de la Parba y en topónimos olvidados. La leyenda de la **Torá enterrada en una tinaja de aceite**, que nunca apareció, resume la memoria silenciada de Sefarad en Cea.
+La aljama desapareció en 1492, después de unos cuatro siglos de presencia documentada, desde el Salomón de 1093 hasta los repartimientos de 1491. Su rastro se conserva en algunos topónimos, como el teso de los Judíos, y en la leyenda de la Torá enterrada en una tinaja de aceite, que nunca apareció.
 :::
-
-La aljama de Cea fue **pequeña en número, pero grande en significado**: un recordatorio de que, en la Edad Media, el valle no fue solo un mosaico de campesinos y nobles, sino también un **espacio plural**, donde la historia de Sefarad dejó una huella discreta pero profunda.
 
 ---
 
 ## Fuentes y referencias
 
-- Suárez Bilbao, F. (2000): _El fuero judiego en la España cristiana. Las fuentes legales (siglos V-XV)_. Madrid, Dykinson.
-- [Decreto de la Alhambra (Edicto de Expulsión, 1492)](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) — el fin de las aljamas en los reinos hispánicos.
-- Cantera Montenegro, E. (1998): _Las juderías de la diócesis de Calahorra en la Baja Edad Media_ — modelo de estudio de las aljamas del norte cristiano.
-- Red de Juderías de España — [Caminos de Sefarad](https://www.redjuderias.org/).
+- *Índice de los documentos del monasterio de Sahagún* (1874). Madrid, Archivo Histórico Nacional. Perdón de Alfonso VII de 1 de mayo de 1127.
+- Beinart, H. (2007): «Cea», en *Encyclopaedia Judaica*, 2.ª ed. Noticias de 1093, 1110 y 1166.
+- Rodríguez Fernández, J. (1976): *Las juderías de la provincia de León*. León.
+- González, T. (1829): *Censo de población de las provincias y partidos de la Corona de Castilla en el siglo XVI*. Madrid. Apéndice: repartimiento de las aljamas de 1474.
+- Viñuales Ferreiro, G. (2002): «Los repartimientos del “servicio y medio servicio” de los judíos de Castilla de 1484, 1485, 1490 y 1491», *Sefarad*, 62:1, pp. 185-206 (tabla del obispado de Palencia, p. 192).
+- Castro, L. de (1976-1977): «Algunos yacimientos arqueológicos de la zona de Sahagún (León)», *Sautuola*, II, pp. 191-207. Sobre el teso de los Judíos.
+- Cobos Guerra, F. y Retuerce Velasco, M. (2011): *Metodología, valoración y criterios de intervención en la arquitectura fortificada de Castilla y León. Catálogo de las provincias de León, Salamanca, Valladolid y Zamora*. Junta de Castilla y León. Fichas LE-004 y LE-004b.
+- Suárez Bilbao, F. (2000): _El fuero judiego en la España cristiana. Las fuentes legales (siglos V-XV)_. Dykinson.
+- Cantera Montenegro, E. (1998): _Las juderías de la diócesis de Calahorra en la Baja Edad Media_.
+- [Decreto de la Alhambra (Edicto de Expulsión, 1492)](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra), en Wikipedia.
+- Red de Juderías de España: [Caminos de Sefarad](https://www.redjuderias.org/).
