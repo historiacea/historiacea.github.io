@@ -6,6 +6,7 @@ import Heading from '@theme/Heading';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Castillo3D from '@site/src/components/Castillo3D';
+import AntesAhora from '@site/src/components/AntesAhora';
 import VideoSlider from '@site/src/components/VideoSlider';
 import MapaCea from '@site/src/components/MapaCea';
 import { useLightbox, type LightboxImage } from '@site/src/components/Lightbox/context';
@@ -420,6 +421,23 @@ export default function Castillo(): JSX.Element {
           </div>
         </section>
 
+        {/* ---------- Hoy y ayer ---------- */}
+        <section id="hoy-y-ayer" className={styles.antesAhora}>
+          <div className="container">
+            <div className={styles.cabecera} data-revelar>
+              <span className={styles.kicker}>Hoy y ayer</span>
+              <Heading as="h2" className={styles.h2}>
+                La reconstrucción, sobre las fotos de hoy
+              </Heading>
+              <p className={styles.subtitulo}>
+                El modelo 3D colocado con la misma cámara que cada foto. Desliza para ver qué queda en
+                pie y qué se ha perdido.
+              </p>
+            </div>
+            <AntesAhora />
+          </div>
+        </section>
+
         {/* ---------- Cronología ---------- */}
         <section className={styles.crono}>
           <div className="container">
@@ -551,7 +569,7 @@ export default function Castillo(): JSX.Element {
                 Al norte de la villa de Cea, en el sureste de la provincia de León, cerca de Sahagún.
               </p>
             </div>
-            <MapaCea mostrarCastillo lng={-5.0144} lat={42.4636} zoom={16.3} pitch={55} bearing={-20} alto={460} />
+            <MapaCea mostrarCastillo modelo3d lng={-5.0144} lat={42.4637} zoom={18.1} pitch={60} bearing={-20} alto={520} />
           </div>
         </section>
 

@@ -655,6 +655,12 @@
   padding: 0 0 clamp(4.5rem, 9vw, 7rem);
 }
 
+/* ---------- Hoy y ayer ---------- */
+.antesAhora {
+  padding: clamp(4.5rem, 9vw, 7rem) 0;
+  background: var(--cea-bg);
+}
+
 /* ---------- FAQ ---------- */
 .faq {
   padding: clamp(4.5rem, 9vw, 7rem) 0;

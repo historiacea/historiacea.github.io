@@ -1,6 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import styles from './styles.module.css';
+import { crearCapaModelo } from './capaModelo';
 
 const MAPTILER_KEY = 'lHhxlYuJjTH7DBRZ3lUu';
 
@@ -31,6 +33,8 @@ type Props = {
   alto?: number;
   marcadores?: Marcador[];
   mostrarCastillo?: boolean;
+  /** Dibuja la reconstrucción 3D del castillo colocada sobre el mapa. */
+  modelo3d?: boolean;
 };
 
 export default function MapaCea({
@@ -42,8 +46,14 @@ export default function MapaCea({
   alto = 440,
   marcadores = [],
   mostrarCastillo = false,
+  modelo3d = false,
 }: Props): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
+  const mapaRef = useRef<import('maplibre-gl').Map>();
+  const [estadoModelo, setEstadoModelo] = useState<'cargando' | 'listo' | 'error'>('cargando');
+  const [verModelo, setVerModelo] = useState(true);
+  const urlModelo = useBaseUrl('/modelo3d/castillo-cea-mapa.glb');
+  const urlDraco = useBaseUrl('/modelo3d/draco/');
 
   useEffect(() => {
     let map: import('maplibre-gl').Map | undefined;
@@ -60,7 +70,10 @@ export default function MapaCea({
         pitch,
         bearing,
         attributionControl: { compact: true },
+        // El modelo se dibuja con su propio antialias sobre el lienzo del mapa
+        canvasContextAttributes: modelo3d ? { antialias: true } : undefined,
       });
+      mapaRef.current = map;
 
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
       map.scrollZoom.disable();
@@ -74,7 +87,8 @@ export default function MapaCea({
           tileSize: 256,
         });
 
-        map!.setTerrain({ source: 'terrain-dem', exaggeration: 1.8 });
+        // Con el modelo 3D el relieve va a escala real para que asiente en su cerro
+        map!.setTerrain({ source: 'terrain-dem', exaggeration: modelo3d ? 1 : 1.8 });
 
         // Polígono del castillo (solo en modo castillo)
         if (mostrarCastillo) {
@@ -90,7 +104,7 @@ export default function MapaCea({
             id: 'castillo-fill',
             type: 'fill',
             source: 'castillo-area',
-            paint: { 'fill-color': '#9a3b3f', 'fill-opacity': 0.2 },
+            paint: { 'fill-color': '#9a3b3f', 'fill-opacity': modelo3d ? 0 : 0.2 },
           });
           map!.addLayer({
             id: 'castillo-border',
@@ -98,6 +112,21 @@ export default function MapaCea({
             source: 'castillo-area',
             paint: { 'line-color': '#9a3b3f', 'line-width': 2.5, 'line-dasharray': [4, 2] },
           });
+        }
+
+        if (modelo3d) {
+          map!.addLayer(
+            crearCapaModelo({
+              maplibregl,
+              url: urlModelo,
+              draco: urlDraco,
+              alCargar: () => !cancelado && setEstadoModelo('listo'),
+              alFallar: (e) => {
+                console.error('Modelo 3D del mapa:', e);
+                if (!cancelado) setEstadoModelo('error');
+              },
+            }),
+          );
         }
       });
 
@@ -115,7 +144,7 @@ export default function MapaCea({
           .addTo(map!);
       }
 
-      if (mostrarCastillo) {
+      if (mostrarCastillo && !modelo3d) {
         crearIcono(
           CASTILLO,
           `<strong>Castillo de Cea</strong><br>
@@ -125,7 +154,7 @@ export default function MapaCea({
             📍 Ver en Google Maps
           </a>`
         );
-      } else {
+      } else if (!modelo3d) {
         crearIcono(
           CEA,
           `<strong>Cea</strong> · León<br>
@@ -151,9 +180,29 @@ export default function MapaCea({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  function alternarModelo() {
+    const map = mapaRef.current;
+    const nuevo = !verModelo;
+    setVerModelo(nuevo);
+    if (map?.getLayer('castillo-3d')) {
+      map.setLayoutProperty('castillo-3d', 'visibility', nuevo ? 'visible' : 'none');
+    }
+  }
+
   return (
     <div className={styles.marco} style={{ height: alto }}>
       <div ref={ref} className={styles.mapa} />
+      {modelo3d && (
+        <div className={styles.panelModelo}>
+          {estadoModelo === 'cargando' && <span className={styles.aviso}>Cargando la reconstrucción…</span>}
+          {estadoModelo === 'error' && <span className={styles.aviso}>No se pudo cargar el modelo 3D</span>}
+          {estadoModelo === 'listo' && (
+            <button type="button" className={styles.boton} onClick={alternarModelo} aria-pressed={verModelo}>
+              {verModelo ? 'Ver solo el estado actual' : 'Ver la reconstrucción'}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

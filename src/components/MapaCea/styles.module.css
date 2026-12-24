@@ -20,3 +20,32 @@
   padding: 0.5rem 0.85rem;
   color: var(--cea-ink);
 }
+
+/* Panel del modelo 3D sobre el mapa */
+.panelModelo {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+}
+
+.aviso,
+.boton {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.78);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.boton {
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: rgba(154, 59, 63, 0.92);
+}

@@ -124,7 +124,9 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
       mv.removeEventListener('load', onLoad);
       mv.removeEventListener('error', onError);
     };
-  }, [listo]);
+    // key={vista} crea un <model-viewer> nuevo en cada vista: hay que volver a escuchar
+    // sus eventos o la cortina de carga no se retira nunca.
+  }, [listo, vista]);
 
   const cambiarVista = (v: Vista) => {
     if (v === vista) return;
@@ -175,8 +177,8 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
             field-of-view="30deg"
             shadow-intensity="1"
             shadow-softness="0.8"
-            exposure="1.05"
-            tone-mapping="aces"
+            exposure="1"
+            tone-mapping="neutral"
             environment-image="neutral"
             ar=""
             ar-modes="webxr scene-viewer quick-look"

@@ -80,6 +80,6 @@ Proceden del estudio «Castillo Actual de Cea», que puede consultarse íntegro 
 
 ## Situación
 
-El recinto ocupa el cerro situado al norte de la villa, sobre el meandro del río Cea.
+El recinto ocupa el cerro situado al norte de la villa, sobre el meandro del río Cea. En el mapa, la reconstrucción aparece en su sitio sobre el terreno real; el botón de arriba a la izquierda la quita para ver lo que queda hoy.
 
-<MapaCea mostrarCastillo lng={-5.014400} lat={42.463600} zoom={16.5} pitch={52} bearing={-20} alto={420} />
+<MapaCea mostrarCastillo modelo3d lng={-5.01456} lat={42.46362} zoom={17.4} pitch={60} bearing={-20} alto={460} />
