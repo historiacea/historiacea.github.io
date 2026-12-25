@@ -1,0 +1,1231 @@
+/* Motor de «El rey cautivo»: bucle, cámara, combate, personajes que siguen al jugador y misiones.
+ * No sabe nada de React: avisa a la interfaz con `ui.set(...)`. */
+import * as THREE from 'three';
+import { Mundo, T, rumbo } from './mundo';
+import { Figura, Caballo, type Aspecto, type Pose } from './personajes';
+import { Sonido } from './sonido';
+import { DIALOGOS, OBJETIVOS, VOCES, type Linea } from './guion';
+
+export type EstadoUi = {
+  fase: 'cargando' | 'portada' | 'jugando' | 'caido' | 'fin' | 'error';
+  progreso: number;
+  vida: number;
+  objetivo: string;
+  accion: string | null;
+  dialogo: Linea | null;
+  voz: { quien: string; texto: string; n: number } | null;
+  jefe: number | null;
+  pausa: boolean;
+  negro: boolean;
+  descenso: boolean;
+  cine: boolean;
+};
+
+export type Ui = { set: (p: Partial<EstadoUi>) => void; marcador: () => HTMLElement | null };
+
+type EstadoEnemigo = 'quieto' | 'persigue' | 'prepara' | 'golpea' | 'recupera' | 'aturdido' | 'muerto';
+
+type Enemigo = {
+  fig: Figura; p: THREE.Vector3; casa: THREE.Vector3; giroCasa: number; giro: number; vida: number; max: number;
+  estado: EstadoEnemigo; t: number; vel: number; jefe: boolean; grupo: string; herido: number; golpe: number;
+  dano: number; ve: boolean; libre: boolean; tVista: number; activo: boolean;
+};
+
+type Vecino = { id: string; fig: Figura; p: THREE.Vector3; giro: number; giro0: number };
+type Punto = { p: THREE.Vector3; r?: number };
+type Interaccion = { p: THREE.Vector3; r: number; texto: string; hacer: () => void };
+
+const ALTURA_OJOS = 1.62;
+const VIDA = 100;
+
+const FORTUN: Aspecto = { ropa: 0x8f1d24, capa: 0x7a141c, calzas: 0x3b2f27, tocado: 'casco', cota: true, espada: true, escudo: 0xa3222b, barba: true };
+const SOLDADO: Aspecto = { ropa: 0x5b4a7a, calzas: 0x4a4038, tocado: 'casco', cota: true, espada: true, escudo: 0x56407c, barba: true, pelo: 0x2b1b10 };
+const CARCELERO: Aspecto = { ropa: 0x54452f, calzas: 0x2f2a26, tocado: 'pelo', barba: true, espada: true, pelo: 0x22150c, escala: 1.07 };
+const ALCAIDE: Aspecto = { ropa: 0x1f1d26, capa: 0x4b2d6e, calzas: 0x26232a, tocado: 'casco', cota: true, espada: true, escudo: 0x231f2c, barba: true, pelo: 0x17100b, escala: 1.14 };
+const GARCIA: Aspecto = { ropa: 0x274a86, calzas: 0x3b3330, tocado: 'corona', barba: true, pelo: 0x5a3820 };
+const FERNANDO: Aspecto = { ropa: 0x5a1c5e, capa: 0x6d1f66, tocado: 'corona', barba: true, pelo: 0x8d8780, largo: true };
+const MUNIA: Aspecto = { ropa: 0x7a5236, tocado: 'velo', largo: true, pelo: 0x4a3018 };
+const VELA: Aspecto = { ropa: 0x211d1b, tocado: 'tonsura', largo: true, pelo: 0x6e6259, barba: true };
+const MOZO: Aspecto = { ropa: 0x7d8050, calzas: 0x4d3c2a, tocado: 'pelo', pelo: 0x8a5a2b };
+const NAVARRO: Aspecto = { ropa: 0x8f1d24, capa: 0x4a3a2c, tocado: 'casco', cota: true, barba: true };
+
+const difGiro = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+const enSuelo = (x: number, z: number, y = 0) => new THREE.Vector3(x, y, z);
+
+export class Juego {
+  mundo = new Mundo();
+  sonido = new Sonido();
+  entrada = { x: 0, y: 0, escudo: false };
+  hecho = { aldeana: false, puerta: false, soga: false, llave: false, abajo: false, libre: false, arriba: false, alcaide: false, tierra: false };
+  p = enSuelo(60.4, 9.8);
+  giro = 0;
+  camGiro = 2.4;
+  camInc = 0.2;
+  enemigos: Enemigo[] = [];
+  modo: 'libre' | 'dialogo' | 'guion' | 'descenso' | 'final' = 'libre';
+  interaccion: Interaccion | null = null;
+
+  private render: THREE.WebGLRenderer;
+  private camara = new THREE.PerspectiveCamera(62, 1, 0.08, 1000);
+  private heroe = new Figura(FORTUN);
+  private rey = { fig: new Figura(GARCIA), p: T(-10.0, 2.7, 0.1), giro: rumbo(-1, 0), vel: 0, rastro: [] as THREE.Vector3[] };
+  private fernando = new Figura(FERNANDO);
+  private vecinos: Vecino[] = [];
+  private caballos: Caballo[] = [];
+  private jinetes: Figura[] = [];
+  private vida = VIDA;
+  private vy = 0;
+  private enTierra = true;
+  private vel = 0;
+  private ataque = -1;
+  private golpeN = 0;
+  private yaDio = false;
+  private colaAtaque = 0;
+  private herido = 0;
+  private tSinDano = 0;
+  private tEscudo = 0;
+  private tMirada = 9;
+  private camDist = 4;
+  private zancada = 0;
+  private yVista = 0;
+  private lineas: Linea[] = [];
+  private trasDialogo?: () => void;
+  private oyente: THREE.Vector3 | null = null;
+  private control = { p: new THREE.Vector3(), giro: 0 };
+  private ruta: Punto[] = [];
+  private iRuta = 0;
+  private objetivo = '';
+  private nVoz = 0;
+  private guion: ((dt: number) => boolean) | null = null;
+  private bajada = { x: -2.4, z: 16.6, fuera: 0, vFuera: 0, tPiedra: 1.6, aviso: false };
+  private piedras: { m: THREE.Mesh; x: number; z: number; v: number; viva: boolean }[] = [];
+  private sogas: THREE.Mesh[] = [];
+  private chispas: { m: THREE.Mesh; v: THREE.Vector3; t: number }[] = [];
+  private tFinal = 0;
+  private antes = 0;
+  private tiempo = 0;
+  private cuadro = 0;
+  private lentos = 0;
+  private vivo = true;
+  private pausado = false;
+  private empezado = false;
+  private v = new THREE.Vector3();
+
+  constructor(private lienzo: HTMLCanvasElement, private ui: Ui, private movil: boolean) {
+    this.render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: !movil, powerPreference: 'high-performance' });
+    this.render.setPixelRatio(Math.min(window.devicePixelRatio, movil ? 1.6 : 2));
+    this.render.shadowMap.enabled = true;
+    this.render.shadowMap.type = THREE.PCFShadowMap;
+    this.render.toneMapping = THREE.ACESFilmicToneMapping;
+    this.render.toneMappingExposure = 1.3;
+  }
+
+  async cargar() {
+    await this.mundo.cargar((progreso) => this.ui.set({ progreso }));
+    if (!this.vivo) return;
+    this.mundo.sol.shadow.mapSize.setScalar(this.movil ? 1024 : 2048);
+    const e = this.mundo.escena;
+    e.add(this.heroe.raiz, this.rey.fig.raiz, this.fernando.raiz);
+    this.fernando.raiz.visible = false;
+    this.fernando.raiz.position.copy(T(6.2, 2.6, 15.5));
+    this.fernando.raiz.rotation.y = rumbo(-1, -0.2);
+
+    this.vecino('aldeana', MUNIA, enSuelo(67.6, 1.6), -2.3);
+    this.vecino('monje', VELA, enSuelo(33.6, -9.9), 1.3);
+    this.vecino('mozo', MOZO, enSuelo(40.2, -10.2), 0.7);
+
+    this.enemigo(SOLDADO, enSuelo(59.6, -17.4), 0.6, 'puerta', 3);
+    this.enemigo({ ...SOLDADO, barba: false }, enSuelo(57.6, -20), 0.6, 'puerta', 2);
+    this.enemigo(SOLDADO, T(7.6, -7.6), rumbo(0.3, -1), 'pie', 3);
+    this.enemigo(SOLDADO, T(3, -0.9, 3.2), rumbo(-0.6, -1), 'sala', 2);
+    this.enemigo(CARCELERO, T(-3.6, 0, 3.2), rumbo(1, -0.5), 'sala', 4, 16);
+    this.enemigo(SOLDADO, T(1.6, 0.3, 11.4), rumbo(-1, 0), 'alta', 3).activo = false;
+    this.enemigo(ALCAIDE, T(2.6, 1, 15.5), rumbo(-1, 0), 'azotea', 8, 20, true).activo = false;
+
+    const piedra = new THREE.MeshStandardMaterial({ color: 0x8b7a62, roughness: 1 });
+    for (let i = 0; i < 5; i++) {
+      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.27), piedra);
+      m.castShadow = true;
+      m.visible = false;
+      e.add(m);
+      this.piedras.push({ m, x: 0, z: 0, v: 0, viva: false });
+    }
+    const soga = new THREE.MeshStandardMaterial({ color: 0xb59763, roughness: 1 });
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1, 7).translate(0, 0.5, 0).rotateX(Math.PI / 2), soga);
+      m.visible = false;
+      m.castShadow = true;
+      e.add(m);
+      this.sogas.push(m);
+    }
+    const ascua = new THREE.MeshBasicMaterial({ color: 0xffd58a });
+    for (let i = 0; i < 18; i++) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), ascua);
+      m.visible = false;
+      e.add(m);
+      this.chispas.push({ m, v: new THREE.Vector3(), t: 0 });
+    }
+    [[0x6b4226, -5.2, -12.2], [0x3a2a20, -3.0, -12.8], [0x9b8a76, -0.8, -12.3]].forEach(([color, x, y], i) => {
+      const c = new Caballo(color, i === 2 ? 0x5d5348 : undefined);
+      c.raiz.position.copy(this.apoyar(T(x, y)));
+      c.raiz.rotation.y = rumbo(0.75, -0.6);
+      c.raiz.visible = false;
+      this.caballos.push(c);
+      e.add(c.raiz);
+    });
+    for (let i = 0; i < 2; i++) {
+      const f = new Figura(NAVARRO);
+      f.raiz.position.copy(this.apoyar(T(i ? 0.6 : -6.6, -11.6)));
+      f.raiz.rotation.y = rumbo(i ? -0.5 : 0.5, 1);
+      f.raiz.visible = false;
+      this.jinetes.push(f);
+      e.add(f.raiz);
+    }
+
+    this.apoyar(this.p);
+    this.yVista = this.p.y;
+    this.guardar();
+    this.ajustar();
+    this.render.compile(e, this.camara);
+    this.ui.set({ fase: 'portada' });
+    this.antes = performance.now();
+    this.render.setAnimationLoop(() => this.bucle());
+  }
+
+  empezar() {
+    this.sonido.iniciar();
+    this.empezado = true;
+    this.giro = this.camGiro = Math.atan2(68 - this.p.x, -2 - this.p.z);
+    this.ui.set({ fase: 'jugando', vida: this.vida });
+  }
+
+  /* ───────────── Entrada ───────────── */
+
+  girar(dx: number, dy: number) {
+    if (this.modo !== 'libre') return;
+    this.camGiro -= dx;
+    this.camInc = Math.max(-0.45, Math.min(1.1, this.camInc + dy));
+    this.tMirada = 0;
+  }
+
+  atacar() {
+    if (this.modo === 'dialogo') return this.siguiente();
+    if (this.modo === 'libre' && this.jugando) this.colaAtaque = 0.4;
+  }
+
+  saltar() {
+    if (!this.jugando) return;
+    if (this.modo === 'dialogo') return this.siguiente();
+    if (this.modo === 'descenso') {
+      if (this.bajada.fuera < 0.05) {
+        this.bajada.vFuera = 4.1;
+        this.sonido.soga();
+      }
+    } else if (this.modo === 'libre' && this.enTierra) {
+      this.vy = 4.6;
+      this.enTierra = false;
+    }
+  }
+
+  accion() {
+    if (this.modo === 'dialogo') return this.siguiente();
+    if (this.modo === 'libre' && this.jugando) this.interaccion?.hacer();
+  }
+
+  pausar(si: boolean) {
+    if (!this.empezado || this.modo === 'final') return;
+    this.pausado = si;
+    this.sonido.pausar(si);
+    this.ui.set({ pausa: si });
+  }
+
+  get enPausa() { return this.pausado; }
+  private get jugando() { return this.empezado && !this.pausado && this.vida > 0; }
+
+  reintentar() {
+    this.vida = VIDA;
+    this.p.copy(this.control.p);
+    this.giro = this.camGiro = this.control.giro;
+    this.vy = this.herido = 0;
+    this.ataque = -1;
+    this.tMuerte = 0;
+    this.modo = 'libre';
+    this.yVista = this.p.y;
+    this.heroe.destello(0);
+    for (const e of this.enemigos)
+      if (e.estado !== 'muerto') {
+        e.p.copy(e.casa);
+        e.giro = e.giroCasa;
+        e.vida = e.max;
+        e.estado = 'quieto';
+        e.ve = false;
+      }
+    if (this.hecho.libre) {
+      this.rey.p.copy(this.p);
+      this.rey.rastro = [];
+    }
+    if (this.hecho.alcaide && !this.hecho.tierra) this.empezarDescenso();
+    this.ui.set({ fase: 'jugando', vida: VIDA, jefe: null });
+  }
+
+  /* ───────────── Personajes ───────────── */
+
+  private apoyar(p: THREE.Vector3) {
+    const h = this.mundo.suelo(p.x, p.z, p.y + 3);
+    if (h !== null) p.y = h;
+    return p;
+  }
+
+  private vecino(id: string, a: Aspecto, p: THREE.Vector3, giro: number) {
+    const fig = new Figura(a);
+    this.apoyar(p);
+    this.mundo.escena.add(fig.raiz);
+    this.vecinos.push({ id, fig, p, giro, giro0: giro });
+  }
+
+  private enemigo(a: Aspecto, p: THREE.Vector3, giro: number, grupo: string, vida: number, dano = 12, jefe = false) {
+    const fig = new Figura(a);
+    if (p.y < 1) this.apoyar(p);
+    this.mundo.escena.add(fig.raiz);
+    const e: Enemigo = {
+      fig, p, casa: p.clone(), giroCasa: giro, giro, vida, max: vida, estado: 'quieto', t: 0, vel: 0, jefe, grupo,
+      herido: 0, golpe: 0, dano, ve: false, libre: true, tVista: Math.random() * 0.3, activo: true,
+    };
+    this.enemigos.push(e);
+    return e;
+  }
+
+  private voz(k: keyof typeof VOCES) {
+    const [quien, texto] = VOCES[k];
+    this.ui.set({ voz: { quien, texto, n: ++this.nVoz } });
+  }
+
+  private guardar() {
+    this.control.p.copy(this.p);
+    this.control.giro = this.giro;
+    this.vida = Math.max(this.vida, 60);
+    this.ui.set({ vida: this.vida });
+  }
+
+  private grupoVencido(g: string) {
+    return this.enemigos.every((e) => e.grupo !== g || e.estado === 'muerto');
+  }
+
+  /* ───────────── Diálogos ───────────── */
+
+  private hablar(id: string, con: THREE.Vector3 | null, fin?: () => void) {
+    this.lineas = [...DIALOGOS[id]];
+    this.trasDialogo = fin;
+    this.oyente = con;
+    this.modo = 'dialogo';
+    this.vel = 0;
+    this.ataque = -1;
+    if (con) this.giro = Math.atan2(con.x - this.p.x, con.z - this.p.z);
+    this.interaccion = null;
+    this.ui.set({ dialogo: this.lineas.shift()!, accion: null, voz: null });
+  }
+
+  siguiente() {
+    if (this.modo !== 'dialogo' || this.pausado) return;
+    this.sonido.letra();
+    const l = this.lineas.shift();
+    if (l) return this.ui.set({ dialogo: l });
+    this.modo = 'libre';
+    this.oyente = null;
+    this.ui.set({ dialogo: null });
+    const f = this.trasDialogo;
+    this.trasDialogo = undefined;
+    f?.();
+  }
+
+  /** Funde a negro, ejecuta `f` y vuelve. */
+  private fundido(f: () => void) {
+    this.modo = 'guion';
+    this.ui.set({ negro: true, accion: null });
+    let t = 0;
+    let hecho = false;
+    this.guion = (dt) => {
+      t += dt;
+      if (t > 0.5 && !hecho) {
+        hecho = true;
+        this.modo = 'libre';
+        f();
+        this.ui.set({ negro: false });
+      }
+      return t > 0.55;
+    };
+  }
+
+  /* ───────────── Misiones ───────────── */
+
+  private mision(): [keyof typeof OBJETIVOS, Punto[]] {
+    const h = this.hecho;
+    const P = (x: number, y: number, z: number, r?: number): Punto => ({ p: T(x, y, z), r });
+    const Q = (x: number, z: number, r = 2.5): Punto => ({ p: enSuelo(x, z), r });
+    const v = (id: string) => ({ p: this.vecinos.find((n) => n.id === id)!.p, r: 0.4 });
+    const puente = [Q(68.6, -4.2, 1.6), Q(62.2, -13.6, 1.8)];
+    const patio = [...puente, Q(58.4, -19.4, 1.2), Q(54.6, -17, 1.8)];
+    if (!h.aldeana && !h.puerta) return ['aldeana', [v('aldeana')]];
+    if (!h.puerta) return ['puerta', [...puente, { p: (this.enemigos.find((e) => e.grupo === 'puerta' && e.estado !== 'muerto') ?? this.enemigos[0]).p, r: 0.1 }]];
+    if (!h.soga) return ['monje', [...patio, Q(46, -10), v('monje')]];
+    if (!h.llave)
+      return ['carcelero', [Q(19, -2, 3), Q(18.4, 11.5, 3), Q(8, 16.4, 3), Q(-1.5, 14, 3), P(6.4, -5.9, 0, 1.3), P(1.0, -5.9, 3.2, 0.9), P(0.8, -2.2, 3.2, 1.2), { p: this.enemigos[4].p, r: 0.1 }]];
+    if (!h.abajo) return ['trampilla', [P(-5.2, 2.3, 3.2, 1), P(-10.6, 3.15, 3.2, 0.1)]];
+    if (!h.libre) return ['rey', [{ p: this.rey.p, r: 0.1 }]];
+    if (!h.arriba) return ['subir', [P(-11.4, 3.85, 0, 0.1)]];
+    if (!h.alcaide) {
+      if (this.subido) return ['alcaide', [{ p: this.enemigos[6].p, r: 0.1 }]];
+      return ['azotea', [P(-9.6, 3, 3.2, 1), P(-5.1, 2.2, 3.2, 1), P(-2.6, -1.5, 3.2, 1), P(0.8, -2.4, 3.2, 0.8), P(0.5, -4.1, 3.2, 0.6), P(-5.6, -4.1, 11.4, 0.5), P(-4.9, -2.3, 11.4, 0.7), P(-3.55, -2.4, 11.4, 0.3), P(-3.55, 1.5, 15.5, 0.8), P(-1, 1.5, 15.5, 0.1)]];
+    }
+    if (!h.tierra) return ['soga', [P(-2.4, -4.1, 15.5, 0.1)]];
+    return ['caballos', [{ p: this.caballos[1].raiz.position, r: 0.1 }]];
+  }
+
+  private actualizarMision() {
+    const [id, ruta] = this.mision();
+    if (id !== this.objetivo) {
+      this.objetivo = id;
+      this.iRuta = 0;
+      this.ui.set({ objetivo: OBJETIVOS[id] });
+    }
+    this.ruta = ruta;
+    for (let i = ruta.length - 1; i >= this.iRuta; i--) {
+      const q = ruta[i];
+      const alto = q.p.y === 0 ? 3 : 0.5;
+      if (Math.hypot(q.p.x - this.p.x, q.p.z - this.p.z) < (q.r ?? 1) && Math.abs(q.p.y - this.p.y) < alto) {
+        this.iRuta = Math.min(i + 1, ruta.length - 1);
+        break;
+      }
+    }
+    // Si un combate aparta al jugador de una escalera, se le vuelve a señalar el arranque
+    const desde = ruta[this.iRuta - 1]?.p;
+    const hasta = ruta[this.iRuta]?.p;
+    if (desde && hasta && hasta.y - desde.y > 1) {
+      const vx = hasta.x - desde.x;
+      const vz = hasta.z - desde.z;
+      const k = Math.max(0, Math.min(1, ((this.p.x - desde.x) * vx + (this.p.z - desde.z) * vz) / (vx * vx + vz * vz)));
+      const lejos = Math.hypot(desde.x + vx * k - this.p.x, desde.z + vz * k - this.p.z) > 0.8;
+      const debajo = this.p.y < desde.y + (hasta.y - desde.y) * k - 1.2;
+      if (lejos || debajo) this.iRuta--;
+    }
+  }
+
+  get siguientePunto() { return this.ruta[Math.min(this.iRuta, this.ruta.length - 1)]?.p; }
+
+  private buscarInteraccion() {
+    const h = this.hecho;
+    const l: Interaccion[] = [];
+    const n = (id: string) => this.vecinos.find((q) => q.id === id)!;
+    const charla = (id: string, texto: string, dialogo: string, fin?: () => void) =>
+      l.push({ p: n(id).p, r: 2.5, texto, hacer: () => this.hablar(dialogo, n(id).p, fin) });
+    charla('aldeana', 'Hablar', h.aldeana ? 'aldeana2' : 'aldeana', () => { h.aldeana = true; });
+    charla('mozo', 'Hablar', 'mozo');
+    if (h.puerta)
+      charla('monje', 'Hablar', h.soga ? 'monje2' : 'monje', () => {
+        if (h.soga) return;
+        h.soga = true;
+        this.vida = VIDA;
+        this.sonido.premio();
+        this.voz('soga');
+        this.guardar();
+      });
+    if (!h.abajo)
+      l.push({
+        p: T(-11.4, 3.85, 3.2), r: 1.9, texto: h.llave && h.soga ? 'Bajar con la soga' : 'Mirar la trampilla',
+        hacer: () => (!h.llave ? this.voz('sinLlave') : !h.soga ? this.voz('sinSoga') : this.bajarMazmorra()),
+      });
+    if (h.abajo && !h.libre) l.push({ p: this.rey.p, r: 1.7, texto: 'Romper las cadenas', hacer: () => this.liberar() });
+    if (h.libre && !h.arriba) l.push({ p: T(-11.4, 3.85, 0), r: 2.4, texto: 'Subir por la soga', hacer: () => this.subirMazmorra() });
+    if (h.libre && !h.alcaide)
+      for (const t of this.mundo.puertaAlarma)
+        l.push({ p: T((t.x0 + t.x1) / 2, (t.y0 + t.y1) / 2, 3.2), r: 1.1, texto: 'Abrir la puerta', hacer: () => this.voz('atrancada') });
+    if (h.alcaide && !h.tierra) l.push({ p: T(-2.4, -4.1, 15.5), r: 1.7, texto: 'Saltar con la soga', hacer: () => this.fundido(() => this.empezarDescenso()) });
+    if (h.tierra) l.push({ p: this.caballos[1].raiz.position, r: 3.2, texto: 'Montar', hacer: () => this.hablar('caballos', this.jinetes[0].raiz.position, () => this.fundido(() => this.final())) });
+    let mejor: Interaccion | null = null;
+    let d0 = 1e9;
+    for (const i of l) {
+      const d = Math.hypot(i.p.x - this.p.x, i.p.z - this.p.z);
+      if (d < i.r && d < d0 && Math.abs(i.p.y - this.p.y) < 1.6) { d0 = d; mejor = i; }
+    }
+    if (this.enemigos.some((e) => e.ve && e.estado !== 'muerto' && e.p.distanceTo(this.p) < 4)) mejor = null;
+    if (mejor?.texto !== this.interaccion?.texto) this.ui.set({ accion: mejor?.texto ?? null });
+    this.interaccion = mejor;
+  }
+
+  private bajarMazmorra() {
+    this.modo = 'guion';
+    this.ui.set({ accion: null });
+    this.sonido.cadena();
+    this.mundo.sogaMazmorra.visible = true;
+    const desde = this.p.clone();
+    const boca = T(-11.4, 3.85, 3.2);
+    let t = 0;
+    this.guion = (dt) => {
+      t += dt;
+      this.mundo.reja.rotation.z = Math.min(1, t / 0.7) * 1.75;
+      if (t < 0.8) return false;
+      const a = Math.min(1, (t - 0.8) / 0.4);
+      this.p.lerpVectors(desde, boca, a);
+      if (a < 1) return false;
+      this.colgado = true;
+      this.p.y = Math.max(0, 3.2 - (t - 1.2) * 1.9);
+      this.giro = rumbo(1, -0.7);
+      this.camGiro += difGiro(this.giro, this.camGiro) * Math.min(1, dt * 4);
+      this.yVista = this.p.y;
+      if (this.p.y > 0) return false;
+      this.colgado = false;
+      this.hecho.abajo = true;
+      this.p.copy(T(-11.2, 3.6, 0));
+      this.modo = 'libre';
+      this.guardar();
+      return true;
+    };
+  }
+
+  private liberar() {
+    this.hablar('rey', this.rey.p, () => {
+      this.sonido.cadena();
+      this.mundo.cadenas.visible = false;
+      this.hecho.libre = true;
+      this.guardar();
+    });
+  }
+
+  private subirMazmorra() {
+    this.sonido.soga();
+    this.fundido(() => {
+      this.p.copy(T(-10.4, 3.1, 3.2));
+      this.rey.p.copy(T(-10.9, 2.5, 3.2));
+      this.rey.rastro = [];
+      this.giro = this.camGiro = rumbo(1, -0.1);
+      this.yVista = this.p.y;
+      this.hecho.arriba = true;
+      this.mundo.atrancar(true);
+      this.enemigos[5].activo = true;
+      this.enemigos[6].activo = true;
+      this.fernando.raiz.visible = true;
+      this.guardar();
+      this.sonido.alarma();
+      this.hablar('alarma', this.rey.p.clone());
+    });
+  }
+
+  private subido = false;
+  private llegarAzotea() {
+    this.subido = true;
+    this.guardar();
+    this.hablar('fernando', this.fernando.raiz.position, () => {
+      const a = this.enemigos[6];
+      a.ve = true;
+      a.estado = 'persigue';
+      this.ui.set({ jefe: 1 });
+    });
+  }
+
+  /* ───────────── Combate ───────────── */
+
+  private combate(dt: number) {
+    this.colaAtaque -= dt;
+    if (this.ataque < 0 && this.colaAtaque > 0 && !this.entrada.escudo) {
+      this.colaAtaque = 0;
+      this.ataque = 0;
+      this.yaDio = false;
+      this.golpeN++;
+      this.sonido.tajo();
+      const o = this.cercano(3.4);
+      if (o) this.giro = Math.atan2(o.p.x - this.p.x, o.p.z - this.p.z);
+    }
+    if (this.ataque >= 0) {
+      this.ataque += dt / 0.46;
+      if (this.ataque < 0.55) {
+        const o = this.cercano(3.4);
+        const v = o && o.p.distanceTo(this.p) < 1.3 ? 0 : 2.6;
+        this.mundo.mover(this.p, Math.sin(this.giro) * v * dt, Math.cos(this.giro) * v * dt);
+      }
+      if (this.ataque > 0.42 && !this.yaDio) {
+        this.yaDio = true;
+        for (const e of this.enemigos) {
+          if (!e.activo || e.estado === 'muerto' || Math.abs(e.p.y - this.p.y) > 1.3) continue;
+          const dx = e.p.x - this.p.x;
+          const dz = e.p.z - this.p.z;
+          if (Math.hypot(dx, dz) < 2.1 && Math.abs(difGiro(Math.atan2(dx, dz), this.giro)) < 1.15 && this.seVen(e)) this.herir(e);
+        }
+      }
+      if (this.ataque >= 1) this.ataque = -1;
+    }
+  }
+
+  /** ¿Hay línea despejada entre el enemigo y el jugador? Nadie pelea a través de los muros. */
+  private seVen(e: Enemigo) {
+    const a = e.p.clone().setY(e.p.y + 1.45);
+    const b = this.p.clone().setY(this.p.y + 1.35);
+    return this.mundo.libre(a, b) > a.distanceTo(b) - 0.15;
+  }
+
+  private cercano(r: number) {
+    let m: Enemigo | null = null;
+    for (const e of this.enemigos)
+      if (e.activo && e.estado !== 'muerto' && Math.abs(e.p.y - this.p.y) < 1.3) {
+        const d = Math.hypot(e.p.x - this.p.x, e.p.z - this.p.z);
+        if (d < r) { r = d; m = e; }
+      }
+    return m;
+  }
+
+  private herir(e: Enemigo) {
+    e.vida--;
+    e.ve = true;
+    e.herido = 1;
+    this.sonido.golpe();
+    this.saltarChispas(e.p, 1.2);
+    const g = Math.atan2(e.p.x - this.p.x, e.p.z - this.p.z);
+    this.mundo.mover(e.p, Math.sin(g) * (e.jefe ? 0.2 : 0.45), Math.cos(g) * (e.jefe ? 0.2 : 0.45), true);
+    if (e.jefe) this.ui.set({ jefe: Math.max(0, e.vida / e.max) });
+    if (e.vida <= 0) {
+      e.estado = 'muerto';
+      e.t = 0;
+      this.sonido.dolor();
+      this.trasVencer(e);
+    } else if (!e.jefe || e.estado !== 'prepara') {
+      e.estado = 'aturdido';
+      e.t = e.jefe ? 0.22 : 0.42;
+    }
+  }
+
+  private trasVencer(e: Enemigo) {
+    const h = this.hecho;
+    if (e.grupo === 'puerta' && this.grupoVencido('puerta')) { h.puerta = true; this.guardar(); }
+    if (e.grupo === 'pie') this.guardar();
+    if (e === this.enemigos[4]) {
+      h.llave = true;
+      this.sonido.premio();
+      this.voz('llave');
+      this.guardar();
+    }
+    if (e.jefe) {
+      this.ui.set({ jefe: null, accion: null });
+      this.modo = 'guion';
+      let t = 0;
+      this.guion = (dt) => {
+        t += dt;
+        if (t < 1.3) return false;
+        h.alcaide = true;
+        this.guardar();
+        this.sonido.alarma();
+        this.hablar('vencido', this.fernando.raiz.position);
+        return true;
+      };
+    }
+  }
+
+  private recibir(dano: number, desde: THREE.Vector3 | null, e?: Enemigo) {
+    if (this.vida <= 0) return;
+    if (desde && this.entrada.escudo && this.ataque < 0) {
+      const g = Math.atan2(desde.x - this.p.x, desde.z - this.p.z);
+      if (Math.abs(difGiro(g, this.giro)) < 1.25) {
+        this.sonido.choque();
+        this.saltarChispas(this.v.copy(this.p).addScaledVector(new THREE.Vector3(Math.sin(g), 0, Math.cos(g)), 0.5), 1.2);
+        this.mundo.mover(this.p, -Math.sin(g) * 0.2, -Math.cos(g) * 0.2);
+        if (e) { e.estado = 'aturdido'; e.t = this.tEscudo < 0.35 ? 1.2 : 0.55; }
+        return;
+      }
+    }
+    this.vida = Math.max(0, this.vida - dano);
+    this.herido = 1;
+    this.tSinDano = 0;
+    this.sonido.golpe();
+    this.sonido.dolor();
+    navigator.vibrate?.(60);
+    this.ui.set({ vida: this.vida });
+    if (this.vida <= 0) {
+      this.tMuerte = 0.001;
+      this.ui.set({ accion: null });
+      this.interaccion = null;
+    }
+  }
+  private tMuerte = 0;
+  private colgado = false;
+
+  private saltarChispas(p: THREE.Vector3, y: number) {
+    let n = 0;
+    for (const c of this.chispas) {
+      if (c.t > 0) continue;
+      c.t = 0.35;
+      c.m.visible = true;
+      c.m.position.set(p.x, p.y + y, p.z);
+      c.v.set(Math.random() - 0.5, Math.random() * 0.8, Math.random() - 0.5).multiplyScalar(5);
+      if (++n > 7) break;
+    }
+  }
+
+  private moverEnemigos(dt: number) {
+    let atacan = this.enemigos.filter((e) => e.estado === 'prepara' || e.estado === 'golpea').length;
+    let pelea = false;
+    for (const e of this.enemigos) {
+      e.fig.raiz.visible = e.activo && !(e.estado === 'muerto' && e.t > 7);
+      if (!e.activo) continue;
+      e.t += e.estado === 'aturdido' ? -dt : dt;
+      e.herido = Math.max(0, e.herido - dt * 4);
+      e.fig.destello(e.herido);
+      let vel = 0;
+      const dx = this.p.x - e.p.x;
+      const dz = this.p.z - e.p.z;
+      const d = Math.hypot(dx, dz);
+      const mismo = Math.abs(this.p.y - e.p.y) < 2.4;
+      const quieto = this.modo !== 'libre' || this.vida <= 0;
+      if (e.estado !== 'muerto' && !quieto) {
+        const g = Math.atan2(dx, dz);
+        if (e.ve && (e.tVista -= dt) < 0) {
+          e.tVista = 0.2;
+          e.libre = this.seVen(e);
+        }
+        if (e.ve) {
+          pelea = pelea || (d < 14 && mismo);
+          if (d > 24 || Math.abs(this.p.y - e.p.y) > 5) { e.ve = false; e.estado = 'quieto'; e.vida = e.max; }
+        } else if ((e.tVista -= dt) < 0) {
+          e.tVista = 0.25;
+          if (d < (e.grupo === 'puerta' ? 8.5 : 7.5) && mismo && !e.jefe) {
+            if (this.seVen(e)) {
+              for (const o of this.enemigos) if (o.grupo === e.grupo && o.estado === 'quieto') { o.ve = true; o.estado = 'persigue'; o.t = 0; }
+              this.voz(e.p.y > 2 ? 'intruso' : 'alto');
+            }
+          }
+        }
+        const gira = (k: number) => (e.giro += difGiro(g, e.giro) * Math.min(1, dt * k));
+        switch (e.estado) {
+          case 'quieto': {
+            const hx = e.casa.x - e.p.x;
+            const hz = e.casa.z - e.p.z;
+            if (Math.hypot(hx, hz) > 0.6) {
+              e.giro += difGiro(Math.atan2(hx, hz), e.giro) * Math.min(1, dt * 6);
+              vel = 2;
+            } else e.giro += difGiro(e.giroCasa, e.giro) * Math.min(1, dt * 3);
+            break;
+          }
+          case 'persigue':
+            gira(9);
+            if (d > 1.75) {
+              const espera = atacan > 0 && d < 3;
+              vel = espera || (!e.libre && d < 3) ? 0 : e.jefe ? 3.7 : 3.3;
+            } else if (atacan === 0 && mismo && e.libre && e.t > 0.35) {
+              e.estado = 'prepara';
+              e.t = 0;
+              e.golpe++;
+              atacan++;
+            }
+            break;
+          case 'prepara':
+            gira(6);
+            if (e.t > (e.jefe ? 0.5 : 0.62)) { e.estado = 'golpea'; e.t = 0; this.sonido.tajo(); }
+            break;
+          case 'golpea':
+            if (e.t < 0.12) vel = 3.4;
+            else if (e.t - dt < 0.12 && e.libre && d < 2.1 && Math.abs(this.p.y - e.p.y) < 1.2 && Math.abs(difGiro(g, e.giro)) < 0.9) this.recibir(e.dano, e.p, e);
+            if (e.estado === 'golpea' && e.t > 0.35) { e.estado = 'recupera'; e.t = 0; }
+            break;
+          case 'recupera':
+            gira(3);
+            if (e.t > (e.jefe ? (e.golpe % 3 ? 0.35 : 1.1) : 0.8)) { e.estado = 'persigue'; e.t = 0; }
+            break;
+          case 'aturdido':
+            if (e.t <= 0) { e.estado = 'persigue'; e.t = 0; }
+            break;
+        }
+        if (vel) this.mundo.mover(e.p, Math.sin(e.giro) * vel * dt, Math.cos(e.giro) * vel * dt, true);
+        for (const o of this.enemigos)
+          if (o !== e && o.activo && o.estado !== 'muerto') {
+            const ox = e.p.x - o.p.x;
+            const oz = e.p.z - o.p.z;
+            const s = Math.hypot(ox, oz);
+            if (s < 0.9 && s > 0.01 && Math.abs(o.p.y - e.p.y) < 1) this.mundo.mover(e.p, (ox / s) * dt * 2, (oz / s) * dt * 2, true);
+          }
+        const h = this.mundo.suelo(e.p.x, e.p.z, e.p.y);
+        if (h !== null) e.p.y += (h - e.p.y) * Math.min(1, dt * 14);
+      }
+      e.vel += (vel - e.vel) * Math.min(1, dt * 10);
+      e.fig.raiz.position.copy(e.p);
+      e.fig.raiz.rotation.y = e.giro;
+      const pose: Pose = { vel: e.vel, herido: e.herido, golpe: e.golpe };
+      if (e.estado === 'prepara') pose.ataque = Math.min(0.38, (e.t / (e.jefe ? 0.5 : 0.62)) * 0.38);
+      if (e.estado === 'golpea') pose.ataque = 0.38 + (e.t / 0.35) * 0.35;
+      if (e.estado === 'recupera' && e.t < 0.3) pose.ataque = 0.73 + (e.t / 0.3) * 0.27;
+      if (e.estado === 'muerto') pose.muerto = e.t / 0.6;
+      e.fig.animar(dt, pose);
+    }
+    this.sonido.tension = pelea || this.modo === 'descenso' || (this.hecho.arriba && !this.hecho.tierra);
+  }
+
+  /* ───────────── Jugador ───────────── */
+
+  private moverJugador(dt: number) {
+    const { x, y, escudo } = this.entrada;
+    const m = Math.min(1, Math.hypot(x, y));
+    this.tMirada += dt;
+    this.tEscudo = escudo ? this.tEscudo + dt : 0;
+    let vel = 0;
+    if (m > 0.12 && this.ataque < 0) {
+      const f = this.camGiro;
+      const dx = Math.sin(f) * y - Math.cos(f) * x;
+      const dz = Math.cos(f) * y + Math.sin(f) * x;
+      const g = Math.atan2(dx, dz);
+      vel = (escudo ? 1.7 : 5) * m;
+      const o = escudo ? this.cercano(5) : null;
+      const mira = o ? Math.atan2(o.p.x - this.p.x, o.p.z - this.p.z) : g;
+      this.giro += difGiro(mira, this.giro) * Math.min(1, dt * 13);
+      const x0 = this.p.x;
+      const z0 = this.p.z;
+      const y0 = this.p.y;
+      this.mundo.mover(this.p, Math.sin(g) * vel * dt, Math.cos(g) * vel * dt);
+      vel = Math.min(vel, Math.hypot(this.p.x - x0, this.p.z - z0) / dt + 0.3);
+      // En las escaleras empinadas se sube más despacio
+      const h = this.mundo.suelo(this.p.x, this.p.z, this.p.y);
+      if (h !== null && this.enTierra && Math.abs(h - y0) > vel * dt * 0.9 && Math.abs(h - y0) < 0.7) {
+        this.p.x = x0 + (this.p.x - x0) * 0.62;
+        this.p.z = z0 + (this.p.z - z0) * 0.62;
+      }
+      // La cámara se coloca sola detrás si no se está mirando a mano
+      if (this.tMirada > 0.9 && y > -0.4) this.camGiro -= x * dt * 1.9;
+    } else if (escudo) {
+      const o = this.cercano(5);
+      if (o) this.giro += difGiro(Math.atan2(o.p.x - this.p.x, o.p.z - this.p.z), this.giro) * Math.min(1, dt * 12);
+    }
+    if (this.tMirada > 2.5 && vel > 1) this.camInc += (0.2 - this.camInc) * Math.min(1, dt * 1.2);
+    for (const n of this.vecinos) this.apartar(n.p, 0.6);
+    for (const e of this.enemigos) if (e.activo && e.estado !== 'muerto') this.apartar(e.p, 0.75);
+
+    this.vel += (vel - this.vel) * Math.min(1, dt * 12);
+    const h = this.mundo.suelo(this.p.x, this.p.z, this.p.y);
+    if (this.enTierra) {
+      if (h !== null && this.p.y - h < 0.65) this.p.y = h;
+      else { this.enTierra = false; this.vy = 0; }
+    } else {
+      this.vy -= 13 * dt;
+      this.p.y += this.vy * dt;
+      if (h !== null && this.vy <= 0 && this.p.y <= h) { this.p.y = h; this.enTierra = true; this.sonido.pisada(); }
+    }
+    // Fuera de los límites o caído al foso: vuelta al último punto seguro
+    if (this.p.y < -9 || Math.hypot(this.p.x - 32, this.p.z) > 78) {
+      this.fundido(() => {
+        this.p.copy(this.control.p);
+        this.giro = this.camGiro = this.control.giro;
+        this.yVista = this.p.y;
+      });
+    }
+    this.zancada += this.vel * dt;
+    if (this.zancada > 1.7 && this.enTierra) { this.zancada = 0; this.sonido.pisada(); }
+    this.tSinDano += dt;
+    if (this.tSinDano > 6 && this.vida < VIDA && this.vida > 0) {
+      const a = Math.floor(this.vida);
+      this.vida = Math.min(VIDA, this.vida + dt * 5);
+      if (Math.floor(this.vida) !== a) this.ui.set({ vida: this.vida });
+    }
+  }
+
+  private apartar(q: THREE.Vector3, r: number) {
+    if (Math.abs(q.y - this.p.y) > 1.4) return;
+    const dx = this.p.x - q.x;
+    const dz = this.p.z - q.z;
+    const d = Math.hypot(dx, dz);
+    if (d < r && d > 0.001) this.mundo.mover(this.p, (dx / d) * (r - d), (dz / d) * (r - d));
+  }
+
+  private moverRey(dt: number) {
+    const r = this.rey;
+    let vel = 0;
+    const h = this.hecho;
+    if (!h.libre) {
+      r.fig.raiz.position.copy(r.p);
+      r.fig.raiz.rotation.y = r.giro;
+      return r.fig.animar(dt, { vel: 0, sentado: true });
+    }
+    // Sigue las huellas del jugador: así sube escaleras y pasa puertas sin perderse
+    const u = r.rastro[r.rastro.length - 1];
+    if (this.enTierra && (!u || u.distanceTo(this.p) > 0.25)) r.rastro.push(this.p.clone());
+    let largo = 0;
+    let a = r.p;
+    for (const q of r.rastro) { largo += a.distanceTo(q); a = q; }
+    const hueco = this.enemigos.some((e) => e.ve && e.estado !== 'muerto') ? 5 : 1.9; // en las peleas se queda atrás
+    if (largo > hueco && r.rastro.length && this.modo === 'libre') {
+      vel = Math.min(6.5, 2 + (largo - hueco) * 2.4);
+      let resta = vel * dt;
+      while (resta > 0 && r.rastro.length) {
+        const q = r.rastro[0];
+        const d = r.p.distanceTo(q);
+        if (d <= resta) { r.p.copy(q); r.rastro.shift(); resta -= d; }
+        else {
+          r.giro += difGiro(Math.atan2(q.x - r.p.x, q.z - r.p.z), r.giro) * Math.min(1, dt * 10);
+          r.p.lerp(q, resta / d);
+          resta = 0;
+        }
+      }
+    } else if (this.modo === 'dialogo') r.giro += difGiro(Math.atan2(this.p.x - r.p.x, this.p.z - r.p.z), r.giro) * Math.min(1, dt * 5);
+    r.vel += (vel - r.vel) * Math.min(1, dt * 8);
+    r.fig.raiz.position.set(r.p.x, r.fig.raiz.position.y + (r.p.y - r.fig.raiz.position.y) * Math.min(1, dt * 16), r.p.z);
+    if (Math.abs(r.fig.raiz.position.y - r.p.y) > 1.5) r.fig.raiz.position.y = r.p.y;
+    r.fig.raiz.rotation.y = r.giro;
+    r.fig.animar(dt, { vel: r.vel });
+  }
+
+  /* ───────────── El descenso con la soga ───────────── */
+
+  private empezarDescenso() {
+    this.modo = 'descenso';
+    this.bajada = { x: -2.4, z: 16.6, fuera: 0, vFuera: 0, tPiedra: 2, aviso: false };
+    for (const q of this.piedras) { q.viva = false; q.m.visible = false; }
+    for (const s of this.sogas) s.visible = true;
+    for (const c of [...this.caballos, ...this.jinetes]) c.raiz.visible = true;
+    this.fernando.raiz.visible = false;
+    this.interaccion = null;
+    this.ui.set({ descenso: true, accion: null });
+    this.camara.position.copy(T(-2.4, -13, 18));
+  }
+
+  private descender(dt: number) {
+    const b = this.bajada;
+    const volando = b.fuera > 0.05 || b.vFuera > 0;
+    b.x = Math.max(-3.9, Math.min(-0.75, b.x + this.entrada.x * dt * 2.3));
+    if (volando) {
+      b.vFuera -= 9.5 * dt;
+      b.fuera = Math.max(0, b.fuera + b.vFuera * dt);
+      b.z -= dt * 3.6;
+      if (b.fuera === 0) { b.vFuera = 0; this.sonido.pisada(); }
+    } else b.z -= dt * (0.35 + Math.max(0, -this.entrada.y) * 1.1);
+
+    b.tPiedra -= dt;
+    if (b.tPiedra < 0 && b.z > 4.5) {
+      const q = this.piedras.find((s) => !s.viva);
+      if (q) {
+        q.viva = true;
+        q.x = Math.max(-3.9, Math.min(-0.75, b.x + (Math.random() - 0.5) * 0.7));
+        q.z = Math.min(17.6, b.z + 8);
+        q.v = 0;
+        q.m.visible = true;
+      }
+      if (!b.aviso) { b.aviso = true; this.voz('piedra'); }
+      b.tPiedra = 1.35;
+    }
+    for (const q of this.piedras) {
+      if (!q.viva) continue;
+      q.v += 6.5 * dt;
+      q.z -= q.v * dt;
+      q.m.position.copy(T(q.x, -5.62, q.z));
+      q.m.rotation.x += dt * 5;
+      q.m.rotation.z += dt * 3;
+      if (Math.abs(q.x - b.x) < 0.55 && q.z - b.z < 1.7 && q.z - b.z > 0 && b.fuera < 0.75) {
+        q.viva = false;
+        q.m.visible = false;
+        this.sonido.piedra();
+        this.saltarChispas(q.m.position, 0);
+        this.recibir(18, null);
+      } else if (q.z < 0) { q.viva = false; q.m.visible = false; this.sonido.piedra(); }
+    }
+
+    this.p.copy(T(b.x, -5.62 - b.fuera, b.z));
+    this.giro = rumbo(0, 1);
+    const r = this.rey;
+    const zr = Math.min(16.8, b.z + 1.5 + Math.sin(this.tiempo * 2) * 0.12);
+    r.p.copy(T(b.x > -2.3 ? -3.75 : -0.75, -5.62, zr));
+    r.p.lerpVectors(r.fig.raiz.position, r.p, r.fig.raiz.position.distanceTo(r.p) > 4 ? 1 : Math.min(1, dt * 3));
+    r.fig.raiz.position.copy(r.p);
+    r.fig.raiz.rotation.y = rumbo(0, 1);
+    r.fig.animar(dt, { vel: 0, colgado: true });
+    this.tender(0, T(-2.4, -5.25, 17.1), this.p, 1.95);
+    this.tender(2, T(-2.0, -5.25, 17.1), r.p, 1.95);
+
+    if (b.z <= 0.05 && this.vida > 0) {
+      this.hecho.tierra = true;
+      this.modo = 'libre';
+      this.p.copy(this.apoyar(T(b.x, -6.6, 0)));
+      r.p.copy(this.apoyar(T(b.x + 1.2, -6.4, 0)));
+      r.rastro = [];
+      this.giro = this.camGiro = rumbo(-0.1, -1);
+      this.camInc = 0.18;
+      this.yVista = this.p.y;
+      this.enTierra = true;
+      this.ui.set({ descenso: false });
+      this.guardar();
+      this.sonido.premio();
+    }
+  }
+
+  /** Soga desde la almena hasta las manos, y el cabo suelto hasta el suelo. */
+  private tender(i: number, a: THREE.Vector3, pie: THREE.Vector3, alto: number) {
+    const b = pie.clone();
+    b.y += alto;
+    const fin = pie.clone().setY(Math.min(0.1, pie.y));
+    for (const [m, p, q] of [[this.sogas[i], a, b], [this.sogas[i + 1], b, fin]] as const) {
+      m.position.copy(p);
+      m.lookAt(q);
+      m.scale.set(1, 1, Math.max(0.01, p.distanceTo(q)));
+    }
+  }
+
+  /* ───────────── Final ───────────── */
+
+  private final() {
+    this.modo = 'final';
+    this.tFinal = 0;
+    this.heroe.destello(0);
+    this.interaccion = null;
+    this.ui.set({ cine: true, accion: null, objetivo: '' });
+    const montar = (f: Figura, c: Caballo) => c.silla.add(f.raiz);
+    montar(this.rey.fig, this.caballos[0]);
+    montar(this.heroe, this.caballos[1]);
+    montar(this.jinetes[0], this.caballos[2]);
+    this.jinetes[1].raiz.visible = false;
+    this.rey.fig.raiz.visible = this.heroe.raiz.visible = true;
+  }
+
+  private animarFinal(dt: number) {
+    this.tFinal += dt;
+    const t = this.tFinal;
+    const a = enSuelo(-13, 9.5);
+    const b = enSuelo(26, 19);
+    const dir = b.clone().sub(a).normalize();
+    const g = Math.atan2(dir.x, dir.z);
+    this.caballos.forEach((c, i) => {
+      const s = t * 7.2 - [0, 3.1, 5.6][i];
+      c.raiz.position.copy(a).addScaledVector(dir, s);
+      c.raiz.position.x += [0, 0.6, -0.5][i];
+      c.raiz.position.z += [0, 1.6, -1.2][i];
+      c.raiz.position.y = 3;
+      const h = this.mundo.suelo(c.raiz.position.x, c.raiz.position.z, 3);
+      c.raiz.position.y = h ?? 0;
+      c.raiz.rotation.y = g;
+      c.animar(dt, 8);
+    });
+    const p: Pose = { vel: 0, montado: true };
+    for (const f of [this.rey.fig, this.heroe, this.jinetes[0]]) {
+      f.raiz.position.set(0, -0.02, 0);
+      f.raiz.rotation.set(0, 0, 0);
+      f.animar(dt, p);
+    }
+    if (Math.floor(t * 2.4) !== Math.floor((t - dt) * 2.4) && t < 5) this.sonido.galope();
+    const c = this.caballos[0].raiz.position;
+    this.p.copy(c);
+    this.camara.position.set(3 + t * 0.9, 1.7 + t * 0.35, 22.6);
+    this.v.set(c.x - 1, 2.2 + t * 0.55, c.z);
+    this.camara.lookAt(this.v);
+    if (t > 4.6 && t - dt <= 4.6) this.ui.set({ negro: true });
+    if (t > 5.4) {
+      this.ui.set({ fase: 'fin', negro: false });
+      this.render.setAnimationLoop(null);
+    }
+  }
+
+  /* ───────────── Cámara ───────────── */
+
+  private moverCamara(dt: number) {
+    const cam = this.camara;
+    this.yVista += (this.p.y - this.yVista) * Math.min(1, dt * 11);
+    const ojo = this.v.set(this.p.x, this.yVista + ALTURA_OJOS, this.p.z).clone();
+    if (this.modo === 'descenso') {
+      const b = this.bajada;
+      const ideal = T(b.x * 0.5 - 3.6, -13.4, b.z + 2.6);
+      cam.position.lerp(ideal, Math.min(1, dt * 4));
+      cam.lookAt(T(b.x * 0.7 - 0.6, -5.6, b.z + 1.3));
+      this.heroe.raiz.visible = this.rey.fig.raiz.visible = true;
+      return;
+    }
+    if (this.modo === 'dialogo' && this.oyente) {
+      const o = this.oyente;
+      const cara = new THREE.Vector3(o.x, o.y + (o === this.rey.p && !this.hecho.libre ? 0.35 : 1.12), o.z);
+      const d = new THREE.Vector3(o.x - this.p.x, 0, o.z - this.p.z).normalize();
+      // Si quien habla está lejos (Fernando, en la azotea), un primer plano suyo
+      if (Math.hypot(o.x - this.p.x, o.z - this.p.z) > 4) {
+        cam.position.set(o.x - d.x * 2.3 - d.z * 0.7, o.y + 1.55, o.z - d.z * 2.3 + d.x * 0.7);
+        this.foco.copy(cara);
+        cam.lookAt(this.foco);
+        this.heroe.raiz.visible = true;
+        return;
+      }
+      const ideal = ojo.clone().addScaledVector(d, -1.35).add(new THREE.Vector3(-d.z * 0.75, 0.12, d.x * 0.75));
+      const lado = ojo.clone().add(new THREE.Vector3(0, 0.05, 0));
+      const l = this.mundo.libre(lado, ideal);
+      const L = lado.distanceTo(ideal);
+      const pos = l < L - 0.01 ? lado.clone().lerp(ideal, Math.max(0, l - 0.2) / L) : ideal;
+      cam.position.lerp(pos, Math.min(1, dt * 6));
+      this.foco.lerp(cara, Math.min(1, dt * 7));
+      cam.lookAt(this.foco);
+      this.heroe.raiz.visible = cam.position.distanceTo(ojo) > 0.85;
+      this.camGiro = Math.atan2(d.x, d.z);
+      this.camDist = 1.4;
+      return;
+    }
+    const dentro = this.mundo.enTorre(this.p) && this.p.y < 15;
+    const largo = dentro ? 2.9 : 4.4;
+    const ci = Math.cos(this.camInc);
+    const dir = new THREE.Vector3(-Math.sin(this.camGiro) * ci, Math.sin(this.camInc), -Math.cos(this.camGiro) * ci);
+    const fin = ojo.clone().addScaledVector(dir, largo);
+    // Tres rayos: que la cámara no atraviese esquinas ni bóvedas
+    let l = this.mundo.libre(ojo, fin);
+    const lado = new THREE.Vector3(Math.cos(this.camGiro), 0, -Math.sin(this.camGiro)).multiplyScalar(0.16);
+    for (const s of [-1, 1]) l = Math.min(l, this.mundo.libre(ojo.clone().addScaledVector(lado, s), fin.clone().addScaledVector(lado, s)));
+    if (l < largo) l = Math.max(0.05, l - 0.22);
+    this.camDist = l < this.camDist ? l : this.camDist + (l - this.camDist) * Math.min(1, dt * 4);
+    cam.position.copy(ojo).addScaledVector(dir, this.camDist);
+    this.foco.copy(ojo).addScaledVector(dir, -3);
+    cam.lookAt(this.foco);
+    this.heroe.raiz.visible = this.camDist > 0.85;
+    // El rey no tapa la vista cuando queda entre la cámara y el jugador
+    const r = this.rey.fig.raiz.position;
+    const dr = Math.hypot(r.x - cam.position.x, r.z - cam.position.z);
+    const delante = (r.x - cam.position.x) * Math.sin(this.camGiro) + (r.z - cam.position.z) * Math.cos(this.camGiro);
+    this.rey.fig.raiz.visible = dr > 0.6 && !(dr < this.camDist - 0.3 && delante > dr * 0.88 && Math.abs(r.y - this.p.y) < 2);
+  }
+  private foco = new THREE.Vector3();
+
+  private marcar() {
+    const el = this.ui.marcador();
+    if (!el) return;
+    const piedra = this.modo === 'descenso' && this.piedras.find((s) => s.viva && s.z > this.bajada.z);
+    el.classList.toggle('piedra', !!piedra);
+    if (piedra) {
+      const v = T(piedra.x, -5.62, Math.min(piedra.z, this.bajada.z + 3.4)).project(this.camara);
+      el.style.opacity = '1';
+      el.style.transform = `translate(${((v.x + 1) / 2) * this.lienzo.clientWidth}px, ${((1 - v.y) / 2) * this.lienzo.clientHeight}px)`;
+      el.lastElementChild!.textContent = '¡Piedra!';
+      return;
+    }
+    const q = this.siguientePunto;
+    if (!q || this.modo !== 'libre' || !this.jugando) { el.style.opacity = '0'; return; }
+    const y = q.y === 0 ? this.mundo.suelo(q.x, q.z, 3) ?? 0 : q.y;
+    const v = new THREE.Vector3(q.x, y + 2.15, q.z);
+    const d = Math.hypot(q.x - this.p.x, q.z - this.p.z);
+    v.project(this.camara);
+    let { x: sx, y: sy } = v;
+    if (v.z > 1) { sx = -sx * 9; sy = -0.4; }
+    const w = this.lienzo.clientWidth;
+    const h = this.lienzo.clientHeight;
+    const px = Math.max(34, Math.min(w - 34, ((sx + 1) / 2) * w));
+    const py = Math.max(96, Math.min(h * 0.72, ((1 - sy) / 2) * h));
+    el.style.opacity = d < 1.6 ? '0' : '1';
+    el.style.transform = `translate(${px}px, ${py}px)`;
+    const s = el.lastElementChild as HTMLElement;
+    const m = `${Math.round(d)} m`;
+    if (s.textContent !== m) s.textContent = m;
+  }
+
+  /* ───────────── Bucle ───────────── */
+
+  ajustar() {
+    const w = this.lienzo.clientWidth || 1;
+    const h = this.lienzo.clientHeight || 1;
+    this.camara.aspect = w / h;
+    this.camara.fov = w < h ? 74 : 60;
+    this.camara.updateProjectionMatrix();
+    this.render.setSize(w, h, false);
+  }
+
+  private bucle() {
+    const ahora = performance.now();
+    const real = (ahora - this.antes) / 1000;
+    this.antes = ahora;
+    const dt = Math.min(0.05, real);
+    if (this.pausado) return;
+    this.vigilarRendimiento(real);
+    this.paso(dt);
+    this.render.render(this.mundo.escena, this.camara);
+  }
+
+  /** Un paso de simulación. */
+  paso(dt: number) {
+    this.tiempo += dt;
+    if (!this.empezado) {
+      const t = this.tiempo * 0.05 + 0.5;
+      this.camara.position.set(Math.sin(t) * 46 + 5, 17, Math.cos(t) * 46);
+      this.camara.lookAt(2, 9, 0);
+      this.mundo.ambiente(dt, this.v.set(0, 16, 0), this.camara.position);
+      for (const e of this.enemigos) { e.fig.raiz.position.copy(e.p); e.fig.raiz.rotation.y = e.giro; e.fig.raiz.visible = e.activo; e.fig.animar(dt, { vel: 0 }); }
+      for (const n of this.vecinos) { n.fig.raiz.position.copy(n.p); n.fig.raiz.rotation.y = n.giro; n.fig.animar(dt, { vel: 0 }); }
+      this.heroe.raiz.position.copy(this.p);
+      this.rey.fig.raiz.position.copy(this.rey.p);
+      this.rey.fig.raiz.rotation.y = this.rey.giro;
+      this.rey.fig.animar(dt, { vel: 0, sentado: true });
+      return;
+    }
+    if (this.modo === 'final') {
+      this.animarFinal(dt);
+      this.mundo.ambiente(dt, this.p, this.camara.position);
+      return;
+    }
+    if (this.guion) {
+      const g = this.guion;
+      if (g(dt) && this.guion === g) this.guion = null;
+    }
+    this.herido = Math.max(0, this.herido - dt * 3);
+    this.heroe.destello(this.herido * 0.7);
+    if (this.vida <= 0) {
+      const t = this.tMuerte;
+      this.tMuerte += dt;
+      if (t < 1.6 && this.tMuerte >= 1.6) this.ui.set({ fase: 'caido' });
+    } else if (this.modo === 'libre') {
+      this.combate(dt);
+      this.moverJugador(dt);
+      if (this.modo === 'libre') {
+        this.actualizarMision();
+        this.buscarInteraccion();
+        if (this.hecho.arriba && !this.subido && this.p.y > 15.4 && this.enTierra) this.llegarAzotea();
+      }
+    } else if (this.modo === 'descenso') this.descender(dt);
+    else this.vel *= 0.8;
+
+    this.moverEnemigos(dt);
+    if (this.modo !== 'descenso') this.moverRey(dt);
+    if (this.fernando.raiz.visible) this.fernando.animar(dt, { vel: 0, hablando: this.modo === 'dialogo' && this.oyente === this.fernando.raiz.position });
+    for (const n of this.vecinos) {
+      const habla = this.modo === 'dialogo' && this.oyente === n.p;
+      const cerca = n.p.distanceTo(this.p) < 5;
+      n.giro += difGiro(cerca ? Math.atan2(this.p.x - n.p.x, this.p.z - n.p.z) : n.giro0, n.giro) * Math.min(1, dt * 4);
+      n.fig.raiz.position.copy(n.p);
+      n.fig.raiz.rotation.y = n.giro;
+      n.fig.animar(dt, { vel: 0, hablando: habla });
+    }
+    for (const c of this.caballos) if (c.raiz.visible) c.animar(dt, 0);
+    for (const j of this.jinetes) if (j.raiz.visible) j.animar(dt, { vel: 0 });
+    for (const c of this.chispas)
+      if (c.t > 0) {
+        c.t -= dt;
+        c.v.y -= 12 * dt;
+        c.m.position.addScaledVector(c.v, dt);
+        if (c.t <= 0) c.m.visible = false;
+      }
+
+    const r = this.heroe.raiz;
+    const colgado = this.modo === 'descenso' || this.colgado;
+    r.position.set(this.p.x, colgado || !this.enTierra ? this.p.y : r.position.y + (this.p.y - r.position.y) * Math.min(1, dt * 18), this.p.z);
+    if (Math.abs(r.position.y - this.p.y) > 1) r.position.y = this.p.y;
+    r.rotation.y = this.giro;
+    this.heroe.animar(dt, {
+      vel: this.vel, ataque: this.ataque, golpe: this.golpeN, herido: this.herido, colgado,
+      escudo: this.entrada.escudo && this.modo === 'libre', aire: !this.enTierra && this.modo === 'libre',
+      muerto: this.vida <= 0 ? this.tMuerte / 0.7 : 0,
+    });
+    this.moverCamara(dt);
+    this.mundo.ambiente(dt, this.p, this.camara.position);
+    this.marcar();
+  }
+
+  /** Si el equipo va justo, baja la resolución y, si no basta, quita las sombras. */
+  private vigilarRendimiento(dt: number) {
+    if (dt > 0.3) return;
+    this.lentos += dt > 1 / 32 ? 1 : 0;
+    if (++this.cuadro < 90) return;
+    if (this.lentos > 55) {
+      const r = this.render.getPixelRatio();
+      if (r > 1) this.render.setPixelRatio(Math.max(1, r * 0.75));
+      else if (this.mundo.sol.castShadow) this.mundo.sol.castShadow = false;
+      else if (r > 0.7) this.render.setPixelRatio(0.7);
+      this.ajustar();
+    }
+    this.cuadro = this.lentos = 0;
+  }
+
+  destruir() {
+    this.vivo = false;
+    this.render.setAnimationLoop(null);
+    this.sonido.destruir();
+    this.mundo.destruir();
+    this.render.dispose();
+  }
+}

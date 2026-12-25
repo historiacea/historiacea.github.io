@@ -35,7 +35,17 @@ type Props = {
   mostrarCastillo?: boolean;
   /** Dibuja la reconstrucción 3D del castillo colocada sobre el mapa. */
   modelo3d?: boolean;
+  /** Mapa base al empezar (con selector Mapa/Satélite). */
+  base?: Base;
+  /** Entrada animada: empieza lejos y vuela hasta el castillo cuando el modelo está listo. */
+  vuelo?: boolean;
 };
+
+type Base = 'mapa' | 'satelite';
+// Un solo estilo (topográfico) y el satélite como capa ráster dentro de él, bajo calles y nombres:
+// cambiar de estilo con setStyle dejaba el mapa en blanco al llevar relieve 3D y el modelo.
+const ESTILO = `https://api.maptiler.com/maps/outdoor-v2/style.json?key=${MAPTILER_KEY}`;
+const SATELITE = `https://api.maptiler.com/tiles/satellite-v2/tiles.json?key=${MAPTILER_KEY}`;
 
 export default function MapaCea({
   lng = CEA[0],
@@ -47,11 +57,16 @@ export default function MapaCea({
   marcadores = [],
   mostrarCastillo = false,
   modelo3d = false,
+  base: baseInicial = 'satelite',
+  vuelo = false,
 }: Props): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<import('maplibre-gl').Map>();
   const [estadoModelo, setEstadoModelo] = useState<'cargando' | 'listo' | 'error'>('cargando');
   const [verModelo, setVerModelo] = useState(true);
+  const [base, setBase] = useState<Base>(baseInicial);
+  const verModeloRef = useRef(true);
+  const baseRef = useRef<Base>(baseInicial);
   const urlModelo = useBaseUrl('/modelo3d/castillo-cea-mapa.glb');
   const urlDraco = useBaseUrl('/modelo3d/draco/');
 
@@ -64,11 +79,13 @@ export default function MapaCea({
 
       map = new maplibregl.Map({
         container: ref.current,
-        style: `https://api.maptiler.com/maps/satellite/style.json?key=${MAPTILER_KEY}`,
-        center: [lng, lat],
-        zoom,
-        pitch,
-        bearing,
+        style: ESTILO,
+        // Con vuelo, empieza alejado (el pueblo y la vega) y luego se acerca al castillo
+        center: vuelo ? [lng + 0.004, lat - 0.003] : [lng, lat],
+        zoom: vuelo ? zoom - 2.6 : zoom,
+        pitch: vuelo ? 35 : pitch,
+        bearing: vuelo ? bearing - 40 : bearing,
+        maxPitch: 80,
         attributionControl: { compact: true },
         // El modelo se dibuja con su propio antialias sobre el lienzo del mapa
         canvasContextAttributes: modelo3d ? { antialias: true } : undefined,
@@ -79,26 +96,35 @@ export default function MapaCea({
       map.scrollZoom.disable();
       map.on('click', () => map?.scrollZoom.enable());
 
-      // Terreno 3D con DEM de MapTiler
-      map.on('load', () => {
+      let volado = false;
+      const volar = () => {
+        if (!vuelo || volado || !map) return;
+        volado = true;
+        map.flyTo({ center: [lng, lat], zoom, pitch, bearing, duration: 5200, curve: 1.2, essential: true });
+      };
+
+      // Todo lo que va sobre el mapa base: se vuelve a poner cada vez que cambia el estilo
+      // (setStyle quita fuentes, capas y relieve).
+      map.on('style.load', () => {
+        // Satélite bajo la primera capa de líneas o rótulos (queda como un «híbrido»)
+        const antes = map!.getStyle().layers.find((l) => l.type === 'line' || l.type === 'symbol')?.id;
+        map!.addSource('satelite', { type: 'raster', url: SATELITE, tileSize: 256 });
+        map!.addLayer(
+          { id: 'satelite', type: 'raster', source: 'satelite', layout: { visibility: baseRef.current === 'satelite' ? 'visible' : 'none' } },
+          antes,
+        );
         map!.addSource('terrain-dem', {
           type: 'raster-dem',
           url: `https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key=${MAPTILER_KEY}`,
           tileSize: 256,
         });
-
         // Con el modelo 3D el relieve va a escala real para que asiente en su cerro
         map!.setTerrain({ source: 'terrain-dem', exaggeration: modelo3d ? 1 : 1.8 });
 
-        // Polígono del castillo (solo en modo castillo)
         if (mostrarCastillo) {
           map!.addSource('castillo-area', {
             type: 'geojson',
-            data: {
-              type: 'Feature',
-              geometry: { type: 'Polygon', coordinates: [AREA_CASTILLO] },
-              properties: {},
-            },
+            data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [AREA_CASTILLO] }, properties: {} },
           });
           map!.addLayer({
             id: 'castillo-fill',
@@ -120,7 +146,12 @@ export default function MapaCea({
               maplibregl,
               url: urlModelo,
               draco: urlDraco,
-              alCargar: () => !cancelado && setEstadoModelo('listo'),
+              alCargar: () => {
+                if (cancelado) return;
+                setEstadoModelo('listo');
+                if (!verModeloRef.current) map!.setLayoutProperty('castillo-3d', 'visibility', 'none');
+                setTimeout(volar, 600);
+              },
               alFallar: (e) => {
                 console.error('Modelo 3D del mapa:', e);
                 if (!cancelado) setEstadoModelo('error');
@@ -180,10 +211,19 @@ export default function MapaCea({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  function cambiarBase(b: Base) {
+    if (b === base) return;
+    setBase(b);
+    baseRef.current = b;
+    const map = mapaRef.current;
+    if (map?.getLayer('satelite')) map.setLayoutProperty('satelite', 'visibility', b === 'satelite' ? 'visible' : 'none');
+  }
+
   function alternarModelo() {
     const map = mapaRef.current;
     const nuevo = !verModelo;
     setVerModelo(nuevo);
+    verModeloRef.current = nuevo;
     if (map?.getLayer('castillo-3d')) {
       map.setLayoutProperty('castillo-3d', 'visibility', nuevo ? 'visible' : 'none');
     }
@@ -192,6 +232,13 @@ export default function MapaCea({
   return (
     <div className={styles.marco} style={{ height: alto }}>
       <div ref={ref} className={styles.mapa} />
+      <div className={styles.bases} role="tablist" aria-label="Mapa base">
+        {(['mapa', 'satelite'] as Base[]).map((b) => (
+          <button key={b} type="button" role="tab" aria-selected={base === b} className={base === b ? styles.baseActiva : ''} onClick={() => cambiarBase(b)}>
+            {b === 'mapa' ? 'Mapa' : 'Satélite'}
+          </button>
+        ))}
+      </div>
       {modelo3d && (
         <div className={styles.panelModelo}>
           {estadoModelo === 'cargando' && <span className={styles.aviso}>Cargando la reconstrucción…</span>}

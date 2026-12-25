@@ -15,6 +15,7 @@ export type Comparativa = {
   alto: number;
   pie: string;
   credito?: string;
+  creditoUrl?: string;
   /** Ancho máximo en px (fotos de poca resolución). */
   maxAncho?: number;
   /** Posición inicial del deslizador (%), para que el castillo quede del lado reconstruido. */
@@ -27,10 +28,33 @@ export const COMPARATIVAS: Comparativa[] = [
     etiqueta: 'Cara este',
     hoy: '/img/castillo/comparativa/cara-este-hoy.jpg',
     reconstruccion: '/img/castillo/comparativa/cara-este-reconstruccion.jpg',
-    ancho: 1000,
-    alto: 1000,
-    maxAncho: 720,
-    pie: 'La cara este, la de la puerta baja. El boquete de hoy coincide con la ventana enrejada de la estancia principal, y la parte derrumbada de la derecha vuelve a tener su esquina y sus almenas.',
+    ancho: 1800,
+    alto: 1200,
+    pie: 'La cara este, la de la puerta baja. Los cantos de las dos torrecillas y la línea de almenas coinciden con la foto; el boquete es la ventana enrejada de la estancia principal y la esquina derrumbada de la derecha vuelve a su sitio.',
+    credito: 'Foto: Rodelar (Wikimedia Commons, CC BY-SA 4.0)',
+    creditoUrl: 'https://commons.wikimedia.org/wiki/Category:Castillo_de_Cea',
+  },
+  {
+    id: 'cara-este-norte',
+    etiqueta: 'En escorzo',
+    hoy: '/img/castillo/comparativa/cara-este-norte-hoy.jpg',
+    reconstruccion: '/img/castillo/comparativa/cara-este-norte-reconstruccion.jpg',
+    ancho: 1800,
+    alto: 1200,
+    pie: 'La misma cara, muy de cerca y desde el norte. A la derecha, todo lo que se ha perdido: el tramo norte del muro y su esquina.',
+    credito: 'Foto: Rodelar (Wikimedia Commons, CC BY-SA 4.0)',
+    creditoUrl: 'https://commons.wikimedia.org/wiki/Category:Castillo_de_Cea',
+  },
+  {
+    id: 'esquina',
+    etiqueta: 'Esquina sureste',
+    hoy: '/img/castillo/comparativa/esquina-hoy.jpg',
+    reconstruccion: '/img/castillo/comparativa/esquina-reconstruccion.jpg',
+    ancho: 1800,
+    alto: 1200,
+    pie: 'La esquina sureste: la torrecilla sureste y la cara sur, donde el boquete coincide con la puerta lateral del primer piso.',
+    credito: 'Foto: Rodelar (Wikimedia Commons, CC BY-SA 4.0)',
+    creditoUrl: 'https://commons.wikimedia.org/wiki/Category:Castillo_de_Cea',
   },
   {
     id: 'dron-este',
@@ -39,7 +63,7 @@ export const COMPARATIVAS: Comparativa[] = [
     reconstruccion: '/img/castillo/comparativa/dron-este-reconstruccion.jpg',
     ancho: 1400,
     alto: 786,
-    pie: 'El cerro desde el este, con el pueblo a la izquierda y el río Cea a la derecha. La muralla sigue el borde del cortado; su trazado es aproximado.',
+    pie: 'El cerro desde el este, con el pueblo a la izquierda y el río Cea a la derecha. La muralla del modelo cae sobre el lienzo que aún queda en el borde del cortado; el resto de su trazado es aproximado.',
     credito: 'Foto: Isaías Prado Novoa',
   },
   {
@@ -49,8 +73,8 @@ export const COMPARATIVAS: Comparativa[] = [
     reconstruccion: '/img/castillo/comparativa/oeste-vega-reconstruccion.jpg',
     ancho: 1800,
     alto: 506,
-    inicio: 68,
-    pie: 'Desde la vega del río, al oeste: la torre completa sobre el cortado, con la puerta elevada y su escalera de madera.',
+    inicio: 70,
+    pie: 'Desde la vega, al oeste. La cara oeste está derrumbada y hoy se ve el interior de la torre; a la izquierda, la torrecilla noreste, de la que solo queda la parte baja.',
     credito: 'Foto: Javier Fernández',
   },
 ];
@@ -145,7 +169,19 @@ export default function AntesAhora({ lista = COMPARATIVAS }: Props): JSX.Element
       </div>
       <p className={styles.pie}>
         {c.pie}
-        {c.credito && <span className={styles.credito}> {c.credito}.</span>}
+        {c.credito && (
+          <span className={styles.credito}>
+            {' '}
+            {c.creditoUrl ? (
+              <a href={c.creditoUrl} target="_blank" rel="noopener noreferrer">
+                {c.credito}
+              </a>
+            ) : (
+              c.credito
+            )}
+            .
+          </span>
+        )}
       </p>
     </div>
   );

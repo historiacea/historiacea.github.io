@@ -204,26 +204,270 @@
   transform: translateY(-50%) translateX(0);
 }
 
-@media (hover: hover) {
-  .hotspot:hover .hotspotTarjeta {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0);
-  }
+/* En la torre el texto va en el panel de abajo; la tarjeta solo sale en RA (WebXR, donde el panel
+   no se ve) y en la vista de conjunto. */
+.hotspotAbierto .hotspotTarjeta {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:global(model-viewer[ar-status='session-started']) .hotspotAbierto .hotspotTarjeta,
+.hotspotConTexto:hover .hotspotTarjeta,
+.hotspotConTexto:focus .hotspotTarjeta {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.hotspotDentro .hotspotNum {
+  background: rgba(22, 24, 29, 0.82);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hotspotDentro::after {
+  display: none;
+}
+
+.hotspotAbierto .hotspotNum {
+  background: #e0b07a;
+  color: #16181d;
 }
 
 .botonAR {
   position: absolute;
   right: 14px;
   bottom: 14px;
-  padding: 0.55rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
   border: 0;
   border-radius: 999px;
+  background: #9a3b3f;
+  color: #fff;
+  font: 700 0.92rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+/* Aviso de carga al cambiar de planta */
+.aviso,
+.chipPlanta {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.72);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.aviso {
+  top: 50%;
+}
+
+.chipPlanta {
+  top: 12px;
+  color: #e0b07a;
+}
+
+/* Llegada con #ra: botón grande para abrir la RA con un toque */
+.botonRAGrande {
+  position: absolute;
+  inset: auto 12px 70px 12px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 16px;
+  background: #9a3b3f;
+  color: #fff;
+  font: 400 0.9rem/1.3 Inter, system-ui, sans-serif;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  animation: llamar 1.8s ease-in-out infinite;
+}
+
+.botonRAGrande strong {
+  font-size: 1.05rem;
+}
+
+@keyframes llamar {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- plantas ---------- */
+.plantas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.plantas button {
+  border: 0;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: rgba(242, 243, 245, 0.82);
+  font: 600 0.84rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.plantas button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.plantas .plantaActiva,
+.plantas .plantaActiva:hover {
+  background: #e0b07a;
+  color: #16181d;
+  box-shadow: none;
+}
+
+/* ---------- recorrido guiado ---------- */
+.guia {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.guia h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.guia p {
+  margin: 0.6rem 0 0;
+  color: rgba(242, 243, 245, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.guiaCabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.guiaNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e0b07a;
+  color: #16181d;
+  font: 800 1rem/1 Inter, system-ui, sans-serif;
+}
+
+.guiaDonde {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e0b07a;
+}
+
+.guiaBotones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.guiaBotones > button {
+  flex: none;
+  border: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 600 0.86rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.guiaBotones > .siguiente {
   background: #fff;
   color: #16181d;
-  font: 600 0.82rem/1 Inter, system-ui, sans-serif;
+}
+
+.puntitos {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.puntitos button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.puntitos .puntitoActivo {
+  background: #e0b07a;
+  transform: scale(1.3);
+}
+
+.guiaInicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.guiaInicio > div {
+  flex: 1 1 320px;
+}
+
+.empezar {
+  border: 0;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: #e0b07a;
+  color: #16181d;
+  font: 700 0.95rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .puntitos {
+    display: none;
+  }
+  .botonAR {
+    left: 12px;
+    right: 12px;
+    justify-content: center;
+  }
 }
 
 /* ---------- controles ---------- */

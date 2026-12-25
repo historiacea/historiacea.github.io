@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Castillo3D from '@site/src/components/Castillo3D';
 import AntesAhora from '@site/src/components/AntesAhora';
+import VerEnMovil from '@site/src/components/VerEnMovil';
 import VideoSlider from '@site/src/components/VideoSlider';
 import MapaCea from '@site/src/components/MapaCea';
 import { useLightbox, type LightboxImage } from '@site/src/components/Lightbox/context';
@@ -242,6 +243,7 @@ function Cabecera(): JSX.Element {
           <a className={styles.botonPrimario} href="#modelo-3d">
             Explorar en 3D
           </a>
+          <VerEnMovil />
           <Link className={styles.botonFantasma} to="/docs/castillo/historia">
             Su historia
           </Link>
@@ -396,6 +398,7 @@ export default function Castillo(): JSX.Element {
                 funcionaba.
               </p>
             </div>
+            <VerEnMovil variante="franja" />
             <Castillo3D />
             <p className={styles.notaModelo}>
               Reconstrucción hipotética. Las medidas salen del levantamiento de Alba Reig Llamas
@@ -435,6 +438,24 @@ export default function Castillo(): JSX.Element {
               </p>
             </div>
             <AntesAhora />
+          </div>
+        </section>
+
+        {/* ---------- En su sitio (mapa con el modelo) ---------- */}
+        <section id="en-el-mapa" className={styles.mapa}>
+          <div className="container">
+            <div className={styles.cabecera} data-revelar>
+              <span className={styles.kicker}>En su sitio</span>
+              <Heading as="h2" className={styles.h2}>
+                El castillo, otra vez sobre su cerro
+              </Heading>
+              <p className={styles.subtitulo}>
+                La reconstrucción colocada en el mapa, sobre el relieve real del meandro del río Cea, al
+                norte de la villa. Gira el mapa con el botón derecho o dos dedos, cambia a satélite y quita
+                el modelo para ver lo que queda hoy.
+              </p>
+            </div>
+            <MapaCea mostrarCastillo modelo3d base="mapa" vuelo lng={-5.0144} lat={42.4637} zoom={17.7} pitch={62} bearing={-25} alto={580} />
           </div>
         </section>
 
@@ -554,22 +575,6 @@ export default function Castillo(): JSX.Element {
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ---------- Dónde está ---------- */}
-        <section className={styles.mapa}>
-          <div className="container">
-            <div className={styles.cabecera} data-revelar>
-              <span className={styles.kicker}>Dónde está</span>
-              <Heading as="h2" className={styles.h2}>
-                Sobre el meandro del río Cea
-              </Heading>
-              <p className={styles.subtitulo}>
-                Al norte de la villa de Cea, en el sureste de la provincia de León, cerca de Sahagún.
-              </p>
-            </div>
-            <MapaCea mostrarCastillo modelo3d lng={-5.0144} lat={42.4637} zoom={18.1} pitch={60} bearing={-20} alto={520} />
           </div>
         </section>
 
