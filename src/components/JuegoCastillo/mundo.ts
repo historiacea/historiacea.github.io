@@ -1,4 +1,5 @@
-/* Escenario del juego: la reconstrucción del castillo (el mismo .glb del visor 3D), con colisiones
+/* Escenario del juego: la reconstrucción del castillo (copia fija del .glb del visor 3D: las posiciones
+ * del juego están puestas a mano sobre ella), con colisiones
  * calculadas sobre su geometría real, más el mobiliario, la luz y las puertas que se atrancan.
  *
  * Marco «plano»: el del guion de Blender (modelo-3d/castillo_cea_v2.py), con la torre derecha.
@@ -29,13 +30,36 @@ export const rumbo = (dx: number, dy: number) => {
 
 export type Tope = { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; activo: boolean; malla?: THREE.Object3D };
 
-const RADIO = 0.28;
+const RADIO = 0.2;
+export const DE_PIE = 1.62;
+export const AGACHADO = 1.08;
 const PASO = 0.75; // altura a partir de la cual un obstáculo frena (los peldaños del muro son muy empinados)
 const ESCALON = 0.62;
+const SALTO = 0.25; // lo que un salto añade a ESCALON: se sube a un banco o a un barril, no a un muro
+const CAIDA = 1.3; // desnivel que nadie baja andando ni saltando: los bordes hacen de barandilla
+const LIMITE = 60; // radio de la zona por la que se anda, alrededor del patio
 const VISTA = 1.05; // desde dónde se busca el suelo: por encima de mesas y pretiles, para no colarse debajo
 const FIGURAS = /^(Soldado|Guardia|Tirador|Vigia|Artillero|Empujador)/;
 const SIN_CHOQUE = /^(Arboleda|Bandera|Gallardete|Rio|Garrucha|Camino|Cadenas|Pozo_soga|Pozo_agua|Hoguera|Puerta_|Paja|Recercos|Reja)/;
 const PUERTA_MURO = /^Puerta_exterior(_almenas)?$/;
+
+/**
+ * Reparte los triángulos en el octree como `Octree.build()`, pero con hojas más gordas y menos niveles:
+ * los de fábrica (8 y 16) no se pueden cambiar en los hijos y gastan cientos de megas en el móvil.
+ */
+function repartir(o: any, nivel: number) {
+  if (o.triangles.length <= 20 || nivel > 9) return;
+  const medio = o.box.max.clone().sub(o.box.min).multiplyScalar(0.5);
+  for (let i = 0; i < 8; i++) {
+    const min = o.box.min.clone().add(new THREE.Vector3(i >> 2, (i >> 1) & 1, i & 1).multiply(medio));
+    const h: any = new Octree(new THREE.Box3(min, min.clone().add(medio)));
+    for (const t of o.triangles) if (h.box.intersectsTriangle(t)) h.triangles.push(t);
+    if (!h.triangles.length) continue;
+    repartir(h, nivel + 1);
+    o.subTrees.push(h);
+  }
+  o.triangles = [];
+}
 
 export class Mundo {
   escena = new THREE.Scene();
@@ -49,11 +73,12 @@ export class Mundo {
   private cielo!: THREE.HemisphereLight;
   private luces: THREE.PointLight[] = [];
   private antorchas: { p: THREE.Vector3; llama: THREE.Mesh; fuerza: number }[] = [];
-  private octree = new Octree();
+  octree = new Octree();
   private rayo = new THREE.Ray();
   private capsula = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RADIO);
   private aux = new THREE.Vector3();
-  private dentro = 0;
+  dentro = 0;
+  alto = DE_PIE; // altura del jugador, de pie o agachado
   private t = 0;
 
   async cargar(alAvanzar: (p: number) => void) {
@@ -61,7 +86,7 @@ export class Mundo {
     draco.setDecoderPath('/modelo3d/draco/');
     const cargador = new GLTFLoader();
     cargador.setDRACOLoader(draco);
-    const gltf: any = await cargador.loadAsync('/modelo3d/castillo-cea-conjunto.glb', (e: ProgressEvent) =>
+    const gltf: any = await cargador.loadAsync('/modelo3d/castillo-cea-juego.glb', (e: ProgressEvent) =>
       alAvanzar(Math.min(0.9, e.loaded / (e.total || 870000)) * 0.8),
     );
     draco.dispose();
@@ -70,7 +95,8 @@ export class Mundo {
     this.montar(gltf.scene);
     this.amueblar();
     this.iluminar();
-    this.octree.build();
+    this.octree.calcBox();
+    repartir(this.octree, 0);
     alAvanzar(1);
   }
 
@@ -404,6 +430,18 @@ export class Mundo {
     return h;
   }
 
+  /** Altura libre sobre los pies (como mucho, 2,5 m). */
+  techo(p: THREE.Vector3) {
+    let h = 2.5;
+    for (const [x, z] of [[0, 0], [0.13, 0], [-0.13, 0], [0, 0.13], [0, -0.13]]) {
+      this.rayo.origin.set(p.x + x, p.y + 0.8, p.z + z);
+      this.rayo.direction.set(0, 1, 0);
+      const r = this.octree.rayIntersect(this.rayo);
+      if (r) h = Math.min(h, r.distance + 0.8);
+    }
+    return h;
+  }
+
   /** Distancia libre desde a hacia b (como mucho, la que hay entre los dos). */
   libre(a: THREE.Vector3, b: THREE.Vector3): number {
     const d = b.clone().sub(a);
@@ -415,31 +453,43 @@ export class Mundo {
     return r ? Math.min(L, r.distance) : L;
   }
 
-  /** Mueve un personaje en horizontal con choques. Devuelve si se ha movido. */
-  mover(p: THREE.Vector3, dx: number, dz: number, cauto = false) {
+  /**
+   * Mueve un personaje en horizontal con choques. Devuelve si se ha movido.
+   * `base` es la altura del último suelo que pisó el jugador: con ella, un salto no sirve para pasar
+   * por encima de los muros ni para tirarse por un borde.
+   */
+  mover(p: THREE.Vector3, dx: number, dz: number, cauto = false, base?: number) {
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.15));
     let bien = true;
     for (let i = 0; i < n; i++) {
       const x = dx / n;
       const z = dz / n;
-      if (this.pasito(p, x, z, cauto)) continue;
+      if (this.pasito(p, x, z, cauto, base)) continue;
       // Frenado por un obstáculo bajo: resbala a lo largo de los ejes de la torre
       const a = x * C - z * S;
       const b = x * S + z * C;
-      if (!this.pasito(p, a * C, -a * S, cauto) && !this.pasito(p, b * S, b * C, cauto)) bien = false;
+      if (this.pasito(p, a * C, -a * S, cauto, base) && Math.abs(a) > 1e-3) continue;
+      if (this.pasito(p, b * S, b * C, cauto, base) && Math.abs(b) > 1e-3) continue;
+      // Y si no, se desvía lo justo para seguir a lo largo del obstáculo
+      bien = [0.45, -0.45, 0.9, -0.9, 1.3, -1.3].some((g) => {
+        const c = Math.cos(g);
+        const q = Math.sin(g);
+        return this.pasito(p, (x * c - z * q) * c, (x * q + z * c) * c, cauto, base);
+      });
     }
     return bien;
   }
 
-  private pasito(p: THREE.Vector3, dx: number, dz: number, cauto: boolean) {
+  private pasito(p: THREE.Vector3, dx: number, dz: number, cauto: boolean, base?: number) {
     const x0 = p.x;
     const z0 = p.z;
+    const pies = base === undefined ? p.y : Math.min(p.y, base + SALTO);
     p.x += dx;
     p.z += dz;
     const c = this.capsula;
     for (let i = 0; i < 3; i++) {
-      c.start.set(p.x, p.y + PASO + RADIO, p.z);
-      c.end.set(p.x, p.y + 1.62 - RADIO, p.z);
+      c.start.set(p.x, pies + PASO + RADIO, p.z);
+      c.end.set(p.x, Math.max(pies + PASO + RADIO, p.y + (base === undefined ? DE_PIE : this.alto) - RADIO), p.z);
       const r = this.octree.capsuleIntersect(c);
       if (!r || r.depth < 1e-4) break;
       if (Math.abs(r.normal.y) > 0.85) break;
@@ -477,9 +527,21 @@ export class Mundo {
       p.z = v.z;
     }
     const g = this.suelo(p.x, p.z, p.y);
-    if (g === null || g > p.y + ESCALON || (cauto && g < p.y - 0.9)) return this.volver(p, x0, z0);
+    if (g === null || g > pies + ESCALON || (cauto && g < p.y - 0.9)) return this.volver(p, x0, z0);
+    if (base !== undefined && (Math.hypot(p.x - 32, p.z) > LIMITE || g < base - CAIDA || this.despenadero(p, x0, z0, g))) return this.volver(p, x0, z0);
     if (g > p.y) p.y = g; // los pies suben con cada peldaño, o el cuerpo tropieza con el siguiente
     return true;
+  }
+
+  /** Fuera de la torre: ¿el terreno se despeña un paso más allá? (foso y cortados del cerro) */
+  private despenadero(p: THREE.Vector3, x0: number, z0: number, g: number) {
+    if (Math.hypot(p.x, p.z) < 15) return false;
+    const dx = p.x - x0;
+    const dz = p.z - z0;
+    const d = Math.hypot(dx, dz);
+    if (d < 1e-5) return false;
+    const h = this.suelo(p.x + (dx / d) * 0.45, p.z + (dz / d) * 0.45, g);
+    return h !== null && h < g - 0.4;
   }
 
   private volver(p: THREE.Vector3, x: number, z: number) {

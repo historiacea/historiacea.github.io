@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  min-height: 320px;
+  min-height: clamp(440px, 60vh, 560px);
   display: flex;
   align-items: center;
   background: #17120f;
@@ -15,21 +15,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 40%;
-  opacity: 0.6;
+  object-position: 60% 50%;
 }
 
 .banner::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(23, 18, 15, 0.95) 0%, rgba(23, 18, 15, 0.75) 45%, rgba(23, 18, 15, 0.1) 100%);
+  background: linear-gradient(90deg, rgba(23, 18, 15, 0.94) 0%, rgba(23, 18, 15, 0.7) 34%, rgba(23, 18, 15, 0) 62%);
 }
 
 .texto {
   position: relative;
   z-index: 1;
-  max-width: 540px;
+  max-width: 500px;
   padding: clamp(1.6rem, 4vw, 3rem);
   color: rgba(255, 255, 255, 0.86);
 }
@@ -45,7 +44,7 @@
 
 .titulo {
   margin: 0.4rem 0 0.6rem;
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
   line-height: 1.05;
   color: #fff;
 }
@@ -72,4 +71,11 @@
 
 .boton:hover {
   transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .banner { align-items: flex-end; min-height: 600px; }
+  .fondo { height: 66%; object-position: 62% 40%; }
+  .banner::after { background: linear-gradient(to top, #17120f 0%, #17120f 36%, rgba(23, 18, 15, 0.6) 54%, rgba(23, 18, 15, 0) 74%); }
+  .boton { width: 100%; justify-content: center; }
 }

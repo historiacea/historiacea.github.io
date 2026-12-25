@@ -8,7 +8,7 @@ import { gsap } from 'gsap';
 import Castillo3D from '@site/src/components/Castillo3D';
 import AntesAhora from '@site/src/components/AntesAhora';
 import VerEnMovil from '@site/src/components/VerEnMovil';
-import BannerJuego from '@site/src/components/BannerJuego';
+import EntraCastillo from '@site/src/components/EntraCastillo';
 import VideoSlider from '@site/src/components/VideoSlider';
 import MapaCea from '@site/src/components/MapaCea';
 import { useLightbox, type LightboxImage } from '@site/src/components/Lightbox/context';
@@ -241,8 +241,11 @@ function Cabecera(): JSX.Element {
           recorrerla en 3D tal como pudo ser.
         </p>
         <div className={styles.heroBotones}>
-          <a className={styles.botonPrimario} href="#modelo-3d">
-            Explorar en 3D
+          <Link className={styles.botonPrimario} to="/explorar">
+            Entrar en el castillo
+          </Link>
+          <a className={styles.botonFantasma} href="#modelo-3d">
+            Girar el modelo
           </a>
           <VerEnMovil />
           <Link className={styles.botonFantasma} to="/docs/castillo/historia">
@@ -333,6 +336,13 @@ export default function Castillo(): JSX.Element {
           </div>
         </section>
 
+        {/* ---------- Paseo y juego ---------- */}
+        <section className={styles.juego} aria-label="El castillo en 3D: explorar y jugar">
+          <div className="container">
+            <EntraCastillo />
+          </div>
+        </section>
+
         {/* ---------- Presentación ---------- */}
         <section id="el-castillo" className={styles.intro}>
           <div className={`container ${styles.introRejilla}`}>
@@ -417,13 +427,6 @@ export default function Castillo(): JSX.Element {
                 </button>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ---------- Juego ---------- */}
-        <section className={styles.juego}>
-          <div className="container">
-            <BannerJuego />
           </div>
         </section>
 

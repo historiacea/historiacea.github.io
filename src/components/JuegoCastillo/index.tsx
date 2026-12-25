@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import type { EstadoUi, Juego } from './motor';
+import { LUGARES, PARADAS } from './lugares';
 import { EPILOGO, PROLOGO, SUBTITULO, TITULO } from './guion';
 import styles from './styles.module.css';
 
@@ -12,6 +13,9 @@ import styles from './styles.module.css';
  * - personajes.ts  figuras y caballos
  * - motor.ts       reglas del juego
  * - sonido.ts      efectos y música
+ * - lugares.ts     carteles y paradas del paseo
+ *
+ * Con `explorar`, el mismo castillo sin historia ni enemigos, visto con los ojos de quien pasea (/explorar).
  *
  * three.js y el modelo solo se descargan al entrar en la página del juego.
  */
@@ -19,6 +23,7 @@ import styles from './styles.module.css';
 const INICIAL: EstadoUi = {
   fase: 'cargando', progreso: 0, vida: 100, objetivo: '', accion: null, dialogo: null, voz: null,
   jefe: null, pausa: false, negro: false, descenso: false, cine: false,
+  lugar: null, agachado: false, ojos: false,
 };
 
 const TECLAS: Record<string, [number, number]> = {
@@ -35,7 +40,10 @@ const ESPADA = 'M20 3.5 9.5 14M20 3.5l-.6 4L11 16M20 3.5l-4 .6L7.5 12.5M6 11.5l6
 const ESCUDO = 'M12 3c2.5 1.4 5 2 7.5 2 0 7-2 12.5-7.5 16C6.5 17.5 4.5 12 4.5 5 7 5 9.5 4.4 12 3zM12 3v18';
 const SALTO = 'M12 20V5M5.5 11.5 12 5l6.5 6.5';
 
-export default function JuegoCastillo(): JSX.Element {
+const AGACHA = 'M12 4v11M5.5 9 12 15.5 18.5 9M5 20h14';
+const OJO = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
+
+export default function JuegoCastillo({ explorar = false }: { explorar?: boolean }): JSX.Element {
   const lienzo = useRef<HTMLCanvasElement>(null);
   const marcador = useRef<HTMLDivElement>(null);
   const juego = useRef<Juego | null>(null);
@@ -61,6 +69,7 @@ export default function JuegoCastillo(): JSX.Element {
           lienzo.current,
           { set: (p) => vivo && setE((s) => ({ ...s, ...p })), marcador: () => marcador.current },
           movil,
+          explorar,
         );
         juego.current = j;
         if (window.location.hash === '#prueba') (window as any).__juego = j; // para las pruebas automáticas
@@ -78,7 +87,7 @@ export default function JuegoCastillo(): JSX.Element {
       juego.current?.destruir();
       juego.current = null;
     };
-  }, [partida]);
+  }, [partida, explorar]);
 
   const pausar = useCallback((si: boolean) => {
     if (estado.current.fase !== 'jugando') return;
@@ -94,10 +103,17 @@ export default function JuegoCastillo(): JSX.Element {
       if (!j) return;
       let x = 0;
       let y = 0;
-      for (const k of pulsadas) if (TECLAS[k]) { x += TECLAS[k][0]; y += TECLAS[k][1]; }
+      let gira = 0;
+      for (const k of pulsadas) {
+        // En el paseo, las flechas laterales giran: así basta con el teclado
+        if (explorar && (k === 'ArrowLeft' || k === 'ArrowRight')) gira += k === 'ArrowLeft' ? -1 : 1;
+        else if (TECLAS[k]) { x += TECLAS[k][0]; y += TECLAS[k][1]; }
+      }
+      j.entrada.gira = gira;
+      j.entrada.corre = pulsadas.has('ShiftLeft') || pulsadas.has('ShiftRight');
       j.entrada.x = Math.sign(x);
       j.entrada.y = Math.sign(y);
-      j.entrada.escudo = pulsadas.has('KeyK') || pulsadas.has('ShiftLeft') || pulsadas.has('raton2');
+      j.entrada.escudo = !explorar && (pulsadas.has('KeyK') || pulsadas.has('ShiftLeft') || pulsadas.has('raton2'));
     };
     const baja = (ev: KeyboardEvent) => {
       const j = juego.current;
@@ -108,6 +124,8 @@ export default function JuegoCastillo(): JSX.Element {
       if (!ev.repeat) {
         if (ev.code === 'Space') j.saltar();
         if (ev.code === 'KeyJ') j.atacar();
+        if (ev.code === 'KeyC') j.agacharse();
+        if (ev.code === 'KeyV' && explorar) j.verOjos();
         if (ev.code === 'KeyE' || ev.code === 'Enter') { ev.preventDefault(); j.accion(); }
       }
       pulsadas.add(ev.code);
@@ -154,7 +172,7 @@ export default function JuegoCastillo(): JSX.Element {
       cv.removeEventListener('mousedown', pulsa);
       cv.removeEventListener('contextmenu', menu);
     };
-  }, [pausar]);
+  }, [pausar, explorar]);
 
   // Al terminar o caer, se devuelve el puntero para poder pulsar los botones
   useEffect(() => {
@@ -248,7 +266,7 @@ export default function JuegoCastillo(): JSX.Element {
 
   return (
     <div className={styles.juego}>
-      <canvas ref={lienzo} key={partida} className={styles.lienzo} tabIndex={-1} aria-label="Juego en 3D dentro del castillo de Cea" />
+      <canvas ref={lienzo} key={partida} className={styles.lienzo} tabIndex={-1} aria-label={explorar ? 'Paseo en 3D por el castillo de Cea' : 'Juego en 3D dentro del castillo de Cea'} />
 
       {/* Mandos táctiles */}
       <div
@@ -262,6 +280,12 @@ export default function JuegoCastillo(): JSX.Element {
         <div ref={palanca} className={styles.palanca}><span /></div>
         <div className={styles.botones}>
           {!e.descenso && (
+            <button type="button" className={styles.btnAgachar} aria-label="Agacharse" aria-pressed={e.agachado} {...pulsar((j) => j.agacharse())}><Icono d={AGACHA} /></button>
+          )}
+          {explorar && (
+            <button type="button" className={styles.btnEscudo} aria-label={e.ojos ? 'Ver al personaje desde fuera' : 'Ver con sus ojos'} {...pulsar((j) => j.verOjos())}><Icono d={OJO} /></button>
+          )}
+          {!e.descenso && !explorar && (
             <>
               <button type="button" className={styles.btnAtacar} aria-label="Atacar" {...pulsar((j) => j.atacar())}><Icono d={ESPADA} /></button>
               <button
@@ -276,7 +300,7 @@ export default function JuegoCastillo(): JSX.Element {
               </button>
             </>
           )}
-          <button type="button" className={e.descenso ? styles.btnAtacar : styles.btnSaltar} aria-label="Saltar" {...pulsar((j) => j.saltar())}><Icono d={SALTO} /></button>
+          <button type="button" className={e.descenso ? styles.btnAtacar : explorar ? styles.btnSaltarSolo : styles.btnSaltar} aria-label="Saltar" {...pulsar((j) => j.saltar())}><Icono d={SALTO} /></button>
         </div>
       </div>
 
@@ -285,12 +309,19 @@ export default function JuegoCastillo(): JSX.Element {
       {jugando && (
         <>
           <div className={styles.arriba}>
-            <div className={styles.vida} role="meter" aria-label="Vida" aria-valuenow={Math.round(e.vida)} aria-valuemin={0} aria-valuemax={100}>
+            {!explorar && <div className={styles.vida} role="meter" aria-label="Vida" aria-valuenow={Math.round(e.vida)} aria-valuemin={0} aria-valuemax={100}>
               <span style={{ width: `${e.vida}%` }} />
-            </div>
+            </div>}
             {e.objetivo && <p className={styles.objetivo} aria-live="polite">{e.objetivo}</p>}
           </div>
-          <button type="button" className={styles.btnPausa} aria-label="Pausa" onClick={() => pausar(true)}><Icono d="M8.5 5v14M15.5 5v14" /></button>
+          {explorar ? (
+            <button type="button" className={`${styles.btnPausa} ${styles.btnIr}`} onClick={() => pausar(true)}>{!tactil && <kbd>Esc</kbd>}Ir a…</button>
+          ) : (
+            <button type="button" className={styles.btnPausa} aria-label="Pausa" onClick={() => pausar(true)}><Icono d="M8.5 5v14M15.5 5v14" /></button>
+          )}
+          {e.lugar && !e.pausa && (
+            <p key={e.lugar.n} className={styles.cartel} aria-live="polite">{e.lugar.texto}</p>
+          )}
           {e.jefe !== null && !e.dialogo && (
             <div className={styles.jefe}><span>El alcaide de Cea</span><div><i style={{ width: `${e.jefe * 100}%` }} /></div></div>
           )}
@@ -320,19 +351,23 @@ export default function JuegoCastillo(): JSX.Element {
 
       {/* Portada, prólogo y carga */}
       {(e.fase === 'cargando' || e.fase === 'portada') && (
-        <div className={`${styles.portada} ${e.fase === 'cargando' ? styles.portadaCarga : pagina >= 0 ? styles.portadaTexto : ''}`}>
+        <div className={`${styles.portada} ${e.fase === 'cargando' ? styles.portadaCarga : pagina >= 0 || explorar ? styles.portadaTexto : ''}`}>
           {pagina < 0 ? (
             <div className={styles.titular}>
-              <h1>{TITULO}</h1>
-              <p>{SUBTITULO}</p>
+              <h1>{explorar ? 'Entra en el castillo' : TITULO}</h1>
+              <p>{explorar ? 'Recorre la torre, el patio y la mazmorra a tu aire, sin enemigos ni misiones' : SUBTITULO}</p>
+              {explorar && e.fase === 'portada' && <Controles tactil={tactil} explorar />}
               {e.fase === 'cargando' ? (
                 <div className={styles.carga} role="progressbar" aria-label="Cargando el castillo" aria-valuenow={Math.round(e.progreso * 100)} aria-valuemin={0} aria-valuemax={100}>
                   <span style={{ width: `${e.progreso * 100}%` }} />
                 </div>
               ) : (
-                <button type="button" className={styles.principal} onClick={() => setPagina(0)}>Empezar</button>
+                <button type="button" className={styles.principal} onClick={explorar ? empezar : () => setPagina(0)}>{explorar ? 'Entrar' : 'Empezar'}</button>
               )}
-              <Link to="/castillo" className={styles.salir}>Volver al castillo</Link>
+              <div className={styles.salidas}>
+                <Link to={explorar ? '/juego' : '/explorar'} className={styles.salir}>{explorar ? 'Jugar a «El rey cautivo»' : 'Explorar sin jugar'}</Link>
+                <Link to="/castillo" className={styles.salir}>Volver al castillo</Link>
+              </div>
             </div>
           ) : (
             <div className={styles.prologo}>
@@ -356,12 +391,19 @@ export default function JuegoCastillo(): JSX.Element {
       {e.pausa && (
         <div className={styles.panel} role="dialog" aria-label="Pausa">
           <div>
-            <h2>Pausa</h2>
-            <Controles tactil={tactil} />
+            <h2>{explorar ? '¿Adónde vamos?' : 'Pausa'}</h2>
+            {explorar && (
+              <div className={styles.paradas}>
+                {PARADAS.map((q) => (
+                  <button key={q.id} type="button" onClick={() => { reanudar(); juego.current?.irA(q.id); }}>{LUGARES.find((l) => l.id === q.id)!.titulo}</button>
+                ))}
+              </div>
+            )}
+            <Controles tactil={tactil} explorar={explorar} />
             <div className={styles.fila}>
-              <button type="button" className={styles.principal} onClick={reanudar}>Seguir jugando</button>
+              <button type="button" className={styles.principal} onClick={reanudar}>{explorar ? 'Seguir paseando' : 'Seguir jugando'}</button>
               <button type="button" className={styles.secundario} onClick={alternarSonido}>{mudo ? 'Activar sonido' : 'Quitar sonido'}</button>
-              <button type="button" className={styles.secundario} onClick={() => { juego.current?.pausar(false); juego.current?.reintentar(); }}>Volver al último punto</button>
+              {!explorar && <button type="button" className={styles.secundario} onClick={() => { juego.current?.pausar(false); juego.current?.reintentar(); }}>Volver al último punto</button>}
               <Link to="/castillo" className={styles.secundario}>Salir</Link>
             </div>
           </div>
@@ -383,7 +425,7 @@ export default function JuegoCastillo(): JSX.Element {
       {e.fase === 'error' && (
         <div className={styles.panel} role="alert">
           <div>
-            <h2>No se ha podido cargar el juego</h2>
+            <h2>No se ha podido cargar el castillo</h2>
             <p>Este navegador no puede mostrar gráficos 3D o se ha cortado la conexión.</p>
             <div className={styles.fila}>
               <button type="button" className={styles.principal} onClick={otraVez}>Volver a cargar</button>
@@ -414,10 +456,14 @@ export default function JuegoCastillo(): JSX.Element {
   );
 }
 
-function Controles({ tactil }: { tactil: boolean }) {
-  const filas = tactil
-    ? [['Moverte', 'arrastra a la izquierda'], ['Mirar', 'arrastra a la derecha'], ['Atacar', 'botón de la espada'], ['Cubrirte', 'mantén el escudo']]
-    : [['Moverte', 'W A S D o flechas'], ['Mirar', 'ratón'], ['Atacar', 'clic o J'], ['Cubrirte', 'botón derecho o K'], ['Saltar', 'espacio'], ['Hablar y usar', 'E']];
+function Controles({ tactil, explorar = false }: { tactil: boolean; explorar?: boolean }) {
+  const filas = explorar
+    ? tactil
+      ? [['Moverte', 'arrastra a la izquierda'], ['Mirar', 'arrastra a la derecha'], ['Agacharte', 'flecha hacia abajo'], ['Cambiar la vista', 'botón del ojo']]
+      : [['Moverte', 'W A S D o flechas'], ['Mirar', 'ratón'], ['Correr', 'mayúsculas'], ['Saltar', 'espacio'], ['Agacharte', 'C'], ['Cambiar la vista', 'V']]
+    : tactil
+    ? [['Moverte', 'arrastra a la izquierda'], ['Mirar', 'arrastra a la derecha'], ['Atacar', 'botón de la espada'], ['Cubrirte', 'mantén el escudo'], ['Agacharte', 'flecha hacia abajo']]
+    : [['Moverte', 'W A S D o flechas'], ['Mirar', 'ratón'], ['Atacar', 'clic o J'], ['Cubrirte', 'botón derecho o K'], ['Saltar', 'espacio'], ['Agacharte', 'C'], ['Hablar y usar', 'E']];
   return (
     <dl className={styles.controles}>
       {filas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}

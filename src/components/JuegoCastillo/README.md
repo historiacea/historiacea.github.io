@@ -16,7 +16,7 @@ Hacia 1053, Fernando I de León está enfermo. Su hermano, el rey García de Nav
 | 6. La alarma | Escalera del muro y estancia superior | Atrancan las puertas y solo queda subir. Un guardia más. |
 | 7. La azotea | Terraza | Fernando se enfrenta a su hermano. Combate con el alcaide. |
 | 8. El salto | Cara oeste de la torre | Descenso con la soga, esquivando piedras. |
-| 9. La huida | Al pie de la torre | Los caballeros esperan con los caballos. |
+| 9. La huida | Al sur de la torre, junto a la muralla | Los caballeros esperan con los caballos. |
 
 ## Qué es historia y qué es juego
 
@@ -29,20 +29,27 @@ Son inventados Fortún, Munia, fray Vela, el mozo, el carcelero, el alcaide y to
 | Archivo | Contenido |
 | --- | --- |
 | `guion.ts` | Todos los textos: prólogo, diálogos, objetivos y epílogo. Se corrigen aquí. |
-| `mundo.ts` | Escenario, colisiones, mobiliario y luz. Usa `static/modelo3d/castillo-cea-conjunto.glb`. |
+| `mundo.ts` | Escenario, colisiones, mobiliario y luz. Usa `static/modelo3d/castillo-cea-juego.glb`, una copia fija de `castillo-cea-conjunto.glb`. |
 | `personajes.ts` | Figuras y caballos, dibujados por código. |
+| `lugares.ts` | Carteles y paradas del paseo libre. |
 | `motor.ts` | Reglas: movimiento, combate, misiones, descenso y final. |
 | `sonido.ts` | Efectos y música, generados en el navegador. |
 | `index.tsx` | Pantallas, botones táctiles y teclado. |
 
-Si se regenera el modelo con otras medidas, hay que revisar las coordenadas de `mundo.ts` y las rutas de `mision()` en `motor.ts`. Están en el marco «plano» de `modelo-3d/castillo_cea_v2.py`.
+El juego no sigue los cambios del modelo del visor. Para ponerlo al día, copia el `.glb` nuevo encima de `castillo-cea-juego.glb` y prueba la partida entera. Si han cambiado la muralla, el terreno o la torre, hay que revisar las coordenadas de `mundo.ts` y las rutas de `mision()` en `motor.ts`. Están en el marco «plano» de `modelo-3d/castillo_cea_v2.py`.
 
 La dificultad se cambia en `cargar()` de `motor.ts`: los dos últimos números de cada `enemigo(...)` son su vida y el daño que hace.
 
-## Enlazar el juego
+## El paseo libre
 
-La página existe, pero ninguna otra la enlaza todavía:
+`/explorar` usa el mismo castillo sin historia ni enemigos (`<JuegoCastillo explorar />`). Se ve en primera persona, con un botón para verse desde fuera, carteles al entrar en cada sitio y un menú «Ir a…». Los carteles y las paradas están en `lugares.ts`.
 
-```tsx
-<Link to="/juego" className="button button--primary">Jugar a «El rey cautivo»</Link>
-```
+## Movimiento
+
+- Nadie pasa por encima de los muros ni se cae por un borde: lo limitan `SALTO` y `CAIDA` en `mundo.ts`.
+- `RADIO` es la anchura del cuerpo. Bajo un techo bajo el personaje se agacha solo; también hay botón (tecla C).
+- Si el personaje queda encajado sin salida, a los pocos segundos vuelve unos pasos atrás.
+
+## Dónde se enlaza
+
+`src/components/EntraCastillo` reúne la entrada al paseo y al juego. Está en la portada y en `/castillo`. Sus fotos son capturas del juego, en `static/img/castillo/juego`.

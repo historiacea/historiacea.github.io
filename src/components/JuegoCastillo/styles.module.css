@@ -49,6 +49,9 @@
 .botones .btnAtacar:active { background: var(--rojo); }
 .botones .btnEscudo { right: 100px; bottom: 6px; width: 64px; height: 64px; }
 .botones .btnSaltar { right: 14px; bottom: 100px; width: 60px; height: 60px; }
+.botones .btnAgachar { right: 84px; bottom: 84px; width: 56px; height: 56px; }
+.botones .btnAgachar[aria-pressed='true'] { background: var(--oro); color: var(--tinta); }
+.botones .btnSaltarSolo { right: 0; bottom: 0; width: 80px; height: 80px; }
 
 /* ── Información de la partida ── */
 .arriba { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); max-width: min(340px, calc(100% - 96px)); pointer-events: none; }
@@ -56,6 +59,10 @@
 .vida span { display: block; height: 100%; border-radius: 5px; background: #d2434a; transition: width 0.25s; }
 .juego .objetivo { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 6px; background: rgba(23, 18, 15, 0.72); font-size: 0.92rem; font-weight: 600; }
 .btnPausa { position: absolute; right: calc(14px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); width: 44px; height: 44px; padding: 0; border-radius: 8px; display: grid; place-items: center; background: rgba(23, 18, 15, 0.6); }
+
+.btnIr kbd { margin-right: 8px; padding: 1px 6px; border: 0; border-radius: 4px; background: var(--papel); color: var(--tinta); box-shadow: none; font: inherit; font-size: 0.8rem; }
+.juego .btnIr { display: flex; align-items: center; width: auto; padding: 0 18px; font-weight: 700; }
+.juego .cartel { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(62px + env(safe-area-inset-top)); width: min(360px, calc(100% - 32px)); padding: 10px 14px; border-radius: 8px; background: rgba(23, 18, 15, 0.78); font-size: 0.95rem; pointer-events: none; text-wrap: pretty; animation: voz 11s both; }
 
 .marcador { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .marcador i { position: absolute; width: 14px; height: 14px; left: -7px; top: -7px; background: var(--oro); transform: rotate(45deg); box-shadow: 0 0 0 2px rgba(23, 18, 15, 0.65); }
@@ -97,6 +104,11 @@
 .carga { width: 220px; height: 6px; margin: 21px 0; border-radius: 3px; background: rgba(244, 236, 221, 0.25); overflow: hidden; }
 .carga span { display: block; height: 100%; background: var(--oro); transition: width 0.3s; }
 .juego .salir { margin-top: 18px; padding: 6px 0; color: var(--papel); text-decoration: underline; text-underline-offset: 4px; font-size: 0.95rem; }
+.salidas { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.titular .controles { width: min(620px, 100%); margin: 0 0 24px; }
+.paradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 16px; }
+.juego .paradas button { min-height: 48px; padding: 8px 14px; border-radius: 8px; background: rgba(232, 189, 98, 0.18); text-align: left; font-weight: 600; }
+.juego .paradas button:hover { background: var(--oro); color: var(--tinta); }
 .prologo { max-width: 640px; }
 .prologo > p { font-size: clamp(1.15rem, 2.8vw, 1.5rem); line-height: 1.45; text-wrap: pretty; animation: aparece 0.5s both; }
 @keyframes aparece { from { opacity: 0; } }

@@ -4,10 +4,10 @@ import styles from './styles.module.css';
 
 /* Acceso al juego del castillo («El rey cautivo», /juego). */
 export default function BannerJuego(): JSX.Element {
-  const img = useBaseUrl('/img/castillo/reconstruccion/esquina-suroeste.jpg');
+  const img = useBaseUrl('/img/castillo/juego/rey-cautivo.jpg');
   return (
     <div className={styles.banner}>
-      <img src={img} alt="" className={styles.fondo} loading="lazy" />
+      <img src={img} alt="Fortún, con la espada en alto, defiende al rey García en el patio del castillo" className={styles.fondo} loading="lazy" />
       <div className={styles.texto}>
         <span className={styles.kicker}>Juego · gratis, en el navegador</span>
         <h2 className={styles.titulo}>El rey cautivo</h2>
