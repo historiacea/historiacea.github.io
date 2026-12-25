@@ -5,6 +5,7 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import MapaCea from '@site/src/components/MapaCea';
 import Colaborar from '@site/src/components/Colaborar';
 import GaleriaCinta from '@site/src/components/GaleriaCinta';
+import BannerJuego from '@site/src/components/BannerJuego';
 import Heading from '@theme/Heading';
 import Head from '@docusaurus/Head';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
@@ -251,6 +252,9 @@ function SeccionCastillo() {
             <Link className={styles.castilloBotonSecundario} to="/castillo">
               Todo sobre el castillo de Cea
             </Link>
+            <Link className={styles.castilloBotonSecundario} to="/juego">
+              Jugar: El rey cautivo
+            </Link>
           </div>
         </div>
 
@@ -278,6 +282,9 @@ function SeccionCastillo() {
             <span>Así está hoy</span>
           </span>
         </Link>
+      </div>
+      <div className={`container ${styles.juegoHome}`}>
+        <BannerJuego />
       </div>
     </section>
   );

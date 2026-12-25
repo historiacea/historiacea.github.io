@@ -8,6 +8,7 @@ import { gsap } from 'gsap';
 import Castillo3D from '@site/src/components/Castillo3D';
 import AntesAhora from '@site/src/components/AntesAhora';
 import VerEnMovil from '@site/src/components/VerEnMovil';
+import BannerJuego from '@site/src/components/BannerJuego';
 import VideoSlider from '@site/src/components/VideoSlider';
 import MapaCea from '@site/src/components/MapaCea';
 import { useLightbox, type LightboxImage } from '@site/src/components/Lightbox/context';
@@ -108,7 +109,7 @@ const FAQ = [
   },
   {
     p: '¿Qué muestra la reconstrucción en 3D?',
-    r: 'La torre completa, con sus cuatro torrecillas, el recinto y el cerro, tal como pudo ser. Las medidas salen del levantamiento de Alba Reig (Universitat Politècnica de Catalunya, 2021) y del diagnóstico de Fernando Cobos (2015). Lo que ya no existe, como la torrecilla noroeste, la escalera de madera o el trazado de la muralla, es una hipótesis.',
+    r: 'La torre completa, con sus cuatro torrecillas, el recinto y el cerro, tal como pudo ser: sus pisos por dentro, por dónde se entraba y cómo se defendía. Se puede recorrer en 3D, planta a planta, y verla en realidad aumentada con el móvil.',
   },
 ];
 
@@ -150,7 +151,7 @@ function jsonLd() {
             '@type': '3DModel',
             name: 'Reconstrucción hipotética en 3D del castillo de Cea',
             description:
-              'Modelo de la torre completa con sus cuatro torrecillas, el recinto y el cerro, basado en el levantamiento de A. Reig (UPC, 2021).',
+              'Modelo de la torre completa con sus cuatro torrecillas, el recinto y el cerro, recorrible planta a planta.',
             encoding: [
               {
                 '@type': 'MediaObject',
@@ -295,7 +296,6 @@ export default function Castillo(): JSX.Element {
     ficha: {
       titulo: r.alt,
       fuente: 'Reconstrucción hipotética en 3D creada para este proyecto',
-      desc: 'Basada en el levantamiento de A. Reig (UPC, 2021) y el diagnóstico de F. Cobos (2015). Lo desaparecido es hipótesis.',
     },
   }));
   const listaFotos: LightboxImage[] = FOTOS.map((f) => ({ src: f.src, alt: f.alt, ficha: fichaDe(f.src, 'castillo') }));
@@ -401,10 +401,6 @@ export default function Castillo(): JSX.Element {
             <VerEnMovil variante="franja" />
             <Castillo3D />
             <p className={styles.notaModelo}>
-              Reconstrucción hipotética. Las medidas salen del levantamiento de Alba Reig Llamas
-              (Universitat Politècnica de Catalunya, 2021) y del diagnóstico de Fernando Cobos (2015).
-              Lo que ya no existe es hipótesis: la torrecilla noroeste, el remate de la noreste, la
-              escalera de madera de la puerta y el trazado de la muralla.{' '}
               <Link to="/docs/castillo/plantas-3d">Ver la torre planta a planta →</Link>
             </p>
 
@@ -421,6 +417,13 @@ export default function Castillo(): JSX.Element {
                 </button>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ---------- Juego ---------- */}
+        <section className={styles.juego}>
+          <div className="container">
+            <BannerJuego />
           </div>
         </section>
 

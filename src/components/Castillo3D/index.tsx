@@ -37,6 +37,14 @@ const MODELOS: Record<Modelo, { src: string; etiqueta: string; corta: string }> 
 };
 const PLANTAS: Modelo[] = ['torre', 'planta-0', 'planta-1', 'planta-2', 'planta-3'];
 
+// Para la realidad aumentada, la torre lleva los 10 puntos dentro del modelo como carteles 3D
+// (Quick Look y Scene Viewer no muestran anotaciones HTML). Sale de ../modelo-3d/ra_web_v2.py.
+const RA_GLB = '/modelo3d/castillo-cea-torre-ra.glb';
+const RA_USDZ = '/modelo3d/castillo-cea-torre-ra.usdz';
+const esIOS = () =>
+  typeof navigator !== 'undefined' &&
+  (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
 type Camara = { orbit: string; target: string; fov?: string };
 
 const CAMARA_INICIAL: Record<Modelo, Camara> = {
@@ -175,6 +183,9 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
   const [girando, setGirando] = useState(true);
   const [puedeRA, setPuedeRA] = useState(false);
   const [pideRA, setPideRA] = useState(false); // se llegó con #ra (QR del móvil)
+  const [srcRA, setSrcRA] = useState(false); // la torre con carteles cargada para entrar en RA
+  const [enRA, setEnRA] = useState(false);
+  const raPendiente = useRef(false);
   const precargado = useRef(false);
 
   const conjunto = modelo === 'conjunto';
@@ -239,15 +250,41 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
       setCargando(false);
       setPrimeraCarga(true);
       setPuedeRA(Boolean(mv.canActivateAR));
+      if (mv.canActivateAR && !esIOS()) fetch(RA_GLB).catch(() => undefined); // la de RA, ya en caché
+      if (raPendiente.current) {
+        raPendiente.current = false;
+        mv.activateAR?.();
+        // Si el navegador exige otro toque (se agotó el gesto mientras cargaba), botón grande
+        setTimeout(() => {
+          if (mv.getAttribute('ar-status') !== 'session-started') setPideRA(true);
+        }, 1500);
+      }
     };
     const onError = () => setError(true);
+    const onAR = (e: any) => {
+      const st = e.detail?.status;
+      if (st === 'session-started' || st === 'object-placed') {
+        setEnRA(true);
+        setPideRA(false);
+      }
+      if (st === 'not-presenting' || st === 'failed') {
+        setEnRA(false);
+        if (st === 'not-presenting') setSrcRA(false); // de vuelta al modelo del visor
+      }
+    };
+    // Scene Viewer (Android) abre otra app: al volver, el visor recupera su modelo
+    const onVisible = () => document.visibilityState === 'visible' && !mv.getAttribute('ar-status')?.includes('session') && setSrcRA(false);
     mv.addEventListener('progress', onProgress);
     mv.addEventListener('load', onLoad);
     mv.addEventListener('error', onError);
+    mv.addEventListener('ar-status', onAR);
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       mv.removeEventListener('progress', onProgress);
       mv.removeEventListener('load', onLoad);
       mv.removeEventListener('error', onError);
+      mv.removeEventListener('ar-status', onAR);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [listo, conjunto]);
 
@@ -304,14 +341,25 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
     else (el.requestFullscreen ?? el.webkitRequestFullscreen)?.call(el);
   };
 
+  // RA: en iPhone, Quick Look abre el USDZ con los carteles (ios-src). En Android se cambia la torre
+  // por la versión con carteles y se entra en RA en cuanto carga (está precargada).
   const abrirRA = () => {
+    const mv = mvRef.current;
+    if (!mv) return;
     setPideRA(false);
-    mvRef.current?.activateAR?.();
+    if (modelo !== 'torre' || esIOS() || srcRA) {
+      mv.activateAR?.();
+      return;
+    }
+    raPendiente.current = true;
+    setSrcRA(true);
   };
 
   const actual = paso !== null ? PUNTOS[paso] : null;
-  const visibles = conjunto ? [] : PUNTOS.filter((p) => (modelo === 'torre' ? true : p.modelo === modelo));
-  const src = MODELOS[modelo].src;
+  // Con la torre de RA cargada, los puntos ya van en el modelo como carteles: sin números HTML.
+  const visibles =
+    conjunto || (modelo === 'torre' && srcRA) ? [] : PUNTOS.filter((p) => (modelo === 'torre' ? true : p.modelo === modelo));
+  const src = modelo === 'torre' && srcRA ? RA_GLB : MODELOS[modelo].src;
 
   return (
     <div className={styles.visor} ref={wrapRef}>
@@ -323,6 +371,7 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
             // React 18 no pasa className a los web components: tamaño en línea.
             style={{ display: 'block', width: '100%', height: '100%', background: 'transparent' }}
             src={src}
+            {...(modelo === 'torre' ? { 'ios-src': RA_USDZ } : {})}
             alt="Reconstrucción hipotética en 3D del castillo de Cea (León): torre artillera del siglo XV con cuatro torrecillas en esvástica"
             camera-controls=""
             touch-action="pan-y"
@@ -389,12 +438,8 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
                   </span>
                 </button>
               ))}
-            <button slot="ar-button" type="button" className={styles.botonAR}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zm0 2.3L6.2 7.5 12 10.7l5.8-3.2L12 4.3zM5.5 9.2v5.4l5.5 3.1v-5.4L5.5 9.2zm13 0L13 12.3v5.4l5.5-3.1V9.2z" fill="currentColor" />
-              </svg>
-              Verlo en tu espacio (RA)
-            </button>
+            {/* El botón de RA es propio (abajo): el del componente queda oculto */}
+            <span slot="ar-button" style={{ display: 'none' }} />
           </model-viewer>
         )}
 
@@ -425,6 +470,15 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
 
         {!conjunto && primeraCarga && modelo !== 'torre' && (
           <div className={styles.chipPlanta}>Cortada por la {MODELOS[modelo].etiqueta.toLowerCase()}</div>
+        )}
+
+        {primeraCarga && puedeRA && !enRA && (
+          <button type="button" className={styles.botonAR} onClick={abrirRA}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zm0 2.3L6.2 7.5 12 10.7l5.8-3.2L12 4.3zM5.5 9.2v5.4l5.5 3.1v-5.4L5.5 9.2zm13 0L13 12.3v5.4l5.5-3.1V9.2z" fill="currentColor" />
+            </svg>
+            {modelo === 'torre' ? 'Verlo en tu espacio, con los 10 puntos' : 'Verlo en tu espacio (RA)'}
+          </button>
         )}
 
         {/* Llegada desde el QR / botón «Ver en tu móvil»: un toque abre la RA */}

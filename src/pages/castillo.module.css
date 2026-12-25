@@ -91,6 +91,13 @@
   flex-wrap: wrap;
 }
 
+@media (max-width: 600px) {
+  .heroBotones > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 .botonPrimario,
 .botonFantasma {
   display: inline-flex;
@@ -653,6 +660,11 @@
 /* ---------- Mapa ---------- */
 .mapa {
   padding: 0 0 clamp(4.5rem, 9vw, 7rem);
+}
+
+/* ---------- Juego ---------- */
+.juego {
+  padding: clamp(3.5rem, 7vw, 5rem) 0 0;
 }
 
 /* ---------- Hoy y ayer ---------- */

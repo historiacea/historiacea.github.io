@@ -49,7 +49,7 @@ export default function VerEnMovil({ variante = 'boton' }: Props): JSX.Element {
         <div>
           <strong>Escanéalo con la cámara del móvil</strong>
           <p>
-            Se abre esta página directamente en el modelo 3D. Toca <em>«Poner el castillo en tu espacio»</em>,
+            Se abre esta página directamente en el modelo 3D. Toca <em>«Verlo en tu espacio»</em>,
             apunta al suelo y la torre aparece delante de ti, a escala: puedes rodearla, acercarte a la
             puerta o mirar desde abajo las almenas.
           </p>
@@ -69,8 +69,8 @@ export default function VerEnMovil({ variante = 'boton' }: Props): JSX.Element {
           <strong>Lo mejor, en el móvil: el castillo en tu salón o en la calle</strong>
           <span>
             {movil
-              ? 'Pulsa «Verlo en tu espacio» en el visor y apunta al suelo: la torre aparece a escala y puedes rodearla.'
-              : 'Con realidad aumentada, la torre aparece delante de ti a escala y puedes rodearla. Escanea el código con el móvil.'}
+              ? 'Pulsa «Verlo en tu espacio» en el visor y apunta al suelo: la torre aparece a escala, con sus 10 puntos explicados, y puedes rodearla.'
+              : 'Con realidad aumentada, la torre aparece delante de ti a escala, con sus 10 puntos explicados, y puedes rodearla. Escanea el código con el móvil.'}
           </span>
         </div>
         <button type="button" className={styles.franjaBoton} onClick={pulsar}>
@@ -83,12 +83,9 @@ export default function VerEnMovil({ variante = 'boton' }: Props): JSX.Element {
 
   return (
     <>
-      <button type="button" className={styles.boton} onClick={pulsar}>
+      <button type="button" className={styles.boton} onClick={pulsar} title="Realidad aumentada: la torre en tu salón o en la calle">
         <Icono />
-        <span>
-          <strong>Verlo en tu móvil</strong>
-          <small>realidad aumentada</small>
-        </span>
+        Verlo en tu móvil (RA)
       </button>
       {ventanaQR}
     </>

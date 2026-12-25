@@ -14,12 +14,12 @@ const CASTILLO: [number, number] = [-5.014586, 42.463532];
 
 // Perímetro del recinto — 5 puntos ordenados en sentido horario desde el NO.
 const AREA_CASTILLO: [number, number][] = [
-  [-5.014934915592952, 42.46365645136357],  // NO
+  [-5.0146983, 42.4636666],                 // NO, pegado a la torre (la muralla la abraza)
   [-5.014022964547425, 42.46402052759204],  // N
   [-5.013773519114383, 42.463763300041414], // NE
   [-5.013894218517468, 42.46370393968734],  // E
   [-5.014607686100145, 42.463290394325455], // S
-  [-5.014934915592952, 42.46365645136357],  // cierre
+  [-5.0146983, 42.4636666],                 // cierre
 ];
 
 type Marcador = { lng: number; lat: number; titulo: string; color?: string };
