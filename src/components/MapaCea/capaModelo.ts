@@ -10,6 +10,7 @@
 import type { CustomLayerInterface, LngLatLike, Map as MapaML } from 'maplibre-gl';
 
 export const ORIGEN_MODELO: [number, number] = [-5.0145644, 42.4635992];
+const MESETA: [number, number] = [-5.0145644 + 12 / 82130, 42.4635992 + 3 / 111320];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let escenaCache: Promise<{ THREE: any; modelo: any }> | null = null;
@@ -110,8 +111,10 @@ export function crearCapaModelo({ maplibregl, url, draco, alCargar, alFallar }: 
 
     render(_gl, args) {
       if (!renderer || !mapa) return;
-      // La elevación del terreno llega (y se afina) según cargan las teselas DEM.
-      const elev = mapa.queryTerrainElevation(origen) ?? 0;
+      // La cota del modelo (su 0 es el suelo junto a la torre) se toma en la meseta, a unos 12 m al
+      // este: justo en la torre el relieve del mapa (celdas de ~10 m) mezcla la cota con la del
+      // cortado y el castillo quedaba hundido, con los lienzos del este enterrados.
+      const elev = Math.max(mapa.queryTerrainElevation(origen) ?? 0, mapa.queryTerrainElevation(MESETA) ?? 0);
       const mc = maplibregl.MercatorCoordinate.fromLngLat(origen, elev);
       const s = mc.meterInMercatorCoordinateUnits();
       local

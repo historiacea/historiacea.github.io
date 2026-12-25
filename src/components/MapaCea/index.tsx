@@ -12,14 +12,22 @@ const CEA: [number, number] = [-5.014586, 42.463532];
 // Coordenadas exactas del castillo (torre).
 const CASTILLO: [number, number] = [-5.014586, 42.463532];
 
-// Perímetro del recinto — 5 puntos ordenados en sentido horario desde el NO.
+// Perímetro del recinto: el trazado de la muralla del modelo 3D (castillo_cea_v2.py, WALL_PTS); por el
+// lado del río va por el borde del cortado, rodeando la torre por el oeste.
 const AREA_CASTILLO: [number, number][] = [
-  [-5.0146983, 42.4636666],                 // NO, pegado a la torre (la muralla la abraza)
-  [-5.014022964547425, 42.46402052759204],  // N
-  [-5.013773519114383, 42.463763300041414], // NE
-  [-5.013894218517468, 42.46370393968734],  // E
-  [-5.014607686100145, 42.463290394325455], // S
-  [-5.0146983, 42.4636666],                 // cierre
+  [-5.0149175, 42.4635723],
+  [-5.0148384, 42.4636172],
+  [-5.0148201, 42.4636890],
+  [-5.0147349, 42.4637295],
+  [-5.0145571, 42.4637690],
+  [-5.0144000, 42.4638148],
+  [-5.0142600, 42.4638462],
+  [-5.0141261, 42.4639154],
+  [-5.0140226, 42.4640196],
+  [-5.0137730, 42.4637627],
+  [-5.0138935, 42.4637034],
+  [-5.0146082, 42.4632911],
+  [-5.0149175, 42.4635723], // cierre
 ];
 
 type Marcador = { lng: number; lat: number; titulo: string; color?: string };
