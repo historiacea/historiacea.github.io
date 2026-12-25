@@ -355,6 +355,7 @@ export default function Castillo3D({ poster = '/img/castillo/reconstruccion/esqu
   };
 
   // Con la torre de RA cargada, los puntos ya van en el modelo como carteles: sin números HTML.
+  const actual = paso !== null ? PUNTOS[paso] : null;
   // En la torre entera solo los puntos de fuera (los de dentro se ven al cortarla): en el móvil, todos a
   // la vez se amontonaban. Con el modelo de RA cargado, los puntos ya van en él como carteles.
   const visibles = conjunto || srcRA ? [] : PUNTOS.filter((p) => p.modelo === modelo);
