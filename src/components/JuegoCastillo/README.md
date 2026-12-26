@@ -36,13 +36,18 @@ Son inventados Fortún, Munia, fray Vela, el mozo, el carcelero, el alcaide y to
 | `sonido.ts` | Efectos y música, generados en el navegador. |
 | `index.tsx` | Pantallas, botones táctiles y teclado. |
 
-El juego no sigue los cambios del modelo del visor. Para ponerlo al día, copia el `.glb` nuevo encima de `castillo-cea-juego.glb` y prueba la partida entera. Si han cambiado la muralla, el terreno o la torre, hay que revisar las coordenadas de `mundo.ts` y las rutas de `mision()` en `motor.ts`. Están en el marco «plano» de `modelo-3d/castillo_cea_v2.py`.
+El juego no sigue los cambios del modelo del visor. Para ponerlo al día, copia el `.glb` nuevo encima de `castillo-cea-juego.glb` y prueba la partida entera. Desde la muralla nueva (por el borde del cortado) el recinto sigue el relieve real del MDT05 del IGN: el patio baja 2-3 m y la puerta unos 4 m respecto al pie de la torre. Por eso las posiciones al aire libre van a y = 0 y `apoyar()` busca el suelo de verdad (no el adarve ni el tejado de la puerta). Si han cambiado la muralla, el terreno o la torre, hay que revisar las coordenadas de `mundo.ts` y las rutas de `mision()` en `motor.ts`. Están en el marco «plano» de `modelo-3d/castillo_cea_v2.py`.
 
 La dificultad se cambia en `cargar()` de `motor.ts`: los dos últimos números de cada `enemigo(...)` son su vida y el daño que hace.
 
 ## El paseo libre
 
 `/explorar` usa el mismo castillo sin historia ni enemigos (`<JuegoCastillo explorar />`). Se ve en primera persona, con un botón para verse desde fuera, carteles al entrar en cada sitio y un menú «Ir a…». Los carteles y las paradas están en `lugares.ts`.
+
+- **Los 10 puntos del visor.** Los mismos números y textos que el visor 3D que gira (`src/components/Castillo3D/puntos.ts`, compartido). Cada número flota en su sitio (`PUNTOS_PASEO` en `lugares.ts`: dónde flota, cuándo se considera que has llegado y adónde lleva «Ir a…»). Al llegar sale su ficha; el rombo dorado lleva al siguiente sin ver.
+- **«!» Bajo la saetera.** Al subir la escalera de madera de la puerta, alguien dispara desde la torrecilla de la izquierda (troneras de los pisos 0 y 1, saetera del 2: la que tenga tiro limpio). Las flechas pasan rozando y se clavan detrás; nunca dan.
+- **Luz en las puertas.** Dentro de la torre la luz general baja; en el umbral de la puerta principal (piso 1) y del portillo (piso 0), mirando hacia fuera, vuelve la del exterior.
+- **Escalera del sótano.** Canto claro en cada peldaño y dos antorchas, para que desde la estancia se vea que baja.
 
 ## Movimiento
 

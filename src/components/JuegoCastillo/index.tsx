@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import type { EstadoUi, Juego } from './motor';
-import { LUGARES, PARADAS } from './lugares';
+import { LUGARES, PARADAS, PUNTOS_PASEO } from './lugares';
 import { EPILOGO, PROLOGO, SUBTITULO, TITULO } from './guion';
 import styles from './styles.module.css';
 
@@ -23,7 +23,7 @@ import styles from './styles.module.css';
 const INICIAL: EstadoUi = {
   fase: 'cargando', progreso: 0, vida: 100, objetivo: '', accion: null, dialogo: null, voz: null,
   jefe: null, pausa: false, negro: false, descenso: false, cine: false,
-  lugar: null, agachado: false, ojos: false,
+  lugar: null, punto: null, vistos: 0, agachado: false, ojos: false,
 };
 
 const TECLAS: Record<string, [number, number]> = {
@@ -319,8 +319,21 @@ export default function JuegoCastillo({ explorar = false }: { explorar?: boolean
           ) : (
             <button type="button" className={styles.btnPausa} aria-label="Pausa" onClick={() => pausar(true)}><Icono d="M8.5 5v14M15.5 5v14" /></button>
           )}
-          {e.lugar && !e.pausa && (
+          {e.lugar && !e.pausa && !e.punto && (
             <p key={e.lugar.n} className={styles.cartel} aria-live="polite">{e.lugar.texto}</p>
+          )}
+          {e.punto && !e.pausa && (
+            <div key={e.punto.id} className={`${styles.ficha} ${e.punto.n === '!' ? styles.fichaAviso : ''}`} role="status" aria-live="polite">
+              <span className={styles.fichaNum} aria-hidden="true">{e.punto.n}</span>
+              <div>
+                <p className={styles.fichaTitulo}>
+                  {e.punto.n !== '!' && <span className={styles.fichaDe}>Punto {e.punto.n} de 10 · </span>}
+                  {e.punto.titulo}
+                </p>
+                <p className={styles.fichaTexto}>{e.punto.texto}</p>
+              </div>
+              <button type="button" className={styles.fichaCerrar} aria-label="Cerrar" onClick={() => juego.current?.cerrarPunto()}>×</button>
+            </div>
           )}
           {e.jefe !== null && !e.dialogo && (
             <div className={styles.jefe}><span>El alcaide de Cea</span><div><i style={{ width: `${e.jefe * 100}%` }} /></div></div>
@@ -393,11 +406,23 @@ export default function JuegoCastillo({ explorar = false }: { explorar?: boolean
           <div>
             <h2>{explorar ? '¿Adónde vamos?' : 'Pausa'}</h2>
             {explorar && (
-              <div className={styles.paradas}>
-                {PARADAS.map((q) => (
-                  <button key={q.id} type="button" onClick={() => { reanudar(); juego.current?.irA(q.id); }}>{LUGARES.find((l) => l.id === q.id)!.titulo}</button>
-                ))}
-              </div>
+              <>
+                <p className={styles.vistos}>Has visto {e.vistos} de 10 puntos. Los números flotan en cada sitio; el rombo dorado lleva al siguiente.</p>
+                <div className={styles.paradas}>
+                  {PUNTOS_PASEO.map((q) => (
+                    <button key={q.id} type="button" onClick={() => { reanudar(); juego.current?.irA(q.id); }}>
+                      <span className={`${styles.paradaNum} ${q.n === '!' ? styles.paradaAviso : ''}`}>{q.n}</span>
+                      {q.n === '!' ? 'Bajo la saetera' : q.titulo}
+                    </button>
+                  ))}
+                  {PARADAS.filter((q) => q.id === 'camino' || q.id === 'patio').map((q) => (
+                    <button key={q.id} type="button" onClick={() => { reanudar(); juego.current?.irA(q.id); }}>
+                      <span className={styles.paradaNum} aria-hidden="true">·</span>
+                      {LUGARES.find((l) => l.id === q.id)!.titulo}
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
             <Controles tactil={tactil} explorar={explorar} />
             <div className={styles.fila}>

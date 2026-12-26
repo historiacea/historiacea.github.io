@@ -73,6 +73,7 @@ export class Mundo {
   private cielo!: THREE.HemisphereLight;
   private luces: THREE.PointLight[] = [];
   private antorchas: { p: THREE.Vector3; llama: THREE.Mesh; fuerza: number }[] = [];
+  private hoguera: THREE.Mesh[] = [];
   octree = new Octree();
   private rayo = new THREE.Ray();
   private capsula = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RADIO);
@@ -97,6 +98,7 @@ export class Mundo {
     this.iluminar();
     this.octree.calcBox();
     repartir(this.octree, 0);
+    this.asentar();
     alAvanzar(1);
   }
 
@@ -190,6 +192,16 @@ export class Mundo {
     const soga = new THREE.MeshStandardMaterial({ color: 0xa88b5a, roughness: 1 });
     const paja = new THREE.MeshStandardMaterial({ color: 0xb8974a, roughness: 1 });
     const tela = new THREE.MeshStandardMaterial({ color: 0x7a1f26, roughness: 0.95, side: THREE.DoubleSide });
+
+    // Escalera del sótano a la estancia (dentro del muro): canto claro en cada peldaño y luz a media
+    // bajada, para que desde arriba se vea que baja (en el modelo es un túnel de ladrillo a oscuras)
+    const canto = new THREE.MeshStandardMaterial({ color: 0xcfc2a4, roughness: 0.8 });
+    const n01 = 18;
+    for (let i = 0; i < n01; i++) {
+      const x = 6.85 - i * 0.29;
+      const z = ((i + 1) * 3.2) / n01;
+      this.caja(x - 0.07, x + 0.005, -4.52, -3.68, z - 0.035, z + 0.006, canto);
+    }
 
     // Escalera de madera de la estancia superior a la azotea
     const n = 15;
@@ -324,14 +336,25 @@ export class Mundo {
       antorcha(x, -3, 1.7, 0, 1);
     }
     antorcha(-9.55, 4.0, 1.6, -1, 0, 1.6); // en las cámaras pequeñas, menos luz
+    antorcha(4.3, -3.65, 3.1, 0, -1, 3.2); // a media escalera del sótano
+    antorcha(7.75, -2.6, 1.7, -1, 0, 2.6); // al pie, en el pasillo del muro este
     antorcha(-10.2, 2, 5.1, 0, 1, 1.4);
-    // Hoguera del patio
+    // Hoguera del patio (se asienta en el terreno en asentar(), cuando ya hay colisiones)
+    const y0 = 0;
     for (const [dx, dz, h] of [[0, 0, 0.75], [0.16, 0.1, 0.5], [-0.15, 0.06, 0.55]]) {
       const l = new THREE.Mesh(new THREE.ConeGeometry(0.17, h, 8), new THREE.MeshBasicMaterial({ color: 0xff8f30, fog: false, toneMapped: false }));
-      l.position.set(35.22 + dx, 0.2 + h / 2, -8.6 + dz);
+      l.position.set(35.22 + dx, y0 + 0.2 + h / 2, -8.6 + dz);
       this.escena.add(l);
-      this.antorchas.push({ p: new THREE.Vector3(35.22, 1.1, -8.6), llama: l, fuerza: 6 });
+      this.hoguera.push(l);
+      this.antorchas.push({ p: new THREE.Vector3(35.22, y0 + 1.1, -8.6), llama: l, fuerza: 6 });
     }
+  }
+
+  /** El recinto sigue el relieve real (MDT05 del IGN): el patio baja unos metros hacia la puerta. */
+  private asentar() {
+    const y = this.suelo(35.22, -8.6, 8) ?? 0;
+    for (const l of this.hoguera) l.position.y += y;
+    for (const a of this.antorchas) if (this.hoguera.includes(a.llama)) a.p.y += y;
   }
 
   private iluminar() {
@@ -396,9 +419,17 @@ export class Mundo {
     return cuerpo || torres;
   }
 
-  ambiente(dt: number, p: THREE.Vector3, camara: THREE.Vector3) {
+  ambiente(dt: number, p: THREE.Vector3, camara: THREE.Vector3, mira?: THREE.Vector3) {
     this.t += dt;
-    const en = this.enTorre(p) && p.y < 15 ? 1 : 0;
+    let en = this.enTorre(p) && p.y < 15 ? 1 : 0;
+    // En el umbral de una puerta, mirando hacia fuera, se ve el exterior con su luz (y no en penumbra)
+    if (en && mira) {
+      const q = aPlano(p);
+      const m = aPlano(mira);
+      const h = Math.hypot(m.x, m.y) || 1;
+      if (q.x > -0.9 && q.x < 2.5 && q.y < -2.0 && p.y > 2.6 && p.y < 6) en = 1 - 0.85 * Math.max(0, -m.y / h) * Math.min(1, (-2.0 - q.y) / 1.4);
+      else if (q.x > -2.1 && q.x < 0.9 && q.y > 2.0 && p.y < 2.2) en = 1 - 0.85 * Math.max(0, m.y / h) * Math.min(1, (q.y - 2.0) / 1.4);
+    }
     this.dentro += (en - this.dentro) * Math.min(1, dt * 3);
     const d = this.dentro;
     this.cielo.intensity = 1.5 - 0.95 * d;

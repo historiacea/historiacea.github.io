@@ -109,6 +109,27 @@
 .paradas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 16px; }
 .juego .paradas button { min-height: 48px; padding: 8px 14px; border-radius: 8px; background: rgba(232, 189, 98, 0.18); text-align: left; font-weight: 600; }
 .juego .paradas button:hover { background: var(--oro); color: var(--tinta); }
+.juego .paradas button { display: flex; align-items: center; gap: 10px; }
+.paradaNum { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--oro); color: var(--tinta); font-size: 0.85rem; font-weight: 800; }
+.paradaAviso { background: #d4373c; color: #fff; }
+.juego .vistos { margin: 0; font-size: 0.92rem; opacity: 0.85; }
+
+/* Ficha de un punto del paseo: la misma información que el visor 3D, al llegar al sitio */
+.ficha { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(62px + env(safe-area-inset-top)); display: flex; gap: 12px; align-items: flex-start; width: min(420px, calc(100% - 32px)); padding: 14px 40px 14px 14px; border-radius: 10px; background: rgba(23, 18, 15, 0.86); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: aparece 0.35s both; }
+.fichaAviso { box-shadow: 0 0 0 2px #d4373c, 0 10px 30px rgba(0, 0, 0, 0.35); animation: aparece 0.2s both, sacude 0.45s 0.1s; }
+@keyframes sacude { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.fichaNum { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--oro); color: var(--tinta); font-weight: 800; font-size: 1.05rem; box-shadow: 0 0 0 3px rgba(23, 18, 15, 0.9); }
+.fichaAviso .fichaNum { background: #d4373c; color: #fff; }
+.juego .fichaTitulo { margin: 2px 0 4px; font-weight: 800; font-size: 1.02rem; line-height: 1.25; }
+.fichaDe { color: var(--oro); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.02em; }
+.juego .fichaTexto { margin: 0; font-size: 0.93rem; line-height: 1.45; text-wrap: pretty; opacity: 0.92; }
+.juego .fichaCerrar { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; padding: 0; border-radius: 6px; background: transparent; font-size: 1.4rem; line-height: 1; opacity: 0.75; }
+.juego .fichaCerrar:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+@media (max-width: 640px) {
+  .ficha { width: calc(100% - 24px); left: calc(12px + env(safe-area-inset-left)); padding: 10px 36px 10px 10px; gap: 10px; }
+  .juego .fichaTexto { font-size: 0.86rem; max-height: 34vh; overflow-y: auto; }
+  .fichaNum { width: 30px; height: 30px; font-size: 0.95rem; }
+}
 .prologo { max-width: 640px; }
 .prologo > p { font-size: clamp(1.15rem, 2.8vw, 1.5rem); line-height: 1.45; text-wrap: pretty; animation: aparece 0.5s both; }
 @keyframes aparece { from { opacity: 0; } }

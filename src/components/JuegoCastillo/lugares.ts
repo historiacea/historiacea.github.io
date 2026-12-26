@@ -2,6 +2,8 @@
  * Los textos salen de los puntos del visor 3D (Castillo3D) y de docs/castillo/plantas-3d.md. */
 import * as THREE from 'three';
 import { T, aPlano, rumbo } from './mundo';
+import { PUNTOS as TEXTOS } from '../Castillo3D/puntos';
+
 
 export type Lugar = { id: string; titulo: string; texto: string };
 
@@ -20,7 +22,7 @@ export const LUGARES: Lugar[] = [
   { id: 'azotea', titulo: 'La azotea', texto: 'Una terraza almenada a 15,5 m. Desde aquí se vigilaban la vega del Cea y el camino.' },
 ];
 
-type Parada = { id: string; p: () => THREE.Vector3; giro: number };
+export type Parada = { id: string; p: () => THREE.Vector3; giro: number };
 const hacia = (x0: number, z0: number, x1: number, z1: number) => Math.atan2(x1 - x0, z1 - z0);
 
 export const PARADAS: Parada[] = [
@@ -50,3 +52,110 @@ export function lugarEn(p: THREE.Vector3, enTorre: boolean): string {
   const fuera = (p.x - 65) * 28.6 - (p.z + 18.2) * 20.5 > 0 || (p.x - 55.1) * 45.9 + (p.z + 11.6) * 58.7 > 0;
   return fuera ? 'camino' : 'patio';
 }
+
+/* ───────────── Los puntos del visor 3D, en el paseo ─────────────
+ * Los mismos 10 puntos (y textos) que el visor que gira (Castillo3D/puntos.ts), con un número flotante
+ * en su sitio: al llegar sale su ficha. Más uno propio del paseo, «!», en la escalera de la puerta:
+ * desde la torrecilla de la izquierda te disparan, como a cualquiera que subiera por ella. */
+
+export type PuntoPaseo = {
+  id: string;
+  n: string; // lo que va en el círculo
+  titulo: string;
+  texto: string;
+  marca: () => THREE.Vector3; // dónde flota el número
+  grande?: boolean;
+  /** ¿Está el visitante en el sitio? (q = posición en el marco plano, y = altura de los pies) */
+  llega: (q: { x: number; y: number }, y: number, enTorre: boolean) => boolean;
+  ir: Parada; // adónde lleva el menú «Ir a…»
+};
+
+const cuerpo = (q: { x: number; y: number }, m = 0) => Math.abs(q.x) < 6.4 - m && Math.abs(q.y) < 3.0 - m;
+const enTorrecilla = (q: { x: number; y: number }) => Math.abs(q.x) > 8.6 || Math.abs(q.y) > 5.2;
+/** La escalera de madera de la puerta, por fuera de la cara oeste (marco plano −y). */
+export const enEscaleraPuerta = (q: { x: number; y: number }) => q.x > -1 && q.x < 11 && q.y < -5.2 && q.y > -9.5;
+/** El tramo de la escalera de madera (de x = 5,3 abajo a 1,7 arriba, pegado al muro) y su rellano. */
+export const enTramoPuerta = (q: { x: number; y: number }, y: number) => enEscaleraPuerta(q) && ((q.x < 5.7 && q.y > -6.7) || y > 1.0);
+/** Aberturas de la cara este de la torrecilla suroeste del plano, que bate la escalera de la puerta
+ * (troneras de los pisos 0 y 1, saetera del 2), a la altura z, un palmo por fuera del muro. */
+export const SAETERA = (z = 4.55) => T(-4.3, -7.25, z);
+
+const t = (id: string) => {
+  const p = TEXTOS.find((x) => x.id === id)!;
+  return { titulo: p.titulo, texto: p.texto, n: String(TEXTOS.indexOf(p) + 1) };
+};
+
+export const PUNTOS_PASEO: PuntoPaseo[] = [
+  {
+    id: 'torre', ...t('torre'), grande: true,
+    marca: () => T(0, 0, 20.6),
+    llega: (q, y, dentro) => !dentro && y < 3 && Math.hypot(q.x / 1.5, q.y) < 13 && !enEscaleraPuerta(q),
+    ir: { id: 'torre', p: () => new THREE.Vector3(22, 0, -10), giro: hacia(22, -10, 0, 0) },
+  },
+  {
+    id: 'puerta', ...t('puerta'),
+    marca: () => T(0.8, -5.9, 5.9),
+    llega: (q, y, dentro) => !dentro && enEscaleraPuerta(q) && !enTramoPuerta(q, y),
+    ir: { id: 'puerta', p: () => T(9.6, -7.6), giro: rumbo(-1, 0.25) },
+  },
+  {
+    id: 'saetera', n: '!',
+    titulo: '¡Te disparan desde la saetera!',
+    texto:
+      'Desde la torrecilla de la izquierda te tienen a tiro. Por eso sus saeteras y troneras miran a esta cara: quien subía por la escalera hacia la puerta quedaba expuesto de flanco, sin poder cubrirse ni responder.',
+    marca: () => T(-3.6, -7.25, 5.5),
+    llega: (q, y, dentro) => !dentro && enTramoPuerta(q, y),
+    ir: { id: 'saetera', p: () => T(4.0, -5.75, 1.2), giro: rumbo(-1, 0) },
+  },
+  {
+    id: 'puerta-baja', ...t('puerta-baja'),
+    marca: () => T(-0.6, 6.1, 2.7),
+    llega: (q, y, dentro) => !dentro && q.y > 5.2 && q.y < 10 && q.x > -4 && q.x < 3 && y < 2,
+    ir: { id: 'puerta-baja', p: () => T(-0.6, 9.5), giro: rumbo(0, -1) },
+  },
+  {
+    id: 'sotano', ...t('sotano'),
+    marca: () => T(1.5, 0, 2.05),
+    llega: (q, y, dentro) => dentro && y < 2.4 && cuerpo(q),
+    ir: { id: 'sotano', p: () => T(-3.6, 0, 0), giro: rumbo(1, 0) },
+  },
+  {
+    id: 'mazmorra', ...t('mazmorra'),
+    marca: () => T(-10.6, 3.0, 2.0),
+    llega: (q, y, dentro) => dentro && y < 2.4 && q.x < -8.6,
+    ir: { id: 'mazmorra', p: () => T(-11.2, 3.6, 0), giro: rumbo(1, -0.7) },
+  },
+  {
+    id: 'estancia', ...t('estancia'),
+    marca: () => T(2.4, 0, 5.6),
+    llega: (q, y, dentro) => dentro && y > 2.4 && y < 7 && cuerpo(q, 0.4),
+    ir: { id: 'estancia', p: () => T(-4.6, 0.6, 3.2), giro: rumbo(1, -0.1) },
+  },
+  {
+    id: 'escalera', ...t('escalera'),
+    marca: () => T(-0.9, -4.1, 5.5),
+    llega: (q, y, dentro) => dentro && q.y < -3.5 && q.y > -4.7 && q.x < 0.2 && y > 3.3 && y < 11.2,
+    ir: { id: 'escalera', p: () => T(1.0, -3.4, 3.2), giro: rumbo(-1, -0.35) },
+  },
+  {
+    id: 'torrecillas', ...t('torrecillas'),
+    marca: () => T(10.7, -3.15, 5.3),
+    llega: (q, y, dentro) => dentro && y > 2.4 && y < 15 && enTorrecilla(q),
+    ir: { id: 'torrecillas', p: () => T(10.2, -3.4, 3.2), giro: rumbo(0.3, 1) },
+  },
+  {
+    id: 'piso-alto', ...t('piso-alto'),
+    marca: () => T(2.2, 0, 13.5),
+    llega: (q, y, dentro) => dentro && y > 11 && y < 15 && cuerpo(q),
+    ir: { id: 'piso-alto', p: () => T(-2.3, -1.4, 11.4), giro: rumbo(1, 0.3) },
+  },
+  {
+    id: 'azotea', ...t('azotea'),
+    marca: () => T(1.6, 0.6, 17.4),
+    llega: (_q, y) => y > 15.2,
+    ir: { id: 'azotea', p: () => T(-1, 1.5, 15.5), giro: rumbo(1, -0.4) },
+  },
+];
+
+/** Sitios con ficha propia: al entrar en ellos el cartel de la zona no se repite, solo su nombre. */
+export const CON_PUNTO = new Set(['torre', 'puerta-alta', 'estancia', 'sotano', 'mazmorra', 'escalera', 'torrecilla', 'alto', 'azotea']);

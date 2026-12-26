@@ -1,8 +1,8 @@
 /* Motor de «El rey cautivo»: bucle, cámara, combate, personajes que siguen al jugador y misiones.
  * No sabe nada de React: avisa a la interfaz con `ui.set(...)`. */
 import * as THREE from 'three';
-import { AGACHADO, DE_PIE, Mundo, T, rumbo } from './mundo';
-import { LUGARES, PARADAS, lugarEn } from './lugares';
+import { AGACHADO, DE_PIE, Mundo, T, aPlano, rumbo } from './mundo';
+import { CON_PUNTO, LUGARES, PARADAS, PUNTOS_PASEO, SAETERA, lugarEn, type PuntoPaseo } from './lugares';
 import { Figura, Caballo, reflejo, type Aspecto, type Pose } from './personajes';
 import { Sonido } from './sonido';
 import { DIALOGOS, OBJETIVOS, VOCES, type Linea } from './guion';
@@ -21,6 +21,8 @@ export type EstadoUi = {
   descenso: boolean;
   cine: boolean;
   lugar: { titulo: string; texto: string; n: number } | null; // cartel del paseo
+  punto: { id: string; n: string; titulo: string; texto: string } | null; // ficha de un punto del paseo
+  vistos: number; // puntos del paseo ya visitados
   agachado: boolean;
   ojos: boolean; // vista en primera persona
 };
@@ -90,6 +92,17 @@ export class Juego {
   private buenas: THREE.Vector3[] = [];
   private ojos = false;
   private lugar = '';
+  // Paseo: números flotantes de los puntos, cuáles se han visto, la ficha abierta y la saetera
+  private marcas = new Map<string, { s: THREE.Sprite; y: number; esc: number }>();
+  private vistos = new Set<string>();
+  private puntoAqui = '';
+  private ultimo = -1; // índice del último punto visitado: el rombo lleva al que le sigue
+  private puntoCerrado = '';
+  private tSalida = 0;
+  private flechas: { m: THREE.Group; v: THREE.Vector3; vida: number; clavada: boolean; silbo: boolean; recorrido: number }[] = [];
+  private tiro = { t: 0.5, n: 0 };
+  private mira = new THREE.Vector3();
+  private alturas = new WeakMap<THREE.Vector3, number>(); // suelo bajo los puntos de las rutas
   private vel = 0;
   private ataque = -1;
   private golpeN = 0;
@@ -218,6 +231,7 @@ export class Juego {
     if (this.explorar) {
       this.p.copy(PARADAS[0].p());
       this.giro = this.camGiro = PARADAS[0].giro;
+      this.ponerMarcas();
     }
     this.apoyar(this.p);
     this.yVista = this.p.y;
@@ -300,7 +314,7 @@ export class Juego {
 
   /** Lleva al visitante a una de las paradas del paseo. */
   irA(id: string) {
-    const q = PARADAS.find((s) => s.id === id);
+    const q = PUNTOS_PASEO.find((s) => s.id === id)?.ir ?? PARADAS.find((s) => s.id === id);
     if (!q || !this.explorar) return;
     this.pausar(false);
     this.fundido(() => {
@@ -364,7 +378,16 @@ export class Juego {
   /* ───────────── Personajes ───────────── */
 
   private apoyar(p: THREE.Vector3) {
-    const h = this.mundo.suelo(p.x, p.z, p.y + 3);
+    let h = this.mundo.suelo(p.x, p.z, p.y + 3);
+    // Al aire libre (las posiciones puestas a mano van a y = 0): el recinto sigue el relieve real y baja
+    // varios metros hacia la puerta, así que el primer suelo puede ser el adarve o el tejado de la
+    // puerta. Se baja de superficie en superficie hasta el suelo de verdad.
+    if (p.y < 0.5 && !this.mundo.enTorre(p))
+      for (let k = 0; k < 6 && h !== null; k++) {
+        const b = this.mundo.suelo(p.x, p.z, h - 1.2);
+        if (b === null || b < h - 12 || this.mundo.techo(new THREE.Vector3(p.x, b, p.z)) < 1.7) break;
+        h = b;
+      }
     if (h !== null) p.y = h;
     return p;
   }
@@ -548,12 +571,16 @@ export class Juego {
   /** El paseo: carteles al entrar en cada sitio y la trampilla de la mazmorra. */
   private pasear() {
     if (this.modo !== 'libre') return;
-    const id = lugarEn(this.p, this.mundo.enTorre(this.p));
+    const dentro = this.mundo.enTorre(this.p);
+    const id = lugarEn(this.p, dentro);
     if (id !== this.lugar) {
       this.lugar = id;
       const l = LUGARES.find((q) => q.id === id)!;
-      this.ui.set({ objetivo: l.titulo, lugar: { titulo: l.titulo, texto: l.texto, n: ++this.nVoz } });
+      // Donde hay un punto numerado, su ficha ya lo cuenta: aquí solo el nombre del sitio
+      if (CON_PUNTO.has(id)) this.ui.set({ objetivo: l.titulo, lugar: null });
+      else this.ui.set({ objetivo: l.titulo, lugar: { titulo: l.titulo, texto: l.texto, n: ++this.nVoz } });
     }
+    this.mirarPuntos(dentro);
     const cerca = (q: THREE.Vector3, r: number) => Math.hypot(q.x - this.p.x, q.z - this.p.z) < r && Math.abs(q.y - this.p.y) < 1.4;
     let i: Interaccion | null = null;
     const arriba = T(-11.4, 3.85, 3.2);
@@ -574,6 +601,168 @@ export class Juego {
       };
     if (i?.texto !== this.interaccion?.texto) this.ui.set({ accion: i?.texto ?? null });
     this.interaccion = i;
+  }
+
+  /* ───────────── Paseo: puntos numerados y saetera ───────────── */
+
+  /** Un número flotante por punto, como los del visor 3D (y «!» para la saetera). */
+  private ponerMarcas() {
+    for (const pt of PUNTOS_PASEO) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const g = c.getContext('2d')!;
+      const aviso = pt.n === '!';
+      g.beginPath();
+      g.arc(64, 64, 58, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(23,18,15,0.9)';
+      g.fill();
+      g.beginPath();
+      g.arc(64, 64, 49, 0, Math.PI * 2);
+      g.fillStyle = aviso ? '#d4373c' : '#e0b07a';
+      g.fill();
+      g.fillStyle = aviso ? '#fff' : '#17120f';
+      g.font = `800 ${pt.n.length > 1 ? 54 : 66}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(pt.n, 64, 68);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+      const esc = pt.grande ? 2.4 : 0.5;
+      s.scale.setScalar(esc);
+      const m = pt.marca();
+      s.position.copy(m);
+      s.renderOrder = 5;
+      this.mundo.escena.add(s);
+      this.marcas.set(pt.id, { s, y: m.y, esc });
+    }
+  }
+
+  /** ¿Ha llegado a un punto? Abre su ficha (y en la escalera de la puerta, disparan). */
+  private mirarPuntos(dentro: boolean) {
+    const q = aPlano(this.p);
+    const orden = [...PUNTOS_PASEO.slice(1), PUNTOS_PASEO[0]]; // la torre, la última: es la zona más grande
+    const aqui = orden.find((pt) => pt.llega(q, this.p.y, dentro));
+    const ahora = performance.now();
+    if (aqui) this.tSalida = ahora;
+    if (aqui && aqui.id !== this.puntoAqui) {
+      this.puntoAqui = aqui.id;
+      const nuevo = !this.vistos.has(aqui.id);
+      this.vistos.add(aqui.id);
+      this.ultimo = PUNTOS_PASEO.indexOf(aqui);
+      const numerados = PUNTOS_PASEO.filter((pt) => pt.n !== '!' && this.vistos.has(pt.id)).length;
+      if (aqui.id !== this.puntoCerrado) this.ui.set({ punto: { id: aqui.id, n: aqui.n, titulo: aqui.titulo, texto: aqui.texto }, vistos: numerados, lugar: null });
+      if (nuevo && aqui.id !== 'saetera') this.sonido.punto();
+      const mk = this.marcas.get(aqui.id);
+      if (mk) (mk.s.material as THREE.SpriteMaterial).opacity = 0.42;
+      if (aqui.id === 'saetera') this.tiro = { t: 0.45, n: 0 };
+    } else if (!aqui && this.puntoAqui && ahora - this.tSalida > 1800) {
+      this.puntoAqui = this.puntoCerrado = '';
+      this.ui.set({ punto: null });
+    }
+  }
+
+  /** Cierra la ficha abierta (no vuelve a salir hasta que se sale del sitio). */
+  cerrarPunto() {
+    this.puntoCerrado = this.puntoAqui;
+    this.ui.set({ punto: null });
+  }
+
+  /** El siguiente punto sin ver, para el rombo que guía el paseo. */
+  private get siguienteVisita(): PuntoPaseo | undefined {
+    const n = PUNTOS_PASEO.length;
+    for (let k = 1; k <= n; k++) {
+      const pt = PUNTOS_PASEO[(this.ultimo + k + n) % n];
+      if (!this.vistos.has(pt.id)) return pt;
+    }
+    return undefined;
+  }
+
+  /** Flechas: las dispara alguien escondido en la tronera de la torrecilla, a quien sube a la puerta. */
+  private saeteras(dt: number) {
+    for (const [, mk] of this.marcas) {
+      mk.s.position.y = mk.y + Math.sin(this.tiempo * 2.2 + mk.y) * (mk.esc > 1 ? 0.25 : 0.05);
+    }
+    if (this.puntoAqui === 'saetera' && this.modo === 'libre' && this.tiro.n < 3) {
+      this.tiro.t -= dt;
+      if (this.tiro.t <= 0) {
+        this.disparar();
+        this.tiro.n++;
+        this.tiro.t = 5.5;
+      }
+    }
+    for (const f of this.flechas) {
+      if (f.vida <= 0) continue;
+      f.vida -= dt;
+      if (f.vida <= 0) { f.m.visible = false; continue; }
+      if (f.clavada) continue;
+      const paso = f.v.length() * dt;
+      const dir = f.v.clone().normalize();
+      const a = f.m.position.clone().addScaledVector(dir, 0.4); // la punta
+      const libre = this.mundo.libre(a, a.clone().addScaledVector(dir, paso));
+      if (libre < paso - 1e-3) {
+        f.m.position.addScaledVector(dir, libre + 0.08);
+        f.clavada = true;
+        f.vida = 9;
+        this.sonido.clavar();
+        continue;
+      }
+      f.m.position.addScaledVector(dir, paso); // en tan poco trecho, recta: es el tiro que se ha comprobado limpio
+      f.recorrido += paso;
+      const cerca = f.m.position.distanceTo(this.v.set(this.p.x, this.p.y + 1.4, this.p.z));
+      if (!f.silbo && cerca < 2.4) { f.silbo = true; this.sonido.silbido(); }
+      if (f.recorrido > 45) f.vida = 0.01;
+    }
+  }
+
+  private disparar() {
+    // Tres aberturas en la cara de la torrecilla que mira a la escalera: troneras de los pisos 0 y 1 y la
+    // saetera del 2. Se dispara por la que tenga tiro limpio (el rellano tapa a quien va abajo), y a dar
+    // cerca: a un palmo largo de la cabeza, a un lado o por encima, para que se clave detrás.
+    const cabeza = new THREE.Vector3(this.p.x, this.p.y + 1.45, this.p.z);
+    const opciones: [THREE.Vector3, THREE.Vector3][] = [];
+    for (const z of [1.15, 4.55, 8.2]) {
+      const o = SAETERA(z);
+      const d = cabeza.clone().sub(o).normalize();
+      const lado = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 1, 0)).normalize();
+      for (const [l, a] of [[0.55, 0.15], [-0.55, 0.15], [0.8, 0.3], [-0.8, 0.3], [0, 0.5]]) {
+        const b = cabeza.clone().addScaledVector(lado, l);
+        b.y += a;
+        const L = b.distanceTo(o);
+        if (this.mundo.libre(o, b) >= L - 0.05) opciones.push([o, b]);
+      }
+    }
+    if (!opciones.length) return;
+    const [o, blanco] = opciones[Math.floor(Math.random() * opciones.length)];
+    let f = this.flechas.find((x) => x.vida <= 0);
+    if (!f) {
+      if (this.flechas.length >= 5) f = this.flechas.reduce((a, b) => (a.vida < b.vida ? a : b));
+      else {
+        const m = new THREE.Group();
+        const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.8, 6).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.8 }));
+        const punta = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.09, 6).rotateX(Math.PI / 2).translate(0, 0, 0.44), new THREE.MeshStandardMaterial({ color: 0x3a3c40, metalness: 0.7, roughness: 0.4 }));
+        const plumas = new THREE.MeshStandardMaterial({ color: 0xe8e0d0, roughness: 1, side: THREE.DoubleSide });
+        m.add(asta, punta);
+        for (const g of [0, Math.PI / 2]) {
+          const p = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.14).translate(0, 0, 0).rotateY(Math.PI / 2), plumas);
+          p.position.z = -0.33;
+          p.rotation.z = g;
+          m.add(p);
+        }
+        m.traverse((o: any) => { if (o.isMesh) o.castShadow = true; });
+        this.mundo.escena.add(m);
+        f = { m, v: new THREE.Vector3(), vida: 0, clavada: false, silbo: false, recorrido: 0 };
+        this.flechas.push(f);
+      }
+    }
+    f.v.copy(blanco.sub(o).normalize().multiplyScalar(24));
+    f.m.position.copy(o);
+    f.m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), f.v.clone().normalize());
+    f.m.visible = true;
+    f.vida = 4;
+    f.clavada = f.silbo = false;
+    f.recorrido = 0;
+    this.sonido.disparo();
   }
 
   private bajarMazmorra() {
@@ -1201,8 +1390,9 @@ export class Juego {
     if (Math.floor(t * 2.4) !== Math.floor((t - dt) * 2.4) && t < 5) this.sonido.galope();
     const c = this.caballos[0].raiz.position;
     this.p.copy(c);
-    this.camara.position.set(12 + t * 0.5, 1.7 + t * 0.35, 18.3);
-    this.v.set(c.x - 1, 2.2 + t * 0.55, c.z);
+    const y0 = this.mundo.suelo(12 + t * 0.5, 18.3, 4) ?? 0; // el recinto sigue el relieve real: baja hacia el este
+    this.camara.position.set(12 + t * 0.5, y0 + 1.7 + t * 0.35, 18.3);
+    this.v.set(c.x - 1, c.y + 2.2 + t * 0.55, c.z);
     this.camara.lookAt(this.v);
     if (t > 4.6 && t - dt <= 4.6) this.ui.set({ negro: true });
     if (t > 5.4) {
@@ -1296,9 +1486,11 @@ export class Juego {
       el.lastElementChild!.textContent = '¡Piedra!';
       return;
     }
+    if (this.explorar) return this.marcarVisita(el);
     const q = this.siguientePunto;
     if (!q || this.modo !== 'libre' || !this.jugando) { el.style.opacity = '0'; return; }
-    const y = q.y === 0 ? this.mundo.suelo(q.x, q.z, 3) ?? 0 : q.y;
+    if (q.y === 0 && !this.alturas.has(q)) this.alturas.set(q, this.apoyar(new THREE.Vector3(q.x, 0, q.z)).y);
+    const y = q.y === 0 ? this.alturas.get(q)! : q.y;
     const v = new THREE.Vector3(q.x, y + 2.15, q.z);
     const d = Math.hypot(q.x - this.p.x, q.z - this.p.z);
     v.project(this.camara);
@@ -1413,8 +1605,28 @@ export class Juego {
     });
     for (const f of [this.heroe, this.rey.fig, this.fernando, ...this.enemigos.map((e) => e.fig)]) f.material.envMapIntensity = 0.7 - 0.55 * this.mundo.dentro;
     this.moverCamara(dt);
-    this.mundo.ambiente(dt, this.p, this.camara.position);
+    if (this.explorar) this.saeteras(dt);
+    this.camara.getWorldDirection(this.mira);
+    this.mundo.ambiente(dt, this.p, this.camara.position, this.mira);
     this.marcar();
+  }
+
+  /** En el paseo, el rombo señala el siguiente punto sin ver, con su número y la distancia. */
+  private marcarVisita(el: HTMLElement) {
+    const pt = this.siguienteVisita;
+    if (!pt || this.modo !== 'libre' || !this.jugando || this.puntoAqui) { el.style.opacity = '0'; return; }
+    const m = this.marcas.get(pt.id)!.s.position;
+    const d = Math.hypot(m.x - this.p.x, m.z - this.p.z);
+    const v = m.clone().project(this.camara);
+    let { x: sx, y: sy } = v;
+    if (v.z > 1) { sx = -sx * 9; sy = -0.4; }
+    const w = this.lienzo.clientWidth;
+    const h = this.lienzo.clientHeight;
+    el.style.opacity = d < 2.5 ? '0' : '1';
+    el.style.transform = `translate(${Math.max(34, Math.min(w - 34, ((sx + 1) / 2) * w))}px, ${Math.max(96, Math.min(h * 0.72, ((1 - sy) / 2) * h))}px)`;
+    const s = el.lastElementChild as HTMLElement;
+    const t = `${pt.n} · ${Math.round(d)} m`;
+    if (s.textContent !== t) s.textContent = t;
   }
 
   /** Si el equipo va justo, baja la resolución y, si no basta, quita las sombras. */

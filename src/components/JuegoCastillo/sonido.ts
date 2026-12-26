@@ -111,6 +111,11 @@ export class Sonido {
   alarma() { for (let i = 0; i < 6; i++) setTimeout(() => { this.nota(520, 1.3, 0.13, 'sine'); this.nota(1246, 0.7, 0.05, 'sine'); }, i * 520); }
   galope() { [0, 90, 190].forEach((t) => setTimeout(() => this.soplo(170, 0.08, 0.28, 1, 90), t)); }
   letra() { this.nota(330, 0.05, 0.03); }
+  // Paseo: la cuerda de la ballesta, la flecha que pasa silbando y la que se clava
+  disparo() { this.nota(196, 0.18, 0.12, 'triangle', 0.6); this.soplo(1400, 0.06, 0.12, 2); }
+  silbido() { this.soplo(2600, 0.32, 0.22, 3, 700); }
+  clavar() { this.soplo(420, 0.09, 0.35, 1.2, 160); this.nota(118, 0.12, 0.16, 'sine', 0.6); }
+  punto() { [0, 7].forEach((s, i) => setTimeout(() => this.nota(587 * 2 ** (s / 12), 0.5, 0.06), i * 110)); }
 
   destruir() {
     clearTimeout(this.reloj);
