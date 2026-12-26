@@ -226,6 +226,7 @@ export type Aspecto = {
   escudo?: number;
   escudo2?: number;
   escala?: number;
+  arma?: 'arcabuz' | 'atacador'; // paseo: arcabucero de las almenas o artillero con su atacador
 };
 
 export type Pose = {
@@ -241,6 +242,7 @@ export type Pose = {
   montado?: boolean;
   aire?: boolean;
   agachado?: number; // 0..1
+  manos?: 'apunta' | 'atacador' | 'tira' | 'empuja'; // posturas fijas de la gente del paseo
 };
 
 export class Figura {
@@ -271,6 +273,7 @@ export class Figura {
     this.torso.add(this.cabeza);
     for (const s of [-1, 1]) this.hacerBrazo(a, s, mat); // 0 = derecho (−X al mirar a +Z), 1 = izquierdo
     for (const s of [-1, 1]) this.hacerPierna(a, s, mat);
+    if (a.arma) this.torso.add(a.arma === 'arcabuz' ? arcabuz() : atacador());
   }
 
   private hacerTorso(a: Aspecto, mat: THREE.Material) {
@@ -635,6 +638,19 @@ export class Figura {
       cd[0] = (-0.9 * arma + 0.75 * tajo) * (1 - vuelta) - 0.25;
       inclina += 0.22 * tajo * (1 - vuelta);
     }
+    if (p.manos === 'apunta') { // arcabuz a la cara: brazo derecho a la culata, el izquierdo bajo el cañón
+      br[0] = [-1.3, 0, 0.42]; cd[0] = -0.95;
+      br[1] = [-1.38, 0, -0.5]; cd[1] = -0.3;
+      cx += 0.12; inclina += 0.06;
+    } else if (p.manos === 'atacador') {
+      br[0] = [-0.42, 0, -0.32]; cd[0] = -0.85;
+    } else if (p.manos === 'tira') { // tirando de las varas del carro, que van detrás
+      br[0] = [0.35, 0, -0.12]; br[1] = [0.35, 0, 0.12]; cd[0] = cd[1] = -0.15;
+      inclina += 0.28;
+    } else if (p.manos === 'empuja') {
+      br[0] = [-1.25, 0, 0.1]; br[1] = [-1.25, 0, -0.1]; cd[0] = cd[1] = -0.5;
+      inclina += 0.35;
+    }
     if (p.herido && p.herido > 0) {
       inclina -= 0.4 * p.herido;
       cx -= 0.3 * p.herido;
@@ -687,6 +703,42 @@ export class Figura {
   destello(v: number) {
     this.material.emissive.setRGB(v * 0.7, v * 0.08, v * 0.04);
   }
+}
+
+/** Arcabuz de mecha, como los de los tercios: caja de nogal, cañón largo y serpentín. Va en el torso,
+ * con la culata al hombro derecho (−X) y la boca hacia delante (+Z). */
+function arcabuz() {
+  const g = new THREE.Group();
+  const nogal = new THREE.MeshStandardMaterial({ color: 0x5a3820, roughness: 0.65 });
+  const hierro = new THREE.MeshStandardMaterial({ color: 0x2a2c31, metalness: 0.8, roughness: 0.38 });
+  const add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0) => {
+    const o = new THREE.Mesh(geo, m);
+    o.position.set(x, y, z);
+    o.rotation.x = rx;
+    o.castShadow = true;
+    g.add(o);
+  };
+  add(new THREE.BoxGeometry(0.05, 0.065, 0.7), nogal, 0, 0, 0.36);
+  add(new THREE.BoxGeometry(0.055, 0.14, 0.24), nogal, 0, -0.045, -0.02, 0.22);
+  add(new THREE.CylinderGeometry(0.0135, 0.017, 0.82, 8).rotateX(Math.PI / 2), hierro, 0, 0.035, 0.98);
+  add(new THREE.BoxGeometry(0.012, 0.07, 0.06), hierro, 0.032, 0.02, 0.24, -0.5); // serpentín
+  add(new THREE.CylinderGeometry(0.006, 0.006, 0.5, 5), new THREE.MeshStandardMaterial({ color: 0x8a7650, roughness: 1 }), 0.05, -0.1, 0.2, 0.9); // mecha
+  g.position.set(-0.11, 0.5, 0.1);
+  g.rotation.x = -0.04;
+  return g;
+}
+
+/** Atacador de artillero: asta larga con la lanada (estopa para limpiar el ánima) arriba. */
+function atacador() {
+  const g = new THREE.Group();
+  const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 2.1, 7), new THREE.MeshStandardMaterial({ color: 0x7a5a36, roughness: 0.8 }));
+  asta.position.y = 0.1;
+  const lanada = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x3b332b, roughness: 1 }));
+  lanada.position.y = 1.2;
+  g.add(asta, lanada);
+  g.traverse((o: any) => { if (o.isMesh) o.castShadow = true; });
+  g.position.set(-0.3, 0, 0.14);
+  return g;
 }
 
 export class Caballo {

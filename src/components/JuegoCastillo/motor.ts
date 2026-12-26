@@ -102,6 +102,7 @@ export class Juego {
   private flechas: { m: THREE.Group; v: THREE.Vector3; vida: number; clavada: boolean; silbo: boolean; recorrido: number }[] = [];
   private tiro = { t: 0.5, n: 0 };
   private mira = new THREE.Vector3();
+  private gente: { fig: Figura; p: THREE.Vector3; pose: Pose }[] = [];
   private alturas = new WeakMap<THREE.Vector3, number>(); // suelo bajo los puntos de las rutas
   private vel = 0;
   private ataque = -1;
@@ -232,6 +233,7 @@ export class Juego {
       this.p.copy(PARADAS[0].p());
       this.giro = this.camGiro = PARADAS[0].giro;
       this.ponerMarcas();
+      this.ponerGente();
     }
     this.apoyar(this.p);
     this.yVista = this.p.y;
@@ -636,6 +638,74 @@ export class Juego {
       this.mundo.escena.add(s);
       this.marcas.set(pt.id, { s, y: m.y, esc });
     }
+  }
+
+  /** Gente de la guarnición, quieta en su puesto (solo en el paseo): arcabuceros en las almenas de la
+   * muralla y de la azotea, un verso con su artillero sobre la puerta, el artillero del falconete de la
+   * azotea y los que tiran del carro de la culebrina en el patio. Marco real: x este, y norte (escena: x, −y). */
+  private ponerGente() {
+    const e = this.mundo.escena;
+    const arcabucero: Aspecto = { ropa: 0x7a5a2e, ropa2: 0x8f2a2a, ribete: 0x3a2a1a, calzas: 0x3b2f27, tocado: 'casco', barba: true, pelo: 0x3a2414, arma: 'arcabuz' };
+    const artillero: Aspecto = { ropa: 0x5b4a3a, ribete: 0x2f2418, calzas: 0x2f2a26, tocado: 'pelo', barba: true, pelo: 0x22150c, delantal: 0x3f2a1b, arma: 'atacador' };
+    const mozo: Aspecto = { ropa: 0x7f8a4e, ribete: 0x4c5230, calzas: 0x6b5138, tocado: 'pelo', pelo: 0x9a6430, piel: 0xdca47a };
+    const poner = (a: Aspecto, p: THREE.Vector3, giro: number, manos: Pose['manos'], alto: 'suelo' | 'adarve' | number) => {
+      const fig = new Figura(a);
+      if (alto === 'suelo') this.apoyar(p);
+      else if (alto === 'adarve') p.y = this.mundo.suelo(p.x, p.z, 9) ?? p.y;
+      else p.y = alto;
+      fig.raiz.position.copy(p);
+      fig.raiz.rotation.y = giro;
+      e.add(fig.raiz);
+      this.gente.push({ fig, p, pose: { vel: 0, manos } });
+    };
+    const R = (x: number, y: number) => new THREE.Vector3(x, 0, -y);
+    const giroReal = (dx: number, dy: number) => Math.atan2(dx, -dy);
+    // Muralla del sureste y del noreste: asomados entre las almenas, mirando afuera
+    poner(arcabucero, R(37.2, -1.05), giroReal(0.616, -0.788), 'apunta', 'adarve');
+    poner({ ...arcabucero, ropa2: 0x2a4f7a, barba: false }, R(21.82, -13.08), giroReal(0.616, -0.788), 'apunta', 'adarve');
+    poner({ ...arcabucero, ropa2: undefined, ropa: 0x4f5a3a }, R(49.85, 37.55), giroReal(0.8127, 0.5826), 'apunta', 'adarve');
+    // Sobre la puerta: un verso (cañón pequeño giratorio) asomado a una tronera del parapeto, con su
+    // artillero detrás. Marco de la puerta: GD a lo largo del lienzo, GN hacia fuera; terraza a 6,9 m
+    const gx = 60.924 + 0.832 * 0.65, gy = 15.483 + 0.555 * 0.65;
+    const gn = giroReal(0.5547, -0.8321);
+    const V = R(gx - 0.5547 * 0.15, gy + 0.8321 * 0.15);
+    const yPuerta = this.mundo.suelo(V.x, V.z, 6.8) ?? 5.4;
+    const verso = this.verso();
+    verso.position.set(V.x, yPuerta, V.z);
+    verso.rotation.y = gn;
+    e.add(verso);
+    poner(artillero, R(gx - 0.5547 * 1.3 - 0.832 * 0.5, gy + 0.8321 * 1.3 - 0.555 * 0.5), gn + 0.4, 'atacador', yPuerta);
+    // Azotea: el artillero del falconete (torrecilla sureste del plano) y un arcabucero hacia la vega
+    poner(artillero, T(9.45, -3.95, 15.5), rumbo(1, 0.2), 'atacador', 15.5);
+    poner(arcabucero, T(-2.63, -4.15, 15.5), rumbo(0, -1), 'apunta', 15.5);
+    // Patio: dos mozos tiran de las varas del carro de la culebrina y otro empuja por detrás
+    const ca = giroReal(-0.584, -0.811);
+    poner(mozo, R(54.86, 19.0), ca, 'tira', 'suelo');
+    poner({ ...mozo, ropa: 0x6b4a32, pelo: 0x2b1b10, barba: true }, R(53.91, 19.56), ca, 'tira', 'suelo');
+    poner({ ...mozo, ropa: 0x2a5096, tocado: 'casco' }, R(57.19, 23.17), ca, 'empuja', 'suelo');
+  }
+
+  /** Verso: cañón corto de bronce sobre una horquilla, que se apoya en el parapeto y gira con una cola. */
+  private verso() {
+    const g = new THREE.Group();
+    const bronce = new THREE.MeshStandardMaterial({ color: 0x9a7438, metalness: 0.85, roughness: 0.35 });
+    const hierro = new THREE.MeshStandardMaterial({ color: 0x2a2c31, metalness: 0.7, roughness: 0.45 });
+    const madera = new THREE.MeshStandardMaterial({ color: 0x5e4129, roughness: 0.85 });
+    const m = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number) => {
+      const o = new THREE.Mesh(geo, mat);
+      o.position.set(x, y, z);
+      o.castShadow = true;
+      g.add(o);
+      return o;
+    };
+    m(new THREE.BoxGeometry(0.22, 0.95, 0.22), madera, 0, 0.475, 0.2); // poste
+    m(new THREE.TorusGeometry(0.085, 0.018, 6, 12, Math.PI).rotateY(Math.PI / 2), hierro, 0, 1.0, 0.2); // horquilla
+    m(new THREE.CylinderGeometry(0.055, 0.075, 1.15, 12).rotateX(Math.PI / 2), bronce, 0, 1.03, 0.35);
+    m(new THREE.TorusGeometry(0.058, 0.012, 6, 14), bronce, 0, 1.03, 0.92); // brocal
+    m(new THREE.CylinderGeometry(0.016, 0.016, 0.7, 6).rotateX(Math.PI / 2 - 0.2), hierro, 0, 0.98, -0.5); // cola
+    m(new THREE.SphereGeometry(0.06, 8, 6), hierro, -0.35, 0.05, -0.25);
+    m(new THREE.SphereGeometry(0.06, 8, 6), hierro, -0.47, 0.05, -0.2);
+    return g;
   }
 
   /** ¿Ha llegado a un punto? Abre su ficha (y en la escalera de la puerta, disparan). */
@@ -1605,7 +1675,10 @@ export class Juego {
     });
     for (const f of [this.heroe, this.rey.fig, this.fernando, ...this.enemigos.map((e) => e.fig)]) f.material.envMapIntensity = 0.7 - 0.55 * this.mundo.dentro;
     this.moverCamara(dt);
-    if (this.explorar) this.saeteras(dt);
+    if (this.explorar) {
+      this.saeteras(dt);
+      for (const g of this.gente) if (g.p.distanceToSquared(this.p) < 3600) g.fig.animar(dt, g.pose);
+    }
     this.camara.getWorldDirection(this.mira);
     this.mundo.ambiente(dt, this.p, this.camara.position, this.mira);
     this.marcar();
