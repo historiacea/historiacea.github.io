@@ -24,6 +24,10 @@ Según la crónica de Sampiro, al comienzo de su reinado (866) Alfonso III pobl�
 
 Las primeras noticias seguras son del siglo X. En 937 un documento de Sahagún sitúa una heredad _“in loco sito oppido Ceia”_, y en 984 se venden casas en la ribera del Cea «cerca del castillo del mismo nombre». Un documento fechado en 971 nombra al conde García Gómez _“in Ceia castello”_, aunque la fecha es discutida y su dominio sobre Cea podría ser de finales del siglo X o principios del XI. En 1094 se habla de una villa _“iuxta castello de Ceia”_. El catálogo de la Junta recoge para la fortaleza los nombres de «Castello Ceia», «de Christianos de Ceia» y «Oppidum Ceia»; la distinción entre un castillo de cristianos y otro «de judíos», que se cita con la fecha de 1166, aparece en el [capítulo 19](/docs/historia/parte-4/cap-19-documentos-caminos-y-monasterios-cea-en-las-cronicas); sobre la judería, ver el [capítulo 25](/docs/historia/parte-4/cap-25-judios-en-la-parba-una-aljama-medieval).
 
+![Recreación. Una fortaleza de piedra sobre el río, con casas de adobe al pie, en tiempos de la repoblación](/img/ia/castillo-viejo-cea.jpg)
+
+*Recreación hecha con IA. No se conoce el aspecto real del Castillo Viejo.*
+
 ## Una prisión real
 
 El Castillo Viejo sirvió también de prisión. La *Historia Silense* cuenta que Fernando I estaba enfermo cuando lo visitó su hermano García Sánchez III de Navarra, llamado García de Nájera, y que al verlo el rey, «llevado por la ira, manda ponerlo en cadenas en Cea» (_Ceie in vinculis ponere imperat_); a los pocos días García escapó con astucia y volvió a su reino con unos caballeros preparados en secreto. La crónica no da fecha. El episodio cae entre 1037 y 1054 y se cuenta como preludio de la batalla de Atapuerca, de modo que lo más probable es situarlo hacia 1050-1053; la fecha de 1040 que se ha repetido a menudo es una conjetura.

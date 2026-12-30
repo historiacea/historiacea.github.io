@@ -42,15 +42,31 @@ A ese impuesto se sumó otro mucho más pesado, la contribución de las aljamas 
 
 En 1492 el [Edicto de Expulsión](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) de los Reyes Católicos acabó con la aljama. Los últimos judíos de Cea, como los de todo el reino, tuvieron que elegir entre el bautismo y el exilio.
 
+![Recreación. Una familia judía recoge su casa antes de marcharse, en el verano de 1492](/img/ia/judios-cea-recogen-casa.jpg)
+
+*Recreación hecha con IA.*
+
 ## La escolta de 1492
 
 La salida de los judíos de Cea dejó varios documentos en el Registro del Sello. El 23 de mayo de 1492, a petición de la aljama, el Consejo Real encargó a Juan de Luzón, corregidor de Sahagún y Carrión, que interviniera en el pago de sus deudas, y el 6 de junio ordenó a las autoridades de la villa que resolvieran las que otros tenían con ellos.
 
+![Recreación. Un escribano sella un documento a finales del siglo XV](/img/ia/escribano-sello-1492.jpg)
+
+*Recreación hecha con IA. No reproduce el documento original.*
+
 El más expresivo es del 29 de junio, cuando quedaba un mes para que acabara el plazo. Las aljamas de Cea y Saldaña habían pedido amparo a los reyes. Temían que en el camino «algunas personas y cavalleros los feriran o mataran o tomaran o robaran por fuerza», que no les dieran posada ni comida, y que no les alquilaran las «bestias e carretas para llevar sus mugeres e criaturas». Los Reyes Católicos mandaron al comendador Alonso de Montoya que fuera con ellos «fasta los sacar fuera destos nuestros reygnos», y a las villas del camino, que los dejaran pasar y los acogieran en los mesones por su dinero.
+
+![Recreación. Familias judías en el camino, acompañadas por un caballero, en 1492](/img/ia/escolta-judios-cea-1492.jpg)
+
+*Recreación hecha con IA de la escolta que ordenaron los reyes.*
 
 El documento prueba la petición y la orden. No sabemos si Montoya llegó a hacer el viaje, cuántos salieron ni por qué frontera.
 
 ## La Torá de la tinaja
+
+<img src="/img/ia/tora-tinaja-cea.jpg" alt="Recreación. Unas manos envuelven en lino un rollo de la Torá, junto a una tinaja de barro" loading="lazy" style={{display: 'block', maxWidth: '360px', width: '100%', margin: '0 auto'}} />
+
+*Recreación hecha con IA de la tradición local.*
 
 Una tradición local cuenta que una familia enterró su Torá en una tinaja de aceite, bajo un corral, para que no fuera profanada. Nunca ha aparecido. De la comunidad quedan, según esa misma memoria local, el trazado de algunas calles y nombres que se han olvidado.
 
