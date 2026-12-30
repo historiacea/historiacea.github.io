@@ -39,7 +39,13 @@ El mobiliario se reducía a lo necesario: bancos corridos de madera, mesas senci
 
 ## El cerro de Cea
 
-El propio cerro donde hoy está el castillo formó parte de este mundo. En el verano de 1981 Germán Delibes, José Luis Avello y Manuel Rojo lo prospectaron y recogieron cerámicas del grupo del Soto de Medinilla, de la Primera Edad del Hierro; algunos vecinos situaban allí también el hallazgo de una espada del Bronce Medio (capítulo 3). Es, por ahora, la única prueba arqueológica publicada de que el cerro estuvo habitado antes de Roma. Entre los yacimientos del valle del Cea que recogen los trabajos del proyecto dirigido por Margarita Fernández Mier figuran también El Castillo y El Castro, pero se estudiaron por sus fases tardoantiguas y altomedievales; para la Edad del Hierro no hay resultados publicados con detalle.
+El propio cerro donde hoy está el castillo formó parte de este mundo. En el verano de 1981 Germán Delibes, José Luis Avello y Manuel Rojo lo prospectaron y recogieron cerámicas del grupo del Soto de Medinilla, de la Primera Edad del Hierro; algunos vecinos situaban allí también el hallazgo de una espada del Bronce Medio (capítulo 3). Fragmentos de cerámica del cerro, hechos a mano y a torno, se expusieron en Cea en el verano de 2007, en una muestra sobre los vacceos, junto a una punta de lanza de bronce de Sahagún y materiales de Los Castros de Villamol, un _oppidum_ del valle del Cea de los siglos IV a I a. C. La cerámica del cerro es, por ahora, la única prueba arqueológica publicada de que el cerro estuvo habitado antes de Roma. Entre los yacimientos del valle del Cea que recogen los trabajos del proyecto dirigido por Margarita Fernández Mier figuran también El Castillo y El Castro, pero se estudiaron por sus fases tardoantiguas y altomedievales; para la Edad del Hierro no hay resultados publicados con detalle.
+
+![Fragmentos de cerámica hecha a mano del Cerro del Castillo de Cea, Primera Edad del Hierro. Exposición en Cea, julio de 2007](/img/arqueologia/ceramica-cerro-castillo-cea.jpg)
+
+![Punta de lanza de bronce hallada en Sahagún y, delante, fragmento de cerámica a torno del Cerro del Castillo de Cea](/img/arqueologia/punta-lanza-sahagun.jpg)
+
+![Cerámicas y placas de bronce de Los Castros de Villamol, en el valle del Cea](/img/arqueologia/castros-villamol.jpg)
 
 ## Una red de castros
 

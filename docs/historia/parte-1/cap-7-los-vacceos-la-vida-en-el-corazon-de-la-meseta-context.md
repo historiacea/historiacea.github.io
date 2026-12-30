@@ -61,6 +61,8 @@ El rito funerario habitual era la cremación, pero también hay enterramientos d
 
 ![Necrópolis vaccea](/img/libro/img-020.png)
 
+![Ajuar de la tumba 122 de Pintia, atribuida a una posible mujer joven. Piezas expuestas en Cea en julio de 2007](/img/arqueologia/pintia-tumba-122.jpg)
+
 ## Guerra, Roma y transformación
 
 La historia vaccea está ligada a las guerras celtibéricas. En 134 a. C. Escipión arrasó los campos vacceos para aislar [Numancia](https://es.wikipedia.org/wiki/Numancia). Hubo después nuevos episodios de resistencia, como la revuelta de 56 a. C. Según Dion Casio, Estatilio Tauro sometió a vacceos, cántabros y astures en 29 a. C., en vísperas de las guerras astur-cántabras. La romanización convirtió después los _oppida_ en _municipia_ y cambió instituciones y paisajes, aunque sin borrar del todo las tradiciones locales.

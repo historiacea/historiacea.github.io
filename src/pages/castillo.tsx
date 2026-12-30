@@ -76,7 +76,7 @@ const SECCIONES = [
   { to: '/docs/castillo/utilidad-artillera-del-castillo', img: '/img/castillo/portada/min/artillera.jpg', titulo: 'Una fortaleza para la pólvora', texto: 'Tiro de flanqueo, troneras de palo y orbe y bóvedas.' },
   { to: '/docs/castillo/estado-actual', img: '/img/castillo/portada/min/estado.jpg', titulo: 'Estado actual', texto: 'Ruina, propiedad en disputa y la obra de 2015.' },
   { to: '/docs/castillo/leyendas', img: '/img/castillo/portada/min/leyendas.jpg', titulo: 'Leyendas', texto: 'Reyes presos, batallas y lo que añadió la tradición.' },
-  { to: '/docs/castillo/fotos', img: '/img/castillo/galeria/castillo-17.jpg', titulo: 'Setenta fotografías', texto: 'Más de un siglo de imágenes, cada una con su ficha.' },
+  { to: '/docs/castillo/fotos', img: '/img/castillo/galeria/castillo-17.jpg', titulo: 'Ochenta fotografías', texto: 'Más de un siglo de imágenes, cada una con su ficha.' },
   { to: '/docs/castillo/reconstruccion-3d-y-planos', img: '/img/castillo/reconstruccion/seccion3d-transversal.jpg', titulo: 'Fotogrametría y planos', texto: 'El modelo de Aer3D (2015) y los planos del castillo.' },
   { to: '/docs/castillo/prensa', img: '/img/castillo/portada/min/foto-62.jpg', titulo: 'En la prensa', texto: 'Derrumbes, avisos y debate sobre su futuro.' },
   { to: '/docs/castillo/ficha', img: '/img/castillo/galeria/castillo-44.jpg', titulo: 'Ficha técnica', texto: 'Medidas, protección, propiedad y cronología básica.' },
@@ -516,7 +516,7 @@ export default function Castillo(): JSX.Element {
                 </Heading>
               </div>
               <Link className={styles.enlaceFlecha} to="/docs/castillo/fotos">
-                Ver las 70 fotos
+                Ver las 80 fotos
               </Link>
             </div>
             <div className={styles.mosaico}>

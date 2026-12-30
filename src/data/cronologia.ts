@@ -205,9 +205,9 @@ export const CRONOLOGIA: Epoca[] = [
       'La frontera se estabiliza y Cea florece al amparo de su castillo y de un poderoso **cordón de monasterios**. Linajes nobles, órdenes militares y abades se disputan el control de una villa cada vez más codiciada.',
     hitos: [
       {
-        fecha: '1040–1053',
-        titulo: 'Prisión real',
-        texto: 'El **castillo de Cea** funciona como prisión real; alberga reclusos como **Sancho IV de Navarra**.',
+        fecha: 'h. 1050–1053',
+        titulo: 'Un rey preso en Cea',
+        texto: 'Fernando I manda encadenar en el **castillo de Cea** a su hermano **García Sánchez III de Navarra**, que escapa a los pocos días. Lo cuenta la Historia Silense, sin dar el año.',
         crucial: true,
         href: '/docs/historia/parte-4/cap-26-la-fortaleza-primigenia-del-castro-al-castillo-viejo',
         img: '/img/libro/img-051.png',
@@ -352,9 +352,28 @@ export const CRONOLOGIA: Epoca[] = [
         img: '/img/castillo/galeria/castillo-59.jpg',
       },
       {
+        fecha: '1485',
+        titulo: 'Riocamba y la boda de Santa María',
+        texto: 'El marqués de Denia cede a Cea el **monte de Riocamba** a cambio de un censo y de celebrar cada año la «voda de Sancta Maria» y correr los toros.',
+        href: '/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte',
+      },
+      {
+        fecha: '29 de junio de 1492',
+        titulo: 'Escolta para los judíos de Cea',
+        texto: 'Los Reyes Católicos encargan a **Alonso de Montoya** que acompañe a los judíos de Cea y Saldaña hasta salir del reino.',
+        href: '/docs/historia/parte-4/cap-25-judios-en-la-parba-una-aljama-medieval',
+      },
+      {
         fecha: '1503',
         titulo: 'Campaña del Rosellón',
         texto: 'Los **Sandoval** participan en la Campaña del Rosellón.',
+      },
+      {
+        fecha: '1562',
+        titulo: 'Cea gana el pleito de Riocamba',
+        texto: 'La **Chancillería de Valladolid** da la razón a Cea frente a San Pedro de Valderaduey. La carta ejecutoria se libra en 1563.',
+        href: '/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte',
+        img: '/img/documentos/carta-ejecutoria-cea-folio-1v.jpg',
       },
       {
         fecha: '1602',

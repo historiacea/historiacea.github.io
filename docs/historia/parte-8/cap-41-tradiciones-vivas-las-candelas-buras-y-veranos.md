@@ -14,7 +14,7 @@ Cea mantiene sus fiestas tradicionales, aunque la pérdida de población lo hace
 
 ## Las Candelas
 
-La fiesta de la Candelaria, o de la Purificación de la Virgen, es muy antigua en la Iglesia, pero no se ha encontrado ningún documento sobre el momento en que empezó a celebrarse en Cea. Ese día hay misa solemne, bendición de las candelas y procesión por las calles, y se reparte pan bendito entre vecinos y visitantes. Antiguamente la fiesta tenía también relación con el ciclo agrícola y con el comienzo del año.
+La fiesta de la Candelaria, o de la Purificación de la Virgen, es muy antigua en la Iglesia. En Cea no se sabe cuándo empezó, pero hay una pista de 1485. Al ceder a la villa el monte de Riocamba, el marqués de Denia obligó a los vecinos a hacer cada año «la dicha voda de Sancta Maria e correr los toros», con las solemnidades que ya eran «uso e costumbre en los tiempos pasados». Justiniano Rodríguez Fernández relacionó esa boda con Las Candelas y con la fiesta de las úrsulas, que en su época aún se celebraba al empezar febrero. El documento no da el día de la fiesta ([Capítulo 29](/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte)). Ese día hay misa solemne, bendición de las candelas y procesión por las calles, y se reparte pan bendito entre vecinos y visitantes. Antiguamente la fiesta tenía también relación con el ciclo agrícola y con el comienzo del año.
 
 ## El Carmen
 
@@ -59,5 +59,6 @@ Cada verano, cuando vuelven los hijos y nietos de quienes emigraron, Cea multipl
 - Madoz, P. (1847): *Diccionario geográfico-estadístico-histórico de España*, t. VI, voz «Cea». Madrid.
 - Anuario de 1911, reproducido por E. Vilar en [*Sahagún Digital*](https://sahagundigital.com/art/1637/once-de-octubre) (2017).
 - [Wikipedia, «Cea (León)»](https://es.wikipedia.org/wiki/Cea_(Le%C3%B3n)): fiestas de Bustillo, San Pedro y Saelices.
+- Rodríguez Fernández, J.: «Carta ejecutoria del pueblo de Cea», *Tierras de León*, pp. 67-71. [Consultar el PDF](pathname:///pdf/carta-ejecutoria-cea.pdf).
 - Tradición oral de Cea: el apodo de «las Buras», los dichos populares y las leyendas locales.
 - Ayuntamiento de Cea: calendario de fiestas y actividades.

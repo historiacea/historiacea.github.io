@@ -32,6 +32,8 @@ Este libro, como otras fuentes divulgativas, atribuía la obra a Fernando de San
 
 Hay un indicio material, aunque no data la obra: en el castillo se halló una blanca de Enrique IV acuñada en Burgos entre 1471 y 1474.
 
+En marzo de 1485 firma como testigo Juan Gómez de Moreta, «alcayde de la fortaleza de la dicha villa de Zea», en una escritura otorgada por el propio Diego ([Capítulo 29](/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte)). Había, por tanto, una fortaleza en uso en esa fecha, aunque el texto no dice si era ya la torre actual.
+
 ## Una torre pensada para la artillería
 
 La mayoría de los castillos castellanos de la época seguían pensados para el combate cuerpo a cuerpo y el asedio clásico, pero la torre de Cea se concibió para la artillería. El levantamiento a escala 1/200 que hizo Alba Reig para su trabajo de fin de grado (Universitat Politècnica de Catalunya, 2021), a partir del diagnóstico de Cobos, permite describirla con medidas:
@@ -78,4 +80,5 @@ La torre tiene su propia sección, con planos, estado actual y reconstrucción 3
 - Guitart Aparicio, C. (1968): «El castillo leonés de Cea y los “donjones” románicos de Europa Occidental». _Castillos de España_, 61, pp. 135-147.
 - Mora-Figueroa, L. de (2006): _Glosario de arquitectura defensiva medieval_. Universidad de Cádiz.
 - Reig Llamas, A. (2021): _La perplexitat de les ruïnes: estudi per a la restauració del Castell de Cea_. Trabajo de fin de grado, Universitat Politècnica de Catalunya. [hdl.handle.net/2117/346514](https://hdl.handle.net/2117/346514).
+- Rodríguez Fernández, J.: «Carta ejecutoria del pueblo de Cea», *Tierras de León*, pp. 67-71. [Consultar el PDF](pathname:///pdf/carta-ejecutoria-cea.pdf).
 - Para planos y estado actual, ver la sección [Castillo de Cea](/docs/castillo/historia).

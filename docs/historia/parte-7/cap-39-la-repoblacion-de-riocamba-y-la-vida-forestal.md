@@ -14,7 +14,7 @@ image: "/img/ia/reforestacion-riocamba.jpg"
 
 ## Un monte con pleitos
 
-El monte de Riocamba pertenecía a Cea desde que el señor de la villa, el marqués de Denia y conde de Lerma, se lo cedió en enfiteusis, a cambio de un censo anual de 10.000 maravedíes; la cesión se fecha en 1485 o en 1537, según la fuente. En 1646 el titular del censo era ya el duque del Infantado, y en 1847 Madoz anota que Cea seguía pagándole «un pequeño foro» y que el aprovechamiento compartido con Valdavida, Canalejas y otros pueblos originaba «pleitos que suelen durar muchos años» (véanse el [capítulo 29](/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte) y el [capítulo 34](/docs/historia/parte-6/cap-34-madoz-en-cea-el-retrato-de-1847)).
+El monte de Riocamba pertenecía a Cea desde que el señor de la villa, el marqués de Denia y conde de Lerma, se lo cedió en enfiteusis, a cambio de un censo anual de 10.000 maravedíes el 17 de marzo de 1485. San Pedro de Valderaduey pleiteó por los pastos y la leña desde 1544, y la Chancillería dio la razón a Cea en 1562. En 1646 el titular del censo era ya el duque del Infantado, y en 1847 Madoz anota que Cea seguía pagándole «un pequeño foro» y que el aprovechamiento compartido con Valdavida, Canalejas y otros pueblos originaba «pleitos que suelen durar muchos años» (véanse el [capítulo 29](/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte) y el [capítulo 34](/docs/historia/parte-6/cap-34-madoz-en-cea-el-retrato-de-1847)).
 
 En 1890 el ingeniero Aurelio Herrán y Belanda calculó su superficie en 2779 hectáreas. En 1931 Cea cedió unas 250 hectáreas a Valdavida a cambio de que este pueblo renunciara a sus derechos de pasto, aunque los límites no se fijaron hasta 1943.
 
@@ -25,7 +25,7 @@ El 13 de diciembre de 1943 el *Diario de León* anunciaba que la Junta Vecinal d
 El Patrimonio Forestal compraba entonces montes en toda España para repoblarlos. En Riocamba el ingeniero de montes Juan Jesús Molina Rodríguez firmó en 1944 la memoria de reconocimiento, que dividía el monte en tres secciones y trece rodales, y el primer proyecto de repoblación. Las especies principales eran el pino silvestre (*Pinus sylvestris*) y el pino laricio (*Pinus nigra*), con rebollo y abedul en las vaguadas. La repoblación duró de 1945 a 1962. Molina recorrió el monte durante años a caballo, y en 1973 levantó en Campalbo un monumento a su caballo, Niño.
 
 :::info Riocamba en resumen
-- 1485 o 1537: los señores de Cea ceden el monte a la villa en enfiteusis.
+- 1485: el marqués de Denia cede el monte a la villa en enfiteusis.
 - 18 de febrero de 1944: la Junta Vecinal de Cea lo vende al Patrimonio Forestal del Estado por 560.003 pesetas.
 - 1945-1962: repoblación con pino silvestre y laricio, según el proyecto de Juan Jesús Molina.
 - 1971: se abre la Escuela de Guardas Forestales, con una portada del siglo XVI traída de Vegamián.
@@ -54,5 +54,6 @@ El pinar, en cambio, ha prosperado. En 1999 Riocamba tuvo el primer instrumento 
 - «Juan Jesús Molina y su caballo Niño», [*El Templete*](https://www.templete.org/2013/06/juan-jesus-molina-y-su-caballo-nino-los.html) (18 de junio de 2013).
 - Hispania Nostra: [Casa forestal del monte de Riocamba](https://listaroja.hispanianostra.org/ficha/casa-forestal-del-monte-de-riocamba-de-cea-y-valdavida/), Lista Roja del Patrimonio.
 - Madoz, P. (1847): *Diccionario geográfico-estadístico-histórico de España*, t. VI, voz «Cea». Madrid.
+- Rodríguez Fernández, J.: «Carta ejecutoria del pueblo de Cea», *Tierras de León*, pp. 67-71. [Consultar el PDF](pathname:///pdf/carta-ejecutoria-cea.pdf).
 - Sobre el origen del monte de Riocamba como bien comunal, véase el [Capítulo 29 · Peste, hambre y el nuevo monte](/docs/historia/parte-5/cap-29-peste-hambre-y-el-nuevo-monte).
 - Gómez Mendoza, J. (1992): *Ciencia y política de los montes españoles (1848-1936)*. ICONA.

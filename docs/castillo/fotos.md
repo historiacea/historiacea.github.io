@@ -2,13 +2,13 @@
 title: "Fotos del Castillo de Cea, León: galería histórica y estado actual"
 sidebar_label: "Fotos"
 sidebar_position: 7
-description: "70 fotografías del Castillo de Cea, León: la torre desde todos los ángulos, el derrumbe de 2012 y los trabajos de consolidación de 2015. Galería con fichas."
+description: "80 fotografías del Castillo de Cea, León: la torre desde todos los ángulos, el derrumbe de 2012 y los trabajos de consolidación de 2015. Galería con fichas."
 hide_table_of_contents: true
 ---
 
 # Fotos del castillo
 
-Setenta imágenes del castillo de Cea a lo largo del tiempo: la torre desde distintos ángulos, el derrumbe de 2012, los trabajos de consolidación y su silueta en las distintas estaciones. Cada imagen se amplía con su ficha al pulsarla.
+Ochenta imágenes del castillo de Cea a lo largo del tiempo: la torre desde distintos ángulos, el derrumbe de 2012, los trabajos de consolidación, el interior, el aljibe y su silueta en las distintas estaciones. Cada imagen se amplía con su ficha al pulsarla.
 
 :::info
 Las imágenes proceden de fuentes públicas y se reúnen sin ánimo de lucro para conservar la memoria del castillo. Si alguna es tuya, la acreditaremos o la retiraremos de inmediato: escríbenos desde el botón del pie de página. [Más detalles en el aviso legal](/docs/aviso-legal#retirada-y-acreditación-de-imágenes).

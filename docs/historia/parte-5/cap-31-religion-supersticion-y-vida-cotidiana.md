@@ -34,6 +34,16 @@ Cea tenía entonces varias parroquias. El censo eclesiástico de 1587 le da seis
 
 Cada cura tenía en su parroquia una autoridad comparable a la del alcalde. Anotaba nacimientos, bautismos, matrimonios y defunciones, y sus libros son la memoria escrita de la villa. También vigilaba las costumbres: desde el púlpito reprendía a quienes, a su juicio, se excedían en el baile o en la bebida, y los domingos se censuraban en público ciertas conductas.
 
+Parte de esos papeles se ha conservado. Un libro de cuentas lleva en la portada el título «Libro de quentas de la higlesia de nuestra Señora de la Villa Viexa» y la fecha de 1616. Otro reúne los aniversarios, las misas fundadas por los difuntos, ordenados por meses. Alguna de las encuadernaciones aprovecha hojas de pergamino de un cantoral con notación gregoriana.
+
+![Portada del libro de cuentas de la iglesia de Nuestra Señora de la Villa Vieja, 1616](/img/recuerdos/recuerdo-22.jpg)
+
+![Pergamino con notación gregoriana conservado entre los libros de la iglesia de Cea](/img/recuerdos/recuerdo-27.jpg)
+
+También quedan lápidas de curas de los siglos XVI y XVII, hoy colocadas en el murete de una verja. Una es de 1595; otra, de 1653, recuerda a Cristóbal de la Puerta, cura de Renedo y Castrillo, y una tercera, de 1666, lleva un escudo con flores de lis, un castillo y un león.
+
+![Lápida de 1666 con escudo de armas, en Cea](/img/recuerdos/recuerdo-33.jpg)
+
 :::tip Fe y superstición
 En el Cea de los siglos XVI y XVII el tiempo se medía por el calendario litúrgico, pero la fe oficial convivía con agüeros muy antiguos: campanas que tocaban solas por un muerto sin confesión, mulas que no querían beber como mal presagio y sapos temidos en las noches de luna llena.
 :::
@@ -51,5 +61,6 @@ La religión, en suma, organizaba el calendario de la villa, la caridad y buena 
 - Caro Baroja, J. (1985): _Las formas complejas de la vida religiosa. Religión, sociedad y carácter en la España de los siglos XVI y XVII_. Sarpe.
 - Christian, W. A. (1991): _Religiosidad local en la España de Felipe II_. Nerea.
 - Archivo de la Catedral de Burgos: pagos a Juan de Cea por la restauración de imágenes (1565, 1587).
+- Libros parroquiales de Cea: cuentas de Nuestra Señora de la Villa Vieja (1616) y aniversarios de Santa María. Fotografías de 2009.
 - González, T. (1829): *Censo de población de las provincias y partidos de la Corona de Castilla en el siglo XVI*. Madrid. Censo eclesiástico de 1587, Obispado de León, p. 262.
 - Madoz, P. (1847): *Diccionario geográfico-estadístico-histórico de España*, t. VI, voz «Cea», pp. 272-273. Madrid.

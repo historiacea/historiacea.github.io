@@ -2,7 +2,7 @@
 title: "La aljama judía de Cea, León: comunidad medieval en el cerro de la Parba"
 sidebar_label: "25. Judíos en la Parba: una aljama medieval"
 sidebar_position: 9
-description: "La comunidad judía de Cea, documentada desde 1093: la matanza de 1109 y el perdón de 1127, el «castillo de judíos», la aljama en los repartimientos de 1474 a 1491 y la expulsión de 1492."
+description: "La comunidad judía de Cea, documentada desde 1093: la matanza de 1109 y el perdón de 1127, el «castillo de judíos», la aljama en los repartimientos de 1474 a 1491, la expulsión de 1492 y la escolta que pidieron a los Reyes Católicos."
 image: "/img/libro/img-050.png"
 ---
 
@@ -38,7 +38,21 @@ La situación empezó a deteriorarse en el siglo XIV. Con la peste negra de 1348
 
 La aljama de Cea, en todo caso, sobrevivió. En el repartimiento del «servicio y medio servicio» que se hizo a las aljamas de Castilla en 1474, bajo el obispado de Palencia, figura «el aljama de Cea: mil é ochocientos maravedís». Para comparar, en el mismo repartimiento Grajal pagaba 4000 maravedís, Villalón 3000, Sahagún 2500, Saldaña 2000 y Melgar de Suso 500. La comunidad de Cea tenía, por tanto, un peso fiscal parecido al de Sahagún o Saldaña. Los repartimientos de la década siguiente, conservados en el Archivo General de Simancas, dan para Cea unos 2000 maravedís en 1484 y 375 en 1490 y 1491. La caída puede indicar que la comunidad había menguado, aunque las cifras exactas de esas tablas no son del todo seguras.
 
-En 1492 el [Edicto de Expulsión](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) de los Reyes Católicos acabó con la aljama. Los últimos judíos de Cea, como los de todo el reino, tuvieron que elegir entre el bautismo y el exilio. Una tradición local cuenta que una familia enterró su Torá en una tinaja de aceite, bajo un corral, para que no fuera profanada. Nunca ha aparecido. De la comunidad quedan, según esa misma memoria local, el trazado de algunas calles y nombres que se han olvidado.
+A ese impuesto se sumó otro mucho más pesado, la contribución de las aljamas a la guerra de Granada, repartida en parte por cabezas. A la de Cea le tocaron 11 207 maravedís en 1486, 11 353 en 1488, 12 120 en 1489, 12 530 en 1490 y unos 12 300 en 1491. Son cantidades cercanas a las de Sahagún (13 128 en 1486) y Saldaña (14 233), y no muestran una caída en los años anteriores a la expulsión.
+
+En 1492 el [Edicto de Expulsión](https://es.wikipedia.org/wiki/Decreto_de_la_Alhambra) de los Reyes Católicos acabó con la aljama. Los últimos judíos de Cea, como los de todo el reino, tuvieron que elegir entre el bautismo y el exilio.
+
+## La escolta de 1492
+
+La salida de los judíos de Cea dejó varios documentos en el Registro del Sello. El 23 de mayo de 1492, a petición de la aljama, el Consejo Real encargó a Juan de Luzón, corregidor de Sahagún y Carrión, que interviniera en el pago de sus deudas, y el 6 de junio ordenó a las autoridades de la villa que resolvieran las que otros tenían con ellos.
+
+El más expresivo es del 29 de junio, cuando quedaba un mes para que acabara el plazo. Las aljamas de Cea y Saldaña habían pedido amparo a los reyes. Temían que en el camino «algunas personas y cavalleros los feriran o mataran o tomaran o robaran por fuerza», que no les dieran posada ni comida, y que no les alquilaran las «bestias e carretas para llevar sus mugeres e criaturas». Los Reyes Católicos mandaron al comendador Alonso de Montoya que fuera con ellos «fasta los sacar fuera destos nuestros reygnos», y a las villas del camino, que los dejaran pasar y los acogieran en los mesones por su dinero.
+
+El documento prueba la petición y la orden. No sabemos si Montoya llegó a hacer el viaje, cuántos salieron ni por qué frontera.
+
+## La Torá de la tinaja
+
+Una tradición local cuenta que una familia enterró su Torá en una tinaja de aceite, bajo un corral, para que no fuera profanada. Nunca ha aparecido. De la comunidad quedan, según esa misma memoria local, el trazado de algunas calles y nombres que se han olvidado.
 
 :::tip Una huella que sigue en el mapa
 La aljama desapareció en 1492, después de unos cuatro siglos de presencia documentada, desde el Salomón de 1093 hasta los repartimientos de 1491. Su rastro se conserva en algunos topónimos, como el teso de los Judíos, y en la leyenda de la Torá enterrada en una tinaja de aceite, que nunca apareció.
@@ -53,6 +67,7 @@ La aljama desapareció en 1492, después de unos cuatro siglos de presencia docu
 - Rodríguez Fernández, J. (1976): *Las juderías de la provincia de León*. León.
 - González, T. (1829): *Censo de población de las provincias y partidos de la Corona de Castilla en el siglo XVI*. Madrid. Apéndice: repartimiento de las aljamas de 1474.
 - Viñuales Ferreiro, G. (2002): «Los repartimientos del “servicio y medio servicio” de los judíos de Castilla de 1484, 1485, 1490 y 1491», *Sefarad*, 62:1, pp. 185-206 (tabla del obispado de Palencia, p. 192).
+- Suárez Fernández, L. (1964): *Documentos acerca de la expulsión de los judíos*. CSIC, Valladolid. Tabla de la contribución, p. 67; reparto de 1486 en el obispado de Palencia, p. 273; comisiones de mayo y junio de 1492, pp. 400 y 432; escolta de Alonso de Montoya, doc. 207, pp. 444-447 (Registro del Sello, 1492-VI, fol. 146).
 - Castro, L. de (1976-1977): «Algunos yacimientos arqueológicos de la zona de Sahagún (León)», *Sautuola*, II, pp. 191-207. Sobre el teso de los Judíos.
 - Cobos Guerra, F. y Retuerce Velasco, M. (2011): *Metodología, valoración y criterios de intervención en la arquitectura fortificada de Castilla y León. Catálogo de las provincias de León, Salamanca, Valladolid y Zamora*. Junta de Castilla y León. Fichas LE-004 y LE-004b.
 - Suárez Bilbao, F. (2000): _El fuero judiego en la España cristiana. Las fuentes legales (siglos V-XV)_. Dykinson.
